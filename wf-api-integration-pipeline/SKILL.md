@@ -1,7 +1,7 @@
 ---
 name: wf-api-integration-pipeline
-description: "WorldFirst（万里汇）API 端到端集成流水线。在客户自己的 AI 编程助手（Claude Code、Codex、Cursor、Qoder 等）里，通过 worldfirst CLI 走完与 Developer Harness 控制台相同的 4 阶段 10 节点：应用创建（API 选型与服务协议签约、Webhook 订阅、安全设置）→ 应用集成（工程设置、系分设计、编码）→ 集成测试（用例规划、用例执行）→ 应用发布（Go-Live 审批、生产配置），进度保存在本地、支持断点续跑。触发词：集成/接入 WorldFirst 或万里汇 API、创建 WorldFirst 应用、WorldFirst 集成流水线、继续 WorldFirst 集成、WorldFirst 验收用例、提交上线审批、WorldFirst 生产配置。只想为指定接口生成代码时改用 wf-api-integration-upgrade。"
-version: 1.0.0
+description: "WorldFirst（万里汇）API 端到端集成流水线。在客户自己的 AI 编程助手（Claude Code、Codex、Cursor、Qoder 等）里，通过 worldfirst CLI 走完与 Developer Harness 控制台相同的 4 阶段 10 节点：应用创建（API 选型与服务协议签约、Webhook 订阅、安全设置）→ 应用集成（工程设置、系分设计、编码）→ 集成测试（用例规划、用例执行）→ 应用发布（Go-Live 审批、生产配置），进度保存在本地、支持断点续跑。触发词：集成/接入 WorldFirst 或万里汇 API、创建 WorldFirst 应用、WorldFirst 集成流水线、继续 WorldFirst 集成、WorldFirst 验收用例、提交上线审批、WorldFirst 生产配置。只想为指定接口生成代码时改用 wf-api-integration-enhanced。"
+version: 1.0.1
 ---
 
 # WorldFirst API 集成流水线
@@ -101,6 +101,6 @@ WorldFirst 集成进度 · WF_全球付款集成（SANDBOX_XXXX，API_KEY）
 
 ## 与其它 WorldFirst skill 的关系
 
-- 本 skill 负责全流程编排。编码节点的接口定义一律从官方文档实时获取（见 [06-coding](references/nodes/06-coding.md)）；Java 工程且已安装 `wf-api-integration-upgrade` skill 时，复用它的公共基础设施参考实现（签名、HTTP 客户端、配置、异常等）与工程适配规则。
+- 本 skill 负责全流程编排。编码节点的接口定义一律从官方文档实时获取（见 [06-coding](references/nodes/06-coding.md)）；Java 工程且已安装 `wf-api-integration-enhanced` skill 时，复用它的公共基础设施参考实现（签名、HTTP 客户端、配置、异常等）与工程适配规则。
 - `wf-api-intent-recognition`、`wf-webhook-setting`、`wf-security-setting`、`wf-dev-setting`、`wf-sys-analysis`、`wf-coding`、`wf-integration-case`、`wf-release-submit`、`wf-prod-config` 是 Developer Harness 各节点专用的 skill，依赖控制台前端渲染卡片。在客户自己的 AI 对话里以本 skill 为准，不要套用它们的卡片协议。
 - 只支持 V2（Enhanced，`/api/open/v1/*`）应用。V1（Basic）应用无法通过 CLI 操作，请引导客户在开发者中心处理，或新建 V2 应用。

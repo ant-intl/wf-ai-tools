@@ -11,7 +11,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SKILL = ROOT / "wf-api-integration-upgrade"
+SKILL = ROOT / "wf-api-integration-enhanced"
 
 
 def main():

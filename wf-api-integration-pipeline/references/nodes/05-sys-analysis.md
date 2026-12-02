@@ -69,7 +69,7 @@
    1. **集成架构**：应用 ↔ WorldFirst 网关的调用链路，以及 Webhook 回调链路。
    2. **集成接口清单**：逐个列出 endpoint、method、业务用途与线上文档链接。
    3. **配置参数**：Client ID、API Base URL（列出实际值），沙箱与生产分环境配置的方式。
-   4. **认证与密钥管理方案**（独立章节）：认证方式；所选方案；集成深度与服务提供方（仅 KMS / 配置中心涉及）；接入参数（只写变量名、配置项名、keyId 等元信息，**凭证内容严禁写入**）；代码中的凭证加载入口（如复用 wf-api-integration-upgrade 的 `WfClientConfig`，按其实际提供的密钥入口方法设计）；凭证轮换说明（RSA：WorldFirst 轮换平台公钥时更新配置即可、无需发版；API_KEY：Webhook Secret 轮换重叠期同时校验 `signature` 与 `previousSignature`）；安全红线（凭证不进 Git、不入库、日志脱敏）。
+   4. **认证与密钥管理方案**（独立章节）：认证方式；所选方案；集成深度与服务提供方（仅 KMS / 配置中心涉及）；接入参数（只写变量名、配置项名、keyId 等元信息，**凭证内容严禁写入**）；代码中的凭证加载入口（如复用 wf-api-integration-enhanced 的 `WfClientConfig`，按其实际提供的密钥入口方法设计）；凭证轮换说明（RSA：WorldFirst 轮换平台公钥时更新配置即可、无需发版；API_KEY：Webhook Secret 轮换重叠期同时校验 `signature` 与 `previousSignature`）；安全红线（凭证不进 Git、不入库、日志脱敏）。
    5. **请求认证与签名验签设计**：
       - API_KEY：请求头 `Authorization: Bearer <API-KEY>`，不发送 `Client-Id`、`Request-Time`、`Signature`；仅走 HTTPS；
       - RSA：请求按 SHA256withRSA 签名（签名串、`Signature` 头格式），响应强制验签，验签失败按异常处理。

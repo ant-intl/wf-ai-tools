@@ -1,6 +1,6 @@
 # 节点 6 · 编码
 
-> 对应 Harness 节点 `coding`（skill：wf-coding，接口知识来自 wf-api-integration-upgrade）。
+> 对应 Harness 节点 `coding`（skill：wf-coding，接口知识来自 wf-api-integration-enhanced）。
 
 **目标**：以系分文档为蓝本，在客户工程中生成生产级 WorldFirst 集成代码。
 **完成标志**：集成代码已生成、生成后检查（含编译）通过，并向客户列出全部新增 / 修改的文件。
@@ -13,7 +13,7 @@ WorldFirst 接口持续更新，接口的字段、参数、枚举、错误码**�
 
 1. **确定 endpoint**：取 `app overview` 中 `integratedInterfaces` 的 `requestMethod` + `url`（如 `POST /api/open/v1/globalAccounts/create`）。
 2. **找文档页**（按顺序，命中即止）：
-   - 已安装 `wf-api-integration-upgrade`（通常与本 skill 位于同一个 skills 目录）且其中有 `references/api-doc-index.json`：在 `apis[]` 中按 `path` 匹配，取 `mdUrl`；
+   - 已安装 `wf-api-integration-enhanced`（通常与本 skill 位于同一个 skills 目录）且其中有 `references/api-doc-index.json`：在 `apis[]` 中按 `path` 匹配，取 `mdUrl`；
    - 执行 `worldfirst app catalog --json`，按 `url` 找到该接口的 `docUrl`；形如 `https://docs.worldfirst.com/wfdocs/api-sdk/<slug>` 的具体接口页，直接在末尾加 `.md`；
    - `docUrl` 缺失、指向首页或 `*_overview` 概览页时，读取 `https://docs.worldfirst.com/llms.txt`，按接口名找到候选的 api-sdk `.md` 页逐个核对。
 3. **一致性校验**：文档中 Definition 行的 `METHOD /api/open/v1/...` 必须与目标 endpoint 完全一致才能采用。
@@ -43,7 +43,7 @@ WorldFirst 接口持续更新，接口的字段、参数、枚举、错误码**�
 | 通知验签 | HMAC-SHA256（Webhook Secret，校验 `request-time` 时间容差，同时尝试 `signature` 与 `previousSignature`，常量时间比较） | 用平台公钥验签；应答按文档签名 |
 | 公共模型 | Result、错误码、异常；Amount、Address、UserName 等公共类型 | 同左 |
 
-Java 工程且已安装 `wf-api-integration-upgrade` 时，复用其 `references/common/java` 作为基础设施参考实现（替换 `{basePackage}` 占位符为实际包名）；API_KEY 应用在其基础上改为 Bearer 认证，去掉请求签名与响应验签。其它语言或未安装时，按认证文档生成等价实现。认证细节以 `authentication.md` 为准。
+Java 工程且已安装 `wf-api-integration-enhanced` 时，复用其 `references/common/java` 作为基础设施参考实现（替换 `{basePackage}` 占位符为实际包名）；API_KEY 应用在其基础上改为 Bearer 认证，去掉请求签名与响应验签。其它语言或未安装时，按认证文档生成等价实现。认证细节以 `authentication.md` 为准。
 
 **按接口生成**：每个已集成接口生成 Service 方法与 request / response / domain 模型，字段、类型、必填性、枚举逐一来自该接口的线上 `.md`；新的错误码追加到已有错误码定义末尾，不覆盖已有内容。
 
