@@ -1,4 +1,4 @@
-# List Connected Accounts integration guide
+# List connected accounts
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ List connected accounts with cursor pagination. Filter by status and creation ti
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-12T10:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -57,10 +57,10 @@ List connected accounts with cursor pagination. Filter by status and creation ti
 
 ## Response parameters
 
-### ConnectedAccountRecord Object
+### ConnectedAccountRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | WorldFirst The only commercial identifier assigned |
 | `referenceAccountId` | string | Business identifier on the side of integrator |
 | `registrationLegalName` | string | Name of registered legal entity |
@@ -104,8 +104,8 @@ List connected accounts with cursor pagination. Filter by status and creation ti
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, checking if `limit` is within 1-20, authenticating `cursor` format (if available) |
 

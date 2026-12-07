@@ -1,6 +1,6 @@
 # Step 8 · Run acceptance tests
 
-> Corresponds to Harness Step `case_execution` (Harness is driven by front-end execution panels, AI only logs for determination. Here you are driven by the same rules in the dialogue).
+> Corresponds to Developer Harness step `case_execution`. The Harness interface drives execution, while this workflow follows the same evaluation rules in conversation.
 
 **Goal.** Run each required case in the planned order. The customer's integration sends real sandbox requests. The agent finds each call in the logs and evaluates it against the plan, then checks the Developer Center's server state to confirm a pass.
 **Completion criteria.** Every required case returned by `acceptance cases` has `status=FINISH`.
@@ -9,52 +9,52 @@ Tell the customer before execution that the agent's assessment is advisory. The 
 
 ## Precondition
 
-1. The project file `.worldfirst/acceptance-plan.json` exists, and its `caseOrderId` collection is consistent with `acceptance cases`. Otherwise, go back to the integrated instance planning step.
+1. Confirm that `.worldfirst/acceptance-plan.json` exists and its `caseOrderId` set matches the current `acceptance cases` response. If it differs, return to acceptance planning.
 2. The customer's integration must run with **sandbox** credentials from the system design. Make the webhook endpoint reachable for cases that require it. For local development, ask the customer to run `worldfirst listen --app-id <ClientId> --forward-to http://localhost:<port>` in a separate terminal.
 3. Use the customer's integration code, such as the running service, an endpoint, or an existing script, for the API call. With explicit consent, you may run an existing entry point in their project. Keep resource commands, `post`, and `trigger` out of the acceptance execution path.
 
-## Step 1: Synchronization progress
+## Step 1 · Synchronize progress
 
 Run `worldfirst acceptance cases --client-id <ClientId> --json` and join the server results to the plan by `caseOrderId` and `nodeDefineId`. Use the latest server case names, step order, `interfaceUrl`, `requestMethod`, and status. Read case execution order and pass criteria from the plan. Show cases by `execOrder`, step counts, current status, and remaining failures. If all cases are `FINISH`, continue to Completion.
 
-## Step 2: Execute the current case
+## Step 2 · Execute the current case
 
 Select the case with the lowest `execOrder` whose `status` is not `FINISH`. The customer may select a different case to run first.
 
 1. **Only one case can run per application at a time.** If another case is `PROCESSING`, notify the customer and run `worldfirst acceptance cancel --case-order-id <other-case-order-id> --client-id <ClientId> --json` to free the slot. Completed steps retain their progress.
 2. If the current case is not `PROCESSING`, start it with `worldfirst acceptance start --case-order-id <caseOrderId> --client-id <ClientId> --json`. Starting an already running case succeeds idempotently. Steps advance only with an active process.
-3. As serviceend `step` ascends, step 3 is implemented for each step that is not `FINISH` for status. After all steps have been adopted, "All steps for example < name > have been notified that the case has passed" and enter the next instance.
+3. Run step 3 for each unfinished case step in ascending order of the server's `step` field. After confirming every step, report the case as passed and proceed to the next case.
 
-## Step 3: Implementing a step
+## Step 3 · Execute and verify a case step
 
-1. Show client: `Steps i/n · <step name>`, target interface `<METHOD> <path>`, pass condition `<expect>`.
-2. Write down the start time T0 (current UTC time reduction by 2 minutes, tolerance for clock deviation), and ask the client to launch this call with an integrated code, and tell you when it is done.
-3. Query request log:
+1. Show `Steps i/n · <step name>`, the target endpoint `<METHOD> <path>`, and the pass criterion `<expect>`.
+2. Record the start time T0 as the current UTC time minus two minutes to allow for clock skew. Ask the customer to send the request from their integration and confirm when it completes.
+3. Query the request log.
 
    ```bash
    worldfirst logs api --app-id <ClientId> --env SANDBOX --start <T0 RFC3339> --size 50 --json
    ```
 
-   Expand `logDateGroups[].logMessages[]`, filter the record of the target interface, process from new to old as requested:
+   Expand `logDateGroups[].logMessages[]` and check matching records from newest to oldest.
    - Path matching. Strip the scheme, host, query, and leading and trailing slashes. Compare `requestMessage.url` with `interfaceUrl` case-insensitively. An exact match or one path ending in the other is a match.
    - Method matching. Require the methods to match if both sides provide one.
-   - Step `interfaceUrl` is not an external path starting with `/` (e.g. an internal interface name or event code) that cannot be matched from the request log: Event encoding step recheck `worldfirst logs notify --app-id <ClientId> --env SANDBOX --start <T0> --json`, whether the notification is delivered, whether the client endpoint should be successful. The rest is directly based on the service end progress of step 5, and the client is informed.
-4. No hits on the log: tell the client that "not having caught the call of < METHOD path", point to common reasons (with production or incorrect documentation, wrong gateway address, request failed before reaching the gateway, log slightly delayed), ask the client to confirm and retry, or to re-examine at a moment.
-5. **Decision** (Accessing the record of a life by article until one passes):
+   - If `interfaceUrl` is an internal name or event code instead of a request path, check webhook delivery with `worldfirst logs notify --app-id <ClientId> --env SANDBOX --start <T0> --json` when applicable. For other steps, explain that confirmation comes from the server state checked below.
+4. If no matching call appears, report the missing method and path. Check for the wrong environment or gateway, a request that did not reach WorldFirst, or a delayed log. Ask the customer to verify and retry or request another check.
+5. Evaluate each matching record against the pass criteria until one passes.
    - Use the stated pass criteria as the sole basis. Preserve all conditions and add none.
-   - Parsing `responseMessage.responseBody` (possibly a transposition JSON string, one layer to be parsed) and asserting a business field under pass conditions. Not based on a field such as top level access or internal result code.
-   - Logs clearly belong to other interfaces, or are judged not to pass and indicate missing points when information is insufficient to judge.
-   - The client 's conclusions and key basis are first told in one sentence (only relevant fields are taken, not entire dump requests/ response to the report).
-6. **Check server for determination through**: Execute `worldfirst acceptance detail --case-order-id <caseOrderId> --client-id <ClientId> --json`, steps to find the `nodeDefineId`:
-   - `status=FINISH` This step is adopted, and the next step is taken.
+   - Parse `responseMessage.responseBody`, decoding a JSON-encoded string if needed. Evaluate the business fields specified by the pass criteria instead of relying on transport status or internal result identifiers.
+   - Skip records for other endpoints. If a matching record lacks enough information, identify the missing evidence.
+   - Report the assessment and the relevant fields without including complete request or response bodies.
+6. Verify the server state. Run `worldfirst acceptance detail --case-order-id <caseOrderId> --client-id <ClientId> --json` and find the step by `nodeDefineId`.
+   - If `status=FINISH`, continue to the next step.
    - If the step is not `FINISH`, allow about 10 seconds for the asynchronous server event and recheck up to 3 times. If it still has not advanced, report the actual status and ask the customer to request another check later. Do not claim it passed.
-7. **Decision not adopted**: Description of specific reasons for non-compliance with pass requirements and proposed amendments. After the customer has modified the code and re-launched the call, restart from point 2 of this step (re-record T0).
+7. If the step fails the checks, show the unmet condition and the corresponding correction. After the customer resends the call, record a new T0 and repeat the log checks.
 
-## Stop and Switch
+## Stop and switch
 
-- Client request to stop: Execute the currently running case `acceptance cancel`, inform the client that the completed step is kept, and continue next time.
-- Client requests to switch to another case: first `acceptance cancel` current case, then target one at step 2.
+- To stop, cancel the active case with `acceptance cancel` and tell the customer that completed steps retain their progress.
+- To switch cases, run `acceptance cancel` for the active case, then start the requested case in step 2.
 
 ## Completed
 
-Once again `acceptance cases`, all cases are required `status=FINISH` timebook step `DONE`: inform that "all must have been passed" and ask whether to enter the submission for publication. List if there are still unpassed examples, and continue.
+Run `acceptance cases` again. If every required case has `status=FINISH`, mark this step `DONE`, confirm completion, and ask whether to proceed to release submission. Otherwise, list the remaining cases and continue testing.

@@ -1,18 +1,18 @@
-# Transaction Management Module
+# Trade orders
 
 ## Official documentation
 
-- [WorldFirst Developer Document - Trade Order](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/trade_order)
+- [WorldFirst documentation - Trade Order](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/trade_order)
 - [submitTradeOrder](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/submit_trade_order) | [inquiryTradeOrder](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_trade_order) | [notifyTradeOrder](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_trade_order)
 
-## Pre-Generation Question (MUST ASK)
+## Required clarification before generating code
 
 **Yes.** Ask the user before generating the code:
 
 **What business scenes do you need to support?**
 
 | Scenario | Description | Interface to be generated |
-|------|------|---------------|
+| --- | --- | --- |
 | PAY_INTO_CHINA B2C FX conversion | Upload B2C transaction order for FX conversion | All three interfaces: submitTradeOrder, inquiryTradeOrder, notifyTradeOrder |
 | CREATE_B2B_ORDERS (B2B order association) | Uploading B2B order association funds | Only submitTradeOrder |
 | Both. | Generate a full package | All three interfaces, inquiryTradeOrder and notifyTradeOrder labels only apply to PAY_INTO_CHINA |
@@ -20,10 +20,10 @@
 ## Endpoints
 
 | Endpoint | Directory | Description |
-|------|------|------|
+| --- | --- | --- |
 | Submit transaction | `submit-trade-order/` | Call submitTradeOrder interface, upload transaction order (B2C/ B2B) |
 | Query order result | `inquiry-trade-order/` | Call inquiryTradeOrder interface, query upload results (PAY_INTO_CHINA only) |
-| Trade order notification | `notify-trade-order/` | Processing WF Astral callback notifications (only PAY_INTO_CHINA) |
+| Trade order notification | `notify-trade-order/` | Processing WorldFirst Astral callback notifications (only PAY_INTO_CHINA) |
 
 ## Integration workflow
 
@@ -32,7 +32,7 @@
 1. Call submitTradeOrder Upload transaction order (sceneCode=`PAY_INTO_CHINA`)
 2. If resultStatus = U (UNKNOWN_EXCEPTION), use former requestId to try again
 3. Call inquiryTradeOrder (using the same requestId) if you need to actively query the result
-4. Or receive the WF asynchronous callback through notifyUrl.
+4. Or receive the WorldFirst asynchronous callback through notifyUrl.
 
 ### CREATE_B2B_ORDERS (B2B order association)
 

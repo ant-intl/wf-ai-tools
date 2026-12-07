@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Deposits",
+  "title": "List deposits",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_deposits.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -14,30 +14,30 @@
         },
         "status": {
           "type": "string",
-          "description": "Filter by Life Cycle Status (DepositStatus Enumeration)"
+          "description": "Filter by Life Cycle Status (DepositStatus Enumeration)."
         },
         "type": {
           "type": "string",
-          "description": "Filter by Business Type (DepositType Embrace)"
+          "description": "Filter by Business Type (DepositType Embrace)."
         },
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "Filter by currency (three letters code ISO-4217)"
+          "description": "Filter by currency (three letters code ISO-4217)."
         },
         "fromCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Create time frame start (in ISO 8601 format, include) which must be used in conjunction with `toCreatedAt`"
+          "description": "Create time frame start (in ISO 8601 format, include) which must be used in conjunction with `toCreatedAt`."
         },
         "toCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "End of creation time frame (in ISO 8601 format, including), must be used in conjunction with `fromCreatedAt`"
+          "description": "End of creation time frame (in ISO 8601 format, including), must be used in conjunction with `fromCreatedAt`."
         },
         "cursor": {
           "type": "string",
-          "description": "Pagination cursor. Omit it on the first request. For later requests, use `nextCursor` or `prevCursor` from the preceding response. The cursor is valid for 7 days"
+          "description": "Pagination cursor. Omit it on the first request. For later requests, use `nextCursor` or `prevCursor` from the preceding response. The cursor is valid for 7 days."
         }
       }
     },
@@ -46,7 +46,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -153,15 +153,15 @@
               }
             }
           },
-          "description": "List of deposit records, in descending order of `createdAt`"
+          "description": "List of deposit records, in descending order of `createdAt`."
         },
         "nextCursor": {
           "type": "string",
-          "description": "Next Cursor, empty means no more data"
+          "description": "Cursor for the next page. An empty value indicates that there are no more results."
         },
         "prevCursor": {
           "type": "string",
-          "description": "Previous Cursor, first page is `null`"
+          "description": "Previous Cursor, first page is `null`."
         }
       },
       "required": [

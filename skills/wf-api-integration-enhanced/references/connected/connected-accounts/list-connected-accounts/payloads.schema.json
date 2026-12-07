@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Connected Accounts",
+  "title": "List connected accounts",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_connected_accounts.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -11,25 +11,25 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 20,
-          "description": "Number of records per page, range of values 1-20"
+          "description": "Number of records per page, range of values 1-20."
         },
         "cursor": {
           "type": "string",
-          "description": "Initial request omitted, follow-up request passed on to last responded `nextCursor` or `prevCursor`"
+          "description": "Omit this field in the initial request. For subsequent requests, pass the returned `nextCursor` or `prevCursor`."
         },
         "status": {
           "type": "string",
-          "description": "Filter by Account Status (AccountStatus enumerate). Returns all status if omitted"
+          "description": "Filter by Account Status (AccountStatus enumerate). Returns all statuses if omitted."
         },
         "fromCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Create time frame start (in ISO 8601 format, include) which must be used in conjunction with `toCreatedAt`"
+          "description": "Create time frame start (in ISO 8601 format, include) which must be used in conjunction with `toCreatedAt`."
         },
         "toCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "End of creation time frame (in ISO 8601 format, including), must be used in conjunction with `fromCreatedAt`"
+          "description": "End of creation time frame (in ISO 8601 format, including), must be used in conjunction with `fromCreatedAt`."
         }
       },
       "required": [
@@ -41,7 +41,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -346,15 +346,15 @@
             }
           },
           "maxItems": 20,
-          "description": "List of associated accounts records (basic information), in `createdAt` descending order, up to 20"
+          "description": "List of associated accounts records (basic information), in `createdAt` descending order, up to 20."
         },
         "nextCursor": {
           "type": "string",
-          "description": "Next Cursor, empty means no more data"
+          "description": "Cursor for the next page. An empty value indicates that there are no more results."
         },
         "prevCursor": {
           "type": "string",
-          "description": "Previous Cursor, first page is `null`"
+          "description": "Previous Cursor, first page is `null`."
         }
       },
       "required": [

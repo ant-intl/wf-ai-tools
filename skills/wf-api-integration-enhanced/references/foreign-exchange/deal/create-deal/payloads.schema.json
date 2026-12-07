@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Deal",
+  "title": "Create a deal",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_deal.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "requestId": {
           "type": "string",
-          "description": "Idempotency ID, to prevent duplicate submission, must be the only request for each creation transaction"
+          "description": "Idempotency ID, to prevent duplicate submission, must be the only request for each creation transaction."
         },
         "quoteId": {
           "type": "string",
-          "description": "Quote ID, fetched from Quote API, Quote must be valid and unexpired at the time the transaction was created"
+          "description": "Quote ID, fetched from Quote API, Quote must be valid and unexpired at the time the transaction was created."
         }
       },
       "required": [
@@ -26,11 +26,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
-          "description": "Unique Identifier for Transactions"
+          "description": "Unique Identifier for Transactions."
         },
         "requestId": {
           "type": "string"
@@ -42,7 +42,7 @@
             "UNFUNDED_SPOT",
             "FORWARD"
           ],
-          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD"
+          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD."
         },
         "quote": {
           "type": "object",
@@ -65,15 +65,15 @@
               "format": "date-time"
             }
           },
-          "description": "Quote Info"
+          "description": "Quote information."
         },
         "sellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Sell amount"
+          "description": "Sell amount."
         },
         "buyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Buy amount"
+          "description": "Buy amount."
         },
         "creditSupport": {
           "type": "object",
@@ -91,7 +91,7 @@
               "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
             }
           },
-          "description": "Credit support information, only FORWARD transaction returns"
+          "description": "Credit support information, only FORWARD transaction returns."
         },
         "settlementPeriod": {
           "type": "object",
@@ -111,51 +111,51 @@
               ]
             }
           },
-          "description": "Settlement cycle information, UNFUNDED_SPOT and FORWARD transactions return"
+          "description": "Settlement cycle information, UNFUNDED_SPOT and FORWARD transactions return."
         },
         "unSettleBuyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Unsettled purchase amount, returns when UNFUNDED_SPOT/FORWARD and status is PROCESSING/CANCELLED"
+          "description": "Unsettled purchase amount, returns when UNFUNDED_SPOT/FORWARD and status is PROCESSING/CANCELLED."
         },
         "unSettleSellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Unsettled sales amount, returned when UNFUNDED_SPOT/FORWARD and status is PROCESSING/CANCELLED"
+          "description": "Unsettled sales amount, returned when UNFUNDED_SPOT/FORWARD and status is PROCESSING/CANCELLED."
         },
         "cancelFeeAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Cancel fee amount, return when status is CANCELLED"
+          "description": "Cancel fee amount, returned when status is CANCELLED."
         },
         "status": {
           "type": "string",
-          "description": "Current transaction status"
+          "description": "Current transaction status."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transaction creation time (in ISO 8601 format)"
+          "description": "Transaction creation time (in ISO 8601 format)."
         },
         "settledAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transaction Settlement Time (in ISO 8601 format), only returns after settlement"
+          "description": "Transaction Settlement Time (in ISO 8601 format), only returns after settlement."
         },
         "cancelledAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transactions cancelled (in ISO 8601 format), return only after cancellation"
+          "description": "Transactions cancelled (in ISO 8601 format), return only after cancellation."
         },
         "failedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transaction failed time (in ISO 8601 format), only returns when status is FAILED"
+          "description": "Transaction failed time (in ISO 8601 format), only returns when status is FAILED."
         },
         "failureCode": {
           "type": "string",
-          "description": "Failed code, return only when status is FAILED"
+          "description": "Failed code, returned only when status is FAILED."
         },
         "failureMessage": {
           "type": "string",
-          "description": "Failed to describe information, returns only when status is FAILED"
+          "description": "Failed to describe information, returns only when status is FAILED."
         }
       },
       "required": [

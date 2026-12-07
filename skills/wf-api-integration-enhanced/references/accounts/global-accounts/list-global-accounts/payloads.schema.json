@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Global Accounts",
+  "title": "List global accounts",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_global_accounts.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,15 +9,15 @@
       "properties": {
         "bankRegion": {
           "type": "string",
-          "description": "Filter by Bank Area (ISO 3166)"
+          "description": "Filter by Bank Area (ISO 3166)."
         },
         "nickName": {
           "type": "string",
-          "description": "Filter by nick of account"
+          "description": "Filter by nick of account."
         },
         "status": {
           "type": "string",
-          "description": "Filter by Account Status (`PROCESSING` / `ACTIVE` / `FAILED` / `CLOSED`)"
+          "description": "Filter by Account Status (`PROCESSING` / `ACTIVE` / `FAILED` / `CLOSED`)."
         },
         "supportedFeatures": {
           "type": "array",
@@ -44,17 +44,17 @@
               }
             }
           },
-          "description": "Filter with open collection capacity"
+          "description": "Filter with open collection capacity."
         },
         "fromCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Filter starting at creation time (include, ISO 8601)"
+          "description": "Filter starting at creation time (include, ISO 8601)."
         },
         "toCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Filter on creation deadline (inclusive, ISO 8601)"
+          "description": "Filter on creation deadline (inclusive, ISO 8601)."
         },
         "limit": {
           "type": "integer",
@@ -63,7 +63,7 @@
         },
         "cursor": {
           "type": "string",
-          "description": "Page Cursor, using last responded `nextCursor` or `prevCursor`"
+          "description": "Page Cursor, using last responded `nextCursor` or `prevCursor`."
         }
       }
     },
@@ -72,7 +72,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call result"
+          "description": "API result."
         },
         "items": {
           "type": "array",
@@ -170,7 +170,7 @@
             }
           },
           "maxItems": 20,
-          "description": "Global list of accounts, up to 20"
+          "description": "Global list of accounts, up to 20."
         },
         "nextCursor": {
           "type": [

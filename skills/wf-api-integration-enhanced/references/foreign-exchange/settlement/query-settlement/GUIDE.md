@@ -1,4 +1,4 @@
-# Query a Settlement integration guide
+# Query a settlement
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the complete details of a settlement by ID, including amounts, quote details
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:09:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,13 +35,13 @@ Get the complete details of a settlement by ID, including amounts, quote details
 
 ## Response parameters
 
-### SettlementQuote Object
+### SettlementQuote object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `quoteId` | string | Quote Unique Identifier |
 | `currencyPair` | string | Currency pair, ISO 4217 format (e.g. USD/HKD) |
-| `clientRate` | decimal | Client exthange rate, up to 8-bit decimal |
+| `clientRate` | decimal | Client exchange rate, up to up to eight decimal places |
 | `effectiveAt` | datetime | Quote Entry into Force Time (in ISO 8601 format) |
 | `expiresAt` | datetime | Quote interpretation time (in ISO 8601 format) |
 
@@ -78,13 +78,13 @@ Get the complete details of a settlement by ID, including amounts, quote details
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `UNKNOWN_EXCEPTION` | U | Unknown error | Contact WorldFirst Technical support |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Verify whether the settlement ID is provided and in the correct format |
 | `USER_NOT_EXIST` | F | User does not exist | Validate API certificates and business accounts |
-| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure API Key has FX clearance |
+| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure API key has FX clearance |
 | `FUND_ORDER_NOT_EXIST` | F | Settlement does not exist | Verify that settlement ID is correct and belongs to the current account |
 
 ## Integration

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Beneficiaries",
+  "title": "List beneficiaries",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_beneficiaries.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -11,11 +11,11 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "description": "Number of records per page, range 1-100, default `20`"
+          "description": "Number of records per page, range 1-100, default `20`."
         },
         "cursor": {
           "type": "string",
-          "description": "Pagination cursor, taken from last responded `nextCursor` or `prevCursor`, first request not transmitted"
+          "description": "Pagination cursor, taken from last responded `nextCursor` or `prevCursor`, first request not transmitted."
         },
         "accountType": {
           "type": "string",
@@ -23,7 +23,7 @@
             "BANK_ACCOUNT",
             "DIGITAL_WALLET"
           ],
-          "description": "Filter by account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`"
+          "description": "Filter by account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`."
         },
         "entityType": {
           "type": "string",
@@ -31,7 +31,7 @@
             "COMPANY",
             "PERSONAL"
           ],
-          "description": "Filter by entity type: `COMPANY`, `PERSONAL`"
+          "description": "Filter by entity type: `COMPANY`, `PERSONAL`."
         },
         "relationType": {
           "type": "string",
@@ -40,7 +40,7 @@
             "THIRD_PARTY",
             "RELATED_MERCHANT"
           ],
-          "description": "Filter by Relationship Type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`"
+          "description": "Filter by Relationship Type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`."
         },
         "paymentType": {
           "type": "string",
@@ -48,28 +48,28 @@
             "LOCAL",
             "CROSS"
           ],
-          "description": "Press payment method filter: `LOCAL`, `CROSS`"
+          "description": "Filter by payment method filter: `LOCAL`, `CROSS`."
         },
         "nickname": {
           "type": "string",
           "maxLength": 70,
-          "description": "Filter with display name, supports fuzzy matching, up to 128 characters"
+          "description": "Filter with display name, supports fuzzy matching, up to 128 characters."
         },
         "accountName": {
           "type": "string",
-          "description": "Filter by account holder name"
+          "description": "Filter by account holder name."
         },
         "accountNumber": {
           "type": "string",
-          "description": "Filter on bank account number to support fuzzy matches"
+          "description": "Filter on bank account number to support fuzzy matches."
         },
         "iban": {
           "type": "string",
-          "description": "Press IBAN Filter"
+          "description": "Filter by IBAN Filter."
         },
         "certificateNo": {
           "type": "string",
-          "description": "Filter by ID number"
+          "description": "Filter by ID number."
         },
         "currencyList": {
           "type": "array",
@@ -77,7 +77,7 @@
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
-          "description": "Filter by currency, each element is ISO 4217 with three letters code, up to 20 elements"
+          "description": "Filter by currency, each element is ISO 4217 with three letters code, up to 20 elements."
         },
         "referenceBeneficiaryId": {
           "type": "string"
@@ -89,7 +89,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call results, see [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)"
+          "description": "API result. See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
         },
         "items": {
           "type": "array",
@@ -253,7 +253,7 @@
             }
           },
           "maxItems": 100,
-          "description": "list of benefiscarys, up to 100 per page"
+          "description": "List of benefiscarys, up to 100 per page."
         },
         "nextCursor": {
           "type": [

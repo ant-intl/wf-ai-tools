@@ -1,4 +1,4 @@
-# Authorize integration guide
+# Authorize
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -26,7 +26,7 @@ https://{domain}/api/open/v1/oauth/authorize?clientId=3K5YHP442YBE9W0xxxx&redire
 
 ## Response parameters
 
-After the user has been authorized, WorldFirst redirects the user to your `redirectUri`, URL carries the following parameters:
+After the user grants access, WorldFirst redirects to your `redirectUri` with the response parameters in the query string.
 
 ### Response example
 
@@ -36,18 +36,18 @@ https://redirectUri.com/callback?authCode=SG_WDFTW3HK_2828881301697638178237324x
 
 ## Error codes
 
-This interface is reoriented for browsers, does not return standard JSON error code. When authorization fails, WorldFirst displays the error information directly on the authorized page.
+This endpoint uses browser redirects. When authorization fails, WorldFirst displays the error on the authorization page.
 
 ## Integration
 
-Construct HTTPS Authorisation URL by this page parameter, encode URL for each query parameter, redirect the user's browser to the `state` that is stored and verify the [In exchange for access tokens.](../request-token/GUIDE.md) contract. See [JSON Schema](payloads.schema.json) for authorization and callback query parameters.
+Build the HTTPS authorization URL and URL-encode each query parameter. Store `state` before redirecting the user's browser. Verify the returned `state` against the stored value, then [exchange the authorization code for an access token](../request-token/GUIDE.md). See the [JSON Schema](payloads.schema.json) for the request and callback query parameters.
 
 ## Implementation notes
 
-- **Browserend Redirection**: This interface is not a standard API call, URL does not transmit client support (e.g. signature, Client-Id Header)
-- **Open only to approved partners**: To contact WorldFirst for approval
-- **State Parameters**: Unsuspectable random string must be used, recommending at least 32 characters to prevent CSRF attacks
-- **redirectUri Match**: must be fully consistent with URI entered at OAuth application registration (including protocol, domain name, path)
-- **Authorisation code value period**: 10 minutes, available only once, after expiry or use, to re-launch the authorization process
-- **Scope Encoding**. Encode spaces in URL as `%20` instead of `+` so the value can be parsed reliably.
-- **referenceAccountId**: The same WorldFirst account may authorize multiple platform shops through a different `referenceAccountId`
+- **Browser redirects.** Send the user to the authorization URL. Keep signatures and `Client-Id` headers out of this browser request.
+- **Partner access.** Contact WorldFirst for approval before using this endpoint.
+- **State parameter.** Use an unpredictable random string for `state` to protect against CSRF. The recommended length is at least 32 characters.
+- **Redirect URI.** Match the registered `redirectUri` exactly, including scheme, domain, and path.
+- **Authorization code.** The code expires after 10 minutes and is single-use. Restart authorization after the code expires or has been used.
+- **Scope encoding.** Encode spaces in URL as `%20` instead of `+` so the value can be parsed reliably.
+- **Reference account.** A single WorldFirst account can authorize multiple shops by using a distinct `referenceAccountId` for each shop.

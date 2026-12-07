@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query Account Balance",
+  "title": "Query balance",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_account_balance.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -13,7 +13,7 @@
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
-          "description": "ISO 4217 list of currency codes, up to 50. Returns all currencies empty"
+          "description": "ISO 4217 list of currency codes, up to 50. Returns all currencies empty."
         },
         "balanceTypes": {
           "type": "array",
@@ -26,11 +26,11 @@
               "OVERFLOW_BALANCE"
             ]
           },
-          "description": "Balance type, default `NORMAL_BALANCE`. Optional value: `NORMAL_BALANCE`, `SAME_NAME_TOP_UP_BALANCE`, `BUDGET_BALANCE`"
+          "description": "Balance type, default `NORMAL_BALANCE`. Optional value: `NORMAL_BALANCE`, `SAME_NAME_TOP_UP_BALANCE`, `BUDGET_BALANCE`."
         },
         "budgetAccountId": {
           "type": "string",
-          "description": "Budget account ID. When `balanceTypes` contains `BUDGET_BALANCE` **Required**"
+          "description": "Budget account ID. When `balanceTypes` contains `BUDGET_BALANCE` **Required**."
         }
       },
       "allOf": [
@@ -60,7 +60,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "balances": {
           "type": "array",
@@ -83,7 +83,7 @@
             }
           },
           "maxItems": 500,
-          "description": "List of Balances"
+          "description": "List of Balances."
         }
       },
       "required": [

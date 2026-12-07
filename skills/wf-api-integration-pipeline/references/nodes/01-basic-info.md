@@ -1,49 +1,49 @@
-# Step 1 . Basic Information (Integrational Purpose Identification  Contracting  Create Application)
+# Step 1 · Create a sandbox application
 
-> Corresponds to Harness Node `basic_info` (skill: wf-api-intent-reconvention).
+> Corresponds to Developer Harness step `basic_info`.
 
-**Objective**: Guide customers to API, sign the API service agreement, select authentication and create sandbox applications.
-**Signing completed**: `app create` has returned successfully to ClientId at the beginning of `SANDBOX_`, or the client has selected an existing V2 application.
+**Goal.** Select the APIs, sign the API service agreement, choose an authentication method, and create a sandbox application.
+**Completion criteria.** `app create` returns a Client ID prefixed with `SANDBOX_`, or the customer selects an existing V2 application.
 
 ## Sources
 
-- The only source of the interface directory is the real-time return of `worldfirst app catalog --json`, structured as category  mode  interface. Key field: `interfaceId` (Creating, used for change application), `funcName`, `requestMethod`, `url`, `docUrl`, `integrated`.
-- It is strictly forbidden to list interfaces by memory or to create `interfaceId`. Press [cli.md "Error code processing"](../cli.md#handle-error-codes) to explain the cause and stop when the directory fails, and there is no static pocket directory.
-- The classification of Chinese names is cross-referenced to the following (the new classification uses the original name directly):
+- Use `worldfirst app catalog --json` as the source of truth for the API catalog. It groups APIs by category and module. Use `interfaceId` for application creation and updates, and read `funcName`, `requestMethod`, `url`, `docUrl`, and `integrated` from the current response.
+- If the catalog request fails, follow the [CLI error handling guidance](../cli.md#handle-error-codes) and stop. Use the current server-provided API names and `interfaceId` values.
+- Use the following category labels when presenting the catalog. Preserve the original `categoryName` for unlisted categories.
 
-| categoryName | Chinese Name | Group |
-|---|---|---|
+| `categoryName` | Category | Group |
+| --- | --- | --- |
 | AccountManagement | Account management | Fund management category |
 | GlobalPayout | Global payments | Fund management category |
-| ForeignExchange | Foreign transaction | Fund management category |
+| ForeignExchange | Foreign exchange | Fund management |
 | Receivings | Collection management | Fund management category |
-| Issuing | Card product issuing | Platforms and support categories |
-| Connected | Platform agreed account management | Platforms and support categories |
-| StatementManagement | Reconciliation with Report | Platforms and support categories |
-| Supporting | Documents and documents management | Platforms and support categories |
-| Authorization | Identification | Platforms and support categories |
+| Issuing | Card issuing | Platforms and supporting services |
+| Connected | Connected account management | Platforms and supporting services |
+| StatementManagement | Reconciliation and reporting | Platforms and supporting services |
+| Supporting | Documents and supporting services | Platforms and supporting services |
+| Authorization | Authorization | Platforms and supporting services |
 
-## Step 0: Scene route
+## Step 0 · Choose the application flow
 
-- Progress file with `draft`: treated in accordance with [state.md](../state.md#determine-where-to-resume-from-server-state) Article 5 (continue to build/ abandon to recommence).
-- No progress: Ask the client "New application" or "Use existing application".
-  - Use existing application: Execute `worldfirst app list --page-size 50 --json`, list only `appVersion=V2` applications (applicable name, ClientId, status, authentication method), ask the client to select. V1 applications not supported, explain why. What applications are authorized to the current CLI login may be marked in conjunction with `worldfirst app granted --json` applications. Unauthorized applications require customer execution `worldfirst login --reauth` after the permission page ticking. Select `app overview`, demonstrate application basic information and integration API (lists are empty with a "change integration" API "addition), write progress documents (`activeClientId`, `basic_info=DONE`), and then press [state.md](../state.md#determine-where-to-resume-from-server-state) for follow-up step.
-  - New Application: Enter Step 1.
+- If progress contains `draft`, follow item 5 of the [resume guidance](../state.md#determine-where-to-resume-from-server-state) and ask whether to resume or start again.
+- For a new session, ask whether to create an application or use an existing one.
+  - To use an existing application, run `worldfirst app list --page-size 50 --json` and present applications with `appVersion=V2`, including their names, client IDs, states, and authentication methods. Explain the V2 requirement if needed. Use `worldfirst app granted --json` to identify authorized applications. For an unauthorized application, ask the customer to run `worldfirst login --reauth` and grant access. Use `app overview` to show application details and its integrated APIs, then record `activeClientId` and `basic_info=DONE`. Follow the [resume guidance](../state.md#determine-where-to-resume-from-server-state) to find the next step. If the API list is empty, offer to update it.
+  - To create an application, proceed to step 1.
 
-The client can at any time reverse the pre-revision option in step 1-5 (e.g. re-selection, adjust interface list, change name).
+The customer can revise earlier selections in steps 1–5 before creating the application.
 
-## Step 1: Integrating purpose (multiple options)
+## Step 1 · Select integration goals
 
-Let's start with a welcoming phrase: "Hello, I am the WorldFirst Smart Integration Assistant, and we're going to determine the business scene that you want to integrate..." and then we're going to execute `app catalog`, and we're going to list the categories as "Fund Management Class/ Platform and Support Group" and we're going to add a Chinese-language note for each of them. Clients can reply to the numbers, name or "all".
+Briefly introduce the WorldFirst integration assistant and ask which business scenarios the customer wants to support. Run `app catalog`, number the categories in the fund management and platforms and supporting services groups, and add a short description in Chinese. Accept a number, category name, or all categories.
 
 - When the client is uncertain, a brief description of the core values of each scene helps make decisions.
-- Client reply "All": use all interfaces in the directory as selected list, skip step 2, go straight to step 3.
-- The client asked for an interface that was not available in the directory: "The interface is not open in the Development Center."
-- Write after selection `draft.categories` ( `draft.step="features"`).
+- If the customer selects all categories, select every API in the catalog and proceed to step 3.
+- If a requested API is absent, explain that it is unavailable for integration in the Developer Center.
+- Save the selected categories in `draft.categories` and set `draft.step="features"`.
 
-## Step 2: Functional detail
+## Step 2 · Review required API capabilities
 
-For each classification selected by the client, the interface list is developed by module:
+Group the APIs under the modules in each selected category.
 
 ```text
 Account Management
@@ -54,39 +54,39 @@ Account Management
     3. Create a global account        POST /api/open/v1/globalAccounts/create
 ```
 
-- Up to 4 modules at a time, over-timed batch display. Interface name is described in Chinese, attached to `requestMethod url`.
-- Client response number. "All" means all interfaces to this batch or this classification.
-- The client has not chosen a single interface: "At least one interface API needs to be selected to continue", returning to step 1.
-- After selection, check the directory back by interface to get `interfaceId`, write `draft.interfaceIds` (`draft.step="contract"`).
+- Present up to four modules at a time. Describe each API in Chinese and include `requestMethod url`.
+- Accept the customer's numbered selections. Interpret “all” as every API in the current batch or category.
+- If the customer selects zero APIs, explain that at least one is required and return to step 1.
+- Resolve each selected API to its `interfaceId`, save `draft.interfaceIds`, and set `draft.step="contract"`.
 
-## Step 3: API Signing of service agreements
+## Step 3 · Sign the API service agreements
 
 Run `worldfirst contract status --json` each time this step is entered. The customer may already have signed through another channel. The agreement applies to the user and is independent of the application, so `--app-id` is optional.
 
-1. `data.signed=true`: Without signing, go straight to step 4 (`draft.step="naming"`).
+1. With `data.signed=true`, proceed to step 4 and set `draft.step="naming"`.
 2. `data.signed=false`: Execute `worldfirst contract config --json`, show clients:
-   - API service agreement, version `data.agreementVersion`, link `data.apiProtocolUrl`, **Display as it is, do not rewrite or fabricate**.
-   - This selected interface is listed by category for customer reconciliation.
-   - Option 1: 1) I have read and agreed, signing protocol 2) needs to adjust interface list 3) is not signed yet.
-3. Client selects to sign: Execute `worldfirst contract sign --consent --json`. `data.signed=true` (`alreadySigned=true` is also considered successful) Informs the signing success, enters step 4 (`draft.step="naming"`. Explains the real reasons for failure, provides "retry signing" / not signing, does not enter step 4.
-4. Client selection adjustment: Go back to step 2, confirm the list before executing this step.
-5. Client chooses not to sign: to clearly inform that the application cannot be created without signing the agreement, and the process stops here.
-6. CLI Call failed (`AUTH_*` / `NETWORK_ERROR` / `API_ERROR`: As it is stated, signing status cannot be guessed, nor can you skip signing creation application.
+   - Display the service agreement version from `data.agreementVersion` and its original link from `data.apiProtocolUrl`.
+   - List the selected APIs by category for review.
+   - Ask the customer to sign, revise the API list, or defer signing.
+3. With the customer's consent, run `worldfirst contract sign --consent --json`. If `data.signed=true` or `alreadySigned=true`, confirm signing, set `draft.step="naming"`, and proceed to step 4. On failure, explain the cause and offer to retry or defer signing.
+4. To revise the list, return to step 2 and confirm the revised selection before restarting this step.
+5. If the customer defers signing, explain that the signed agreement is required to create an application. Resume this step when the customer is ready to sign.
+6. If the CLI reports `AUTH_*`, `NETWORK_ERROR`, or `API_ERROR`, explain the error and wait until the signing status can be verified.
 
-## Step 4: Apply Naming
+## Step 4 · Name the application
 
-Generate the recommended name by the selected scenario, and ask the client to confirm or enter a new name:
+Suggest a name based on the selected scenarios and ask the customer to confirm it or enter a different name.
 
-- Validation rules: 3–20 characters, only letters, numbers, Chinese and underlined, no spaces or other symbols.
-- Generating rules: Single scene "WF_ "+ scene keyword +" integration (e.g. `WF_Global payments integration`. Double scenario" WF_ "+ two keywords + "integration." WF_ "+ key keyword + "integration." All scenes `WF_Global setup.`. Shorten keywords when more than 20 characters are exceeded ("global payment"  payment", "foreign transaction" transaction" ).
-- If non-compliance, state the cause and ask again... confirm and write to `draft.appName` (`draft.step="auth_method"`).
+- Use 3–20 characters: letters, digits, Chinese characters, and underscores.
+- Start with `WF_`. For one or two scenarios, add the scenario keywords and an integration suffix. For three or more, use the primary keyword and a combined-integration suffix. For all scenarios, use an all-scenarios label. Shorten keywords to fit the limit.
+- Explain validation errors and ask for a valid name. Save the confirmed value as `draft.appName` and set `draft.step="auth_method"`.
 
-## Step 5: Select authentication and create application
+## Step 5 · Select authentication and create application
 
-The client must be given the option of authentication before being created, without defaulting to choose for the client:
+Ask the customer to choose one authentication method before creating the application.
 
-1. **API key (API_KEY, new integration recommended for official documents)**. Send `Authorization: Bearer <API Key>` in the request header. Verify webhooks using HMAC-SHA256 and the Webhook Secret. The request does not require signing.
-2. **RSA Key pair (RSA)**. Sign each request with the private key using SHA256withRSA. Verify responses and notifications with the WorldFirst public key. Upload a 2048-bit RSA public key.
+1. **API key (`API_KEY`).** Recommended for new integrations. Send `Authorization: Bearer <API Key>` and verify webhooks with the webhook secret and HMAC-SHA-256.
+2. **RSA key pair (`RSA`).** Sign requests with the private key using SHA256withRSA. Verify responses and notifications with the WorldFirst public key. Upload a 2048-bit RSA public key.
 
 The authentication method cannot change after creation. Once the customer has chosen, repeat the application name, authentication method, API count, and API list. Run the next command after confirmation.
 
@@ -94,41 +94,41 @@ The authentication method cannot change after creation. Once the customer has ch
 worldfirst app create --name "<app-name>" --interface-ids <id1,id2,...> --auth-method <API_KEY|RSA> --consent --json
 ```
 
-**Success** (returns to `data.appId`:
+**Successful response.** Use the Client ID from `data.appId`.
 
-1. Writing progress file: `activeClientId=<appId>`, new `apps.<appId>` (`appName`, `authMethod`, `basic_info=DONE`, `currentNode="webhook"`), `draft=null`.
-2. Execute `worldfirst login --json` silent sync when stderr prompts local application directory not updated (see cli.md).
+1. Set `activeClientId=<appId>` and create `apps.<appId>` with `appName`, `authMethod`, `basic_info=DONE`, and `currentNode="webhook"`. Set `draft=null`.
+2. If the CLI reports that its application catalog is out of sync, run `worldfirst login --json` to synchronize it. See the CLI reference.
 3. Show the customer the application name, ClientId, authentication mode, and API gateway URL. Read `data.value` from `worldfirst config get base_api_url --json`. If it is empty, use `region` from `whoami --verify` to resolve the gateway as follows. SG maps to `https://open-sea.worldfirst.com`, EU to `https://open-eu.worldfirst.com`, and US to `https://open-na.worldfirst.com`. If the gateway is still unclear, ask the customer to check the Developer Center.
 4. Offer to proceed to webhook subscriptions. Tell the customer they can also return later to change the integrated API list. Ask whether to continue.
 
 **On failure**, explain that application creation failed and summarize the actual CLI error. Use the corresponding recovery path below.
 
-| Reason | Processing |
-|---|---|
-| Apply name duplication or non-compliance | Give new suggested name, go back to step 4 |
-| Interface ID Exact or incomplete binding | Back to step 2, re-selecting based on real-time directory |
+| Cause | Resolution |
+| --- | --- |
+| Duplicate or invalid application name | Suggest a valid name and return to step 4. |
+| Invalid or incomplete API IDs | Refresh the catalog and return to step 2. |
 | No login or document expired | Ask the client to log in and try again. |
 | Unsupported authentication method | Ask the customer to choose again. Never switch authentication modes on their behalf. |
-| Temporary service end anomaly | Provide "Retry / Modify Application Name" |
+| Temporary server error | Offer to retry or change the application name. |
 
 Use the ClientId returned by the CLI. Report errors and confirm creation only after the CLI succeeds.
 
-## Change Integration API (New or existing applications readily available)
+## Update the integrated APIs
 
-When the client says "change integration API" or similar intent:
+When the customer asks to change the integrated APIs, follow this procedure.
 
-1. Use `integratedInterfaces` with `app overview` as the current integrated list. `app catalog` as an optional directory.
-2. Question 1: 1) Add integration API 2) Delete existing integration API.
-3. **Add** (Step-based orientation, not to make full catalogues at once):
-   1. Lists the modules "There are still new interfaces" (excludes all integrated modules), attach "N new interfaces" and ask the client to select the module.
-   2. The interface of **Not integrated** by selected module (integrated without occurrence), up to 4 modules per module, is selected by the client.
-   3. Summarize "this new" and "changed full list" and ask the client for confirmation.
-4. **Delete**: Numbering the current integrated interface (grouped by category), asking the client to give the number to delete, displaying the deleted list, asking the client for confirmation.
-5. Execute after confirmation **Full replacement** (transmit all interfaces ultimately retained ID, not incremental):
+1. Read the current API list from `integratedInterfaces` in `app overview`. Use `app catalog` to find available APIs.
+2. Ask whether to add or remove APIs.
+3. **Add APIs.** Present the available modules in batches.
+   1. List modules with unintegrated APIs and include the available API count for each.
+   2. Show the unintegrated APIs for up to four selected modules at a time and collect the customer's selections.
+   3. Show both the additions and the full proposed list for confirmation.
+4. **Remove APIs.** Number the current APIs by category, collect the selections to remove, and confirm the resulting list.
+5. After confirmation, submit the complete retained list of API IDs.
 
    ```bash
    worldfirst app update-interfaces --app-id <ClientId> --interface-ids <all-interface-ids> --json
    ```
 
-6. Success: A table displaying the latest integrated list API (based on the submission of the final list or a re- `app overview`. Reminds clients that the integration code needs to be supplemented or cleaned (back to step) when it has been generated, and that the case plan needs to be re-planned when it has been completed (service end case collection may change).
-7. Failed: Explains the reason and continues to guide. For example, online application needs to enter editing mode (`LIVE_EDITING`/ `EDIT_TESTING`) before the interface can be modified. ID Expiration needs to be re-selected. Temporary anomaly can be re-tryed.
+6. On success, show the resulting API list from the submitted selection or a fresh `app overview`. If integration code or an acceptance plan already exists, explain that changes may require updating the code and refreshing the plan.
+7. On failure, report the actual cause. A live application may need `LIVE_EDITING` or `EDIT_TESTING` state before updating. Refresh expired IDs or retry a temporary error as appropriate.

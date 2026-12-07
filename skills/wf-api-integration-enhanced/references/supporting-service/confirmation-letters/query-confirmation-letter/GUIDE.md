@@ -1,4 +1,4 @@
-# Query a Confirmation Letter integration guide
+# Query a confirmation letter
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Query the status and result of a confirmation letter download task. When it reac
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-27T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -86,8 +86,8 @@ Query the status and result of a confirmation letter download task. When it reac
 
 ## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
-|------------|--------------|---------------|-----------------|
+| Result code | Result status | Result message | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | success | — |
 | `PROCESS_FAIL` | F | A general business failure occurred. Do not retry. | The query cannot be completed, please verify whether the valid task identifier returned by `id` is based on the Create a Consultation Letter |
 

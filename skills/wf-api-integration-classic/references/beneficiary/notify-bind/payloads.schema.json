@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "notifyBindBeneficiary webhook integration guide",
+  "title": "Beneficiary binding webhook",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_bind_beneficiary and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -14,7 +14,7 @@
         },
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "Binding result"
+          "description": "Binding result."
         },
         "beneficiary": {
           "type": "object",
@@ -53,7 +53,7 @@
             "bindBeneficiaryRequestId",
             "status"
           ],
-          "description": "beneficial information (valued at result.resultStatus = S only)"
+          "description": "Beneficiary information (valued at result.resultStatus = S only)."
         }
       },
       "required": [
@@ -70,15 +70,15 @@
           "properties": {
             "resultCode": {
               "type": "string",
-              "description": "`SUCCESS` / `UNKNOWN_EXCEPTION` / `PROCESS_FAIL`"
+              "description": "`SUCCESS` / `UNKNOWN_EXCEPTION` / `PROCESS_FAIL`."
             },
             "resultStatus": {
               "type": "string",
-              "description": "`S` / `F` / `U`"
+              "description": "`S` / `F` / `U`."
             },
             "resultMessage": {
               "type": "string",
-              "description": "Description of results"
+              "description": "Human-readable result description."
             }
           },
           "required": [

@@ -1,4 +1,4 @@
-# inquiryStore integration guide
+# Query a store
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,41 +17,41 @@ Get store information and details of the accounts linked to the store.
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
 | `Connected-AccountId` | Conditional | Required while the platform's client operates a business account |
-| `Access-Token` | Conditional | Use OAUTH authorization |
+| `Access-Token` | Conditional | Use OAuth authorization |
 
 ## Response parameters
 
-### StoreInfo Object
+### StoreInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `storeName` | String | Shop name |
 | `marketplaceName` | String | Name of the platform |
 | `authorizedStatus` | String | Shop authorization status: `AUTHORIZED` (authorized), `NEVER_AUTHORIZED` (unauthorized) |
 | `accountInformation` | List\<AccountInfo\> | Store account number information |
 
-### AccountInfo Object
+### AccountInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountNo` | String | WorldFirst reading account number, when accountType is VIRTUAL_ACCOUNT or RECEIVE_ACCOUNT, it must be passed. Maximum 64 characters |
 | `currencyList` | List\<String\> | List of currency of accounts (ISO-4217]. Support: USD, EUR, GBP, NZD, CAD, AUD, JPY, SGD, HKD, CNH, PLN, SEK, MXN |
 | `accountType` | String | Query type: `RECEIVE_ACCOUNT`, `VIRTUAL_ACCOUNT`, `ALIPAY_WALLET` |
 | `accountStatus` | String | Account status: `ACTIVE` (activated), `ABNORMAL` (extraordinary) |
 | `bankAccountList` | List\<BankAccount\> | Bank account message, when accountType is VIRTUAL_ACCOUNT |
 
-### BankAccount Object
+### BankAccount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `bankAccountNo` | String | Bank account number. Maximum 64 characters |
-| `holderName` | UserName | Name of account head |
+| `holderName` | UserName | Account holder name |
 | `holderAccountType` | String | Head of household account type: `INDIVIDUAL`, `COMPANY` |
 | `holderAddress` | Address | Address of head of household |
 | `currencyList` | List\<String\> | VA List of equivalent currencies |
@@ -70,19 +70,19 @@ Get store information and details of the accounts linked to the store.
 | `wireRoutingNumber` | String | Wire remittance route number (required at USD + US). Maximum 64 characters |
 | `sortCode` | String | Sort Code (required at GBP + GB or EUR + GB). Fixed 6 characters |
 
-### UserName Object
+### UserName object
 
 | Field | Type | Max Length | Description |
-|-------|------|------------|-------------|
+| --- | --- | --- | --- |
 | `firstName` | String | 32 | Name |
 | `middleName` | String | 32 | Intermediate name |
 | `lastName` | String | 32 | Family name |
 | `fullName` | String | 96 | Full name (required) |
 
-### Address Object
+### Address object
 
 | Field | Type | Max Length | Description |
-|-------|------|------------|-------------|
+| --- | --- | --- | --- |
 | `region` | String | 2 | Country/area 2 letter code ISO-3166 |
 | `state` | String | 8 | Province/State/shire |
 | `city` | String | 32 | Urban |
@@ -165,7 +165,7 @@ Follow the [common integration guide](../../common/README.md) to send the HTTPS 
 
 ## Implementation notes
 
-1. **Page Break Parameters**: `pageNumber` From 1, not supported 0 or negative
+1. **pagination Parameters**: `pageNumber` From 1, not supported 0 or negative
 2. **Shop Authorization**: `authorizedStatus` value `AUTHORIZED` (authorized) or `NEVER_AUTHORIZED` (unauthorized)
 3. **accountInformation Reuse**: The store-linked account information structure is consistent with the `AccountInfo` returned from the `inquiryAccount` interface
 4. **Retry Policy**: Advising an exponential backoff mechanism when encountering `U` status, 7 times at most, time interval: 5 minutes, 10 minutes, 20 minutes, 40 minutes, 80 minutes, 160 minutes, 320 minutes

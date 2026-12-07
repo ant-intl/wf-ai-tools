@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryBeneficiaryTemplate integration guide",
+  "title": "Query a beneficiary template",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_solution/inquiry_beneficiary_template and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,15 +10,15 @@
         "countryCode": {
           "type": "string",
           "maxLength": 2,
-          "description": "ISO-3166 2 bit letters, max. 2 characters"
+          "description": "ISO-3166 2 bit letters, max. 2 characters."
         },
         "currency": {
           "type": "string",
-          "description": "ISO-4217 3 bit letters"
+          "description": "ISO-4217 3 bit letters."
         },
         "beneficiaryType": {
           "type": "string",
-          "description": "Account type"
+          "description": "Account type."
         },
         "walletBrandName": {
           "type": "string"
@@ -52,32 +52,32 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result"
+          "description": "API result."
         },
         "responseId": {
           "type": "string",
-          "description": "Unique response ID"
+          "description": "Unique response ID."
         },
         "cardTemplateData": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "List of standard card template fields"
+          "description": "List of standard card template fields."
         },
         "localCardTemplateData": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "Local cleaning network template"
+          "description": "Local cleaning network template."
         },
         "crossBorderCardTemplateData": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "Cross-border clearing network template"
+          "description": "Cross-border clearing network template."
         },
         "digitalWalletTemplateData": {
           "type": "array",

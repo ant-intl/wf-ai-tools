@@ -10,28 +10,28 @@
         "clientId": {
           "type": "string",
           "maxLength": 64,
-          "description": "Applied Client ID. Maximum length: 64 characters"
+          "description": "Client ID issued to the application. Maximum length is 64 characters."
         },
         "redirectUri": {
           "type": "string",
           "maxLength": 2048,
           "format": "uri",
           "pattern": "^https://",
-          "description": "Authorized callback URL (HTTPS format). Must match URI completed at OAuth application registration. Maximum length: 2,048 characters"
+          "description": "HTTPS callback URL. It must exactly match the URI registered for the OAuth application. Maximum length is 2,048 characters."
         },
         "scope": {
           "type": "string",
-          "description": "Scope of the requested authority, space separated. Format: `resource:action`, e.g. `payouts:write accounts:read`"
+          "description": "Scope of the requested authority, space separated. Format: `resource:action`, e.g. `payouts:write accounts:read`."
         },
         "state": {
           "type": "string",
           "maxLength": 64,
-          "description": "Random non-suspect string to prevent CSRF attack. Suggested minimum 32 characters, maximum 64 characters. This value will be returned in redirected callback to verify"
+          "description": "Unpredictable random string used to prevent CSRF. The recommended minimum is 32 characters and the maximum is 64. Verify this value when it is returned in the callback."
         },
         "referenceAccountId": {
           "type": "string",
           "maxLength": 64,
-          "description": "External business ID. Same WorldFirst account can authorize multiple platform stores. Maximum length: 64 characters"
+          "description": "External business ID. One WorldFirst account can authorize multiple stores on the platform. Maximum length: 64 characters."
         }
       },
       "required": [
@@ -47,11 +47,11 @@
       "properties": {
         "authCode": {
           "type": "string",
-          "description": "Authorisation code. validity period 10 minutes, single time"
+          "description": "Authorisation code. validity period 10 minutes, single time."
         },
         "state": {
           "type": "string",
-          "description": "The same `state` value as in the original request, for use in CSRF authentication"
+          "description": "The same `state` value as in the original request, for use in CSRF authentication."
         }
       },
       "required": [

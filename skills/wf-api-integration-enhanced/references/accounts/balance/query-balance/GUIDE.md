@@ -1,4 +1,4 @@
-# Query Balance integration guide
+# Query balance
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Query current merchant balances by currency. Filter by currency and balance type
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -28,7 +28,7 @@ Query current merchant balances by currency. Filter by currency and balance type
 ### Description of balance type
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `NORMAL_BALANCE` | Normal Balance (Default) |
 | `SAME_NAME_TOP_UP_BALANCE` | Fill balance of the same name |
 | `BUDGET_BALANCE` | Budget balance (to be supplemented budgetAccountId) |
@@ -45,19 +45,19 @@ Query current merchant balances by currency. Filter by currency and balance type
 
 ## Response parameters
 
-### BalanceItem Object
+### BalanceItem object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | ISO 4217 currency code |
 | `balanceType` | string | Balance type (`NORMAL_BALANCE` / `SAME_NAME_TOP_UP_BALANCE` / `BUDGET_BALANCE`) |
 | `availableAmount` | Amount | Available balance |
 | `frozenAmount` | Amount | Freezing of balance |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -101,8 +101,8 @@ Query current merchant balances by currency. Filter by currency and balance type
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Call successfully |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, cannot be retryed |
 | `ACCOUNT_NOT_EXIST` | F | An account does not exist, cannot be retryed |

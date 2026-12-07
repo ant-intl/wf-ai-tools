@@ -70,71 +70,71 @@ If the request is ambiguous, ask whether the user wants a transfer between World
 
 ## Endpoint index
 
-### WorldFirst Transfer
+### WorldFirst transfer
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/transfer)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/transfer)
 
-| Endpoint         | Directory                                                                                                                                                  | Description                                             | official documentation                                                                                                                                                                  |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Consultancy transfers     | [consult-transfer/](transfer/consult-transfer/)  | Fetch information such as exchange rate, feed before transfer                     | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_transfer)          |
-| Home-to-house transfers   | [create-transfer/](transfer/create-transfer/)    | Transfer between WorldFirst accounts                             | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_transfer)           |
-| Query transfer results | [inquiry-transfer/](transfer/inquiry-transfer/)  | Query transfer results (PROCESSING status requires poll)            | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_transfer)          |
-| Notification of transfer results | [notify-transfer/](transfer/notify-transfer/)    | Webhook notification: Receive notification of transfer results sent by WorldFirst (WF  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_transfer)           |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Consultancy transfers | [consult-transfer/](transfer/consult-transfer/) | Fetch information such as exchange rate, feed before transfer | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_transfer) |
+| Home-to-house transfers | [create-transfer/](transfer/create-transfer/) | Transfer between WorldFirst accounts | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_transfer) |
+| Query transfer results | [inquiry-transfer/](transfer/inquiry-transfer/) | Query transfer results (PROCESSING status requires poll) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_transfer) |
+| Notification of transfer results | [notify-transfer/](transfer/notify-transfer/) | webhook notification: Receive notification of transfer results sent by WorldFirst (WorldFirst  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_transfer) |
 
 Attention:
 - Transfer to an aneurysm interface, `PROCESSING` status must poll
 - `transferRequestId` is the idempotency key. Reusing ID with a different body returns `REPEAT_REQ_INCONSISTENT`.
 - `businessSceneCode` Required `MULTI_ACCOUNT_TRANSFER`
-- `notifyTransfer` is a callback notification interface (WF  integrator), returns SUCCESS after checking, business logic apace processing
+- `notifyTransfer` is a callback notification interface (WorldFirst  integrator), returns SUCCESS after checking, business logic apace processing
 - Webhook notification requires a successful response, otherwise WorldFirst will try again up to seven times
 
-### Global distribution (payout)
+### Payouts
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/payout)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/payout)
 
-| Endpoint         | Directory                                                                                                                                           | Description                                     | official documentation                                                                                                                                                         |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Counselling | [consult-payout/](payout/consult-payout/) | Consultancy fees, check card templates, get cross-currency FX quote | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_payout)       |
-| Create Payout     | [create-payout/](payout/create-payout/)   | Payout to bank card or e-wallet                   | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_payout)         |
-| Query payout Results | [inquiry-payout/](payout/inquiry-payout/)  | Query                           | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_payout)        |
-| Payout result notification | [notify-payout/](payout/notify-payout/)    | Webhook notification: Received Payout result notification from WorldFirst (WF  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_payout)         |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Consult a payout | [consult-payout/](payout/consult-payout/) | Preview fees, check card templates, or obtain a cross-currency FX quote | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_payout) |
+| Create a payout | [create-payout/](payout/create-payout/) | Payout to bank card or e-wallet | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_payout) |
+| Query a payout | [inquiry-payout/](payout/inquiry-payout/) | Retrieve the payout status | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_payout) |
+| Payout result notification | [notify-payout/](payout/notify-payout/) | webhook notification: Received Payout result notification from WorldFirst (WorldFirst  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_payout) |
 Attention:
 - Choose exactly one of the four supported receiving modes.
-  - Card Details Mode (BANK_ACCOUNT_DETAIL) - Send Bankcard details directly
-  - Card token mode (BENEFICIARY_TOKEN) - use bound token from beneficial
-  - Alipay Account Details Mode (ALIPAY_CN_DETAIL) - Payout to Alipay Account, paymentMethodMetaData Pass Empty Object
-  - Link Alipay Wallet Mode REFERENCE_ALIPAY_CN - Payout to associated Alipay Wallet, paymentMethodId Pass referenceCustomerId
-- Cross-currence payout must be adjusted consultPayout to get quoteId
-- `notifyPayout` is a callback notification interface (WF  integrator), returns SUCCESS after checking, business logic apace processing
+  - `BANK_ACCOUNT_DETAIL` sends the bank card details directly.
+  - `BENEFICIARY_TOKEN` uses the token of a bound beneficiary.
+  - `ALIPAY_CN_DETAIL` pays out to an Alipay account. Pass an empty object as `paymentMethodMetaData`.
+  - `REFERENCE_ALIPAY_CN` pays out to a linked Alipay wallet. Pass `referenceCustomerId` as `paymentMethodId`.
+- Call `consultPayout` to obtain a `quoteId` before creating a cross-currency payout.
+- WorldFirst sends payout updates through `notifyPayout`. Verify the webhook, acknowledge it with `SUCCESS`, and process business logic asynchronously.
 - Webhook notification requires a successful response, otherwise WorldFirst will try again up to seven times
 - For full nested object field definition see [references/payout/field-reference.md](payout/field-reference.md)
 
 ### Beneficiary management (beneficiary)
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/beneficiary)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/beneficiary)
 
-| Endpoint             | Directory                                                                                                                                                    | Description                                            | official documentation |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Query Card Template       | [inquiry-template/](beneficiary/inquiry-template/) | Query card template field requirements for the specified country/currency/account type      | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_solution/inquiry_beneficiary_template) |
-| Tie it up, beneficiory.       | [bind/](beneficiary/bind/)                         | Tie payee to WF account, get beneficiaryToken     | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/bind_beneficiary) |
-| Remove       | [remove/](beneficiary/remove/)                     | Remove bound                              | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/remove_beneficiary) |
-| Edit beneficiary       | [edit/](beneficiary/edit/)                         | Modify beneficial nickname                                  | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/edit_beneficiary) |
-| Query for beneficial list   | [inquiry-list/](beneficiary/inquiry-list/)         | Page Break Queries Bineficiary                          | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_beneficiary) |
-| Binding notification   | [notify-bind/](beneficiary/notify-bind/)           | Webhook notification: receive notification of binding results (WF  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_bind_beneficiary) |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Query a card template | [inquiry-template/](beneficiary/inquiry-template/) | Query card template field requirements for the specified country/currency/account type | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_solution/inquiry_beneficiary_template) |
+| Bind a beneficiary | [bind/](beneficiary/bind/) | Bind a beneficiary to a WorldFirst account and retrieve a `beneficiaryToken` | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/bind_beneficiary) |
+| Remove a beneficiary | [remove/](beneficiary/remove/) | Remove a bound beneficiary | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/remove_beneficiary) |
+| Edit a beneficiary | [edit/](beneficiary/edit/) | Change the beneficiary's nickname | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/edit_beneficiary) |
+| List beneficiaries | [inquiry-list/](beneficiary/inquiry-list/) | Retrieve a paginated list of beneficiaries | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_beneficiary) |
+| Binding notification | [notify-bind/](beneficiary/notify-bind/) | webhook notification: receive notification of binding results (WorldFirst  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_bind_beneficiary) |
 
 ### Account-management
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/account)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/account)
 
-| Endpoint           | Directory                                                                                                                                                                       | Description                                                 | official documentation                                                                                                                                                                                 |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Query account information   | [inquiry-account/](account-management/inquiry-account/)                   | Query WF account information (account type, account number, active status, currency etc.) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_account)                               |
-| Query balance       | [inquiry-balance/](account-management/inquiry-balance/)                   | Query WF account balances, supporting filtering by currency and balance type          | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_balance)                               |
-| Query FX level   | [inquiry-available-quota/](account-management/inquiry-available-quota/)   | Search for declared FX level, supporting four cumulative approaches               | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_available_quota)                       |
-| Query Sub-account Information | [inquiry-subuser/](account-management/inquiry-subuser/)                   | Query WorldFirst Main Account and sub-account information, support page break               | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_subuser)                               |
-| Query store information   | [inquiry-store/](account-management/inquiry-store/)                       | Query store information and shop-associated account information, support page break             | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_store)                                 |
-| Fill Notification       | [notify-vostro/](account-management/notify-vostro/)                       | Receive multi-mile collection/arrival notifications (WF integrator)          | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_vostro)                                 |
-| Notification of changes in balance   | [notify-balance-change/](account-management/notify-balance-change/)       | Receive callback notifications of changes in the accounts of the millions of miles of exchange balances (WF  integrator)   | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_balance_change)                         |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Query account information | [inquiry-account/](account-management/inquiry-account/) | Query WorldFirst account information (account type, account number, active status, currency etc.) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_account) |
+| Query balance | [inquiry-balance/](account-management/inquiry-balance/) | Query WorldFirst account balances, supporting filtering by currency and balance type | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_balance) |
+| Query FX level | [inquiry-available-quota/](account-management/inquiry-available-quota/) | Search for declared FX level, supporting four cumulative approaches | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_available_quota) |
+| Query Sub-account Information | [inquiry-subuser/](account-management/inquiry-subuser/) | Query WorldFirst Main Account and sub-account information, support pagination | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_subuser) |
+| Query store information | [inquiry-store/](account-management/inquiry-store/) | Query store information and shop-associated account information, support pagination | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_store) |
+| Fill Notification | [notify-vostro/](account-management/notify-vostro/) | Receive multi-mile collection/arrival notifications (WorldFirst integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_vostro) |
+| Notification of changes in balance | [notify-balance-change/](account-management/notify-balance-change/) | Receive callback notifications of changes in the accounts of the millions of miles of exchange balances (WorldFirst  integrator) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_balance_change) |
 
 Attention:
 - `notifyVostro` and `notifyBalanceChange` are webhook interfaces (WFintegrator), non-active calls for interfaces
@@ -144,27 +144,27 @@ Attention:
 
 ### Statement management
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/statement)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/statement)
 
-| Endpoint         | Directory                                                                                                                                                                           | Description                       | official documentation                                                                                                                                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Query State Water Flows | [inquiry-statement-list/](statement-management/inquiry-statement-list/)     | Queries by page WF account transactions streaming   | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_list)                         |
-| Query State Details | [inquiry-statement-detail/](statement-management/inquiry-statement-detail/) | Query details of the specified stateflow | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_detail)                       |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Query State Water Flows | [inquiry-statement-list/](statement-management/inquiry-statement-list/) | Queries by page WorldFirst account transactions streaming | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_list) |
+| Query State Details | [inquiry-statement-detail/](statement-management/inquiry-statement-detail/) | Query details of the specified stateflow | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_detail) |
 
 Attention:
 - `pageSize` Fixed to 10, no caller changes allowed
 - `pageNumber` Scope 1-50
 - `inquiryStatementDetail` `accountingBizNo` must be obtained through `inquiryStatementList`
 
-### Trade Information Management (trade-order)
+### Trade information management (trade-order)
 
-> 📄  [official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/trade_order)
+> [Official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/trade_order)
 
-| Endpoint         | Directory                                                                                                                                                      | Description                                                   | official documentation                                                                                                                                                                             |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Submit transaction | [submit-trade-order/](trade-order/submit-trade-order/)  | Upload transaction order (B2C FX connection/ B2B order association)               | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/submit_trade_order)                       |
-| Query order result | [inquiry-trade-order/](trade-order/inquiry-trade-order/) | Query upload results (PAY_INTO_CHINA only)                      | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_trade_order)                      |
-| Trade order notification | [notify-trade-order/](trade-order/notify-trade-order/)   | Processing WorldFirst asynchronous webhooks (only PAY_INTO_CHINA)              | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_trade_order)                       |
+| Endpoint | Directory | Description | Official documentation |
+| --- | --- | --- | --- |
+| Submit transaction | [submit-trade-order/](trade-order/submit-trade-order/) | Upload transaction order (B2C FX connection/ B2B order association) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/submit_trade_order) |
+| Query order result | [inquiry-trade-order/](trade-order/inquiry-trade-order/) | Query upload results (PAY_INTO_CHINA only) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_trade_order) |
+| Trade order notification | [notify-trade-order/](trade-order/notify-trade-order/) | Processing WorldFirst asynchronous webhooks (only PAY_INTO_CHINA) | [📄](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_trade_order) |
 
 Attention:
 - sceneCode Decide to required field

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Quote",
+  "title": "Create a quote",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_quote.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "sellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Sell the amount, and buyAmount provide at least one, and only one side contains value"
+          "description": "Sell the amount, and buyAmount provide at least one, and only one side contains value."
         },
         "buyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Buy the amount, and sellAmount provide at least one, and only one side contains value"
+          "description": "Buy the amount, and sellAmount provide at least one, and only one side contains value."
         },
         "dealType": {
           "type": "string",
@@ -22,7 +22,7 @@
             "UNFUNDED_SPOT",
             "FORWARD"
           ],
-          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD"
+          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD."
         },
         "creditSupport": {
           "type": "object",
@@ -31,7 +31,7 @@
               "type": "string"
             }
           },
-          "description": "Credit support information, required when dealType is FORWARD"
+          "description": "Credit support information, required when dealType is FORWARD."
         },
         "settlementPeriod": {
           "type": "object",
@@ -54,7 +54,7 @@
           "required": [
             "endDate"
           ],
-          "description": "Settlement cycle, SPOT prohibits use of ... UNFUNDED_SPOT and FORWARD required"
+          "description": "Settlement cycle, SPOT prohibits use of ... UNFUNDED_SPOT and FORWARD required."
         }
       },
       "required": [
@@ -68,7 +68,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "quote": {
           "type": "object",
@@ -91,15 +91,15 @@
               "format": "date-time"
             }
           },
-          "description": "Details"
+          "description": "Details."
         },
         "sellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Sell amount"
+          "description": "Sell amount."
         },
         "buyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Buy amount"
+          "description": "Buy amount."
         },
         "dealType": {
           "type": "string",
@@ -108,7 +108,7 @@
             "UNFUNDED_SPOT",
             "FORWARD"
           ],
-          "description": "Type of transaction"
+          "description": "Type of transaction."
         },
         "creditSupport": {
           "type": "object",
@@ -126,7 +126,7 @@
               "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
             }
           },
-          "description": "Credit support information, returns when dealType is FORWARD"
+          "description": "Credit support information, returns when dealType is FORWARD."
         },
         "settlementPeriod": {
           "type": "object",
@@ -146,7 +146,7 @@
               ]
             }
           },
-          "description": "Settlement cycle information"
+          "description": "Settlement cycle information."
         }
       },
       "required": [

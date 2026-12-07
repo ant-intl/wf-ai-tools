@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "submitTradeOrder integration guide",
+  "title": "Submit a trade order",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/submit_trade_order and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,37 +9,37 @@
       "properties": {
         "requestId": {
           "type": "string",
-          "description": "Idempotency key, up to 64 characters"
+          "description": "Idempotency key, up to 64 characters."
         },
         "sceneCode": {
           "type": "string",
-          "description": "`PAY_INTO_CHINA` or `CREATE_B2B_ORDERS`"
+          "description": "`PAY_INTO_CHINA` or `CREATE_B2B_ORDERS`."
         },
         "quotaAccumulationMethod": {
           "type": "string",
-          "description": "`USER_ID` / `RECEIVING_ACCOUNT` / `VIRTUAL_ACCOUNT` / `BENEFICIARY` / `TRANSFER_ID` / `COLLECTION_ID`"
+          "description": "`USER_ID` / `RECEIVING_ACCOUNT` / `VIRTUAL_ACCOUNT` / `BENEFICIARY` / `TRANSFER_ID` / `COLLECTION_ID`."
         },
         "quotaAccumulationId": {
           "type": "string",
-          "description": "Corresponding to the above pattern ID"
+          "description": "Corresponding to the above pattern ID."
         },
         "tradeOrders": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "B2C Up to 100, B2B up to 10"
+          "description": "B2C Up to 100, B2B up to 10."
         },
         "notifyUrl": {
           "type": "string",
-          "description": "Assemble callback URL, max 256 chars"
+          "description": "Assemble callback URL, max 256 chars."
         },
         "platform": {
           "type": "string"
         },
         "extendInfo": {
           "type": "string",
-          "description": "B2B Extra information, max 2048 chars"
+          "description": "B2B Extra information, max 2048 chars."
         }
       },
       "required": [
@@ -55,19 +55,19 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "`resultStatus` (S/F/U), `resultCode`, `resultMessage`"
+          "description": "`resultStatus` (S/F/U), `resultCode`, `resultMessage`."
         },
         "requestId": {
           "type": "string",
-          "description": "Echo Request\n\nResponse condition: PAY_INTO_CHINA."
+          "description": "Echo Request.\n\nResponse condition: PAY_INTO_CHINA."
         },
         "tradeOrderResult": {
           "type": "object",
-          "description": "Results of admissibility of individual submissions\n\nResponse condition: PAY_INTO_CHINA."
+          "description": "Results of admissibility of individual submissions.\n\nResponse condition: PAY_INTO_CHINA."
         },
         "acceptOrderId": {
           "type": "string",
-          "description": "WorldFirst, max 128 chars\n\nResponse condition: CREATE_B2B_ORDERS."
+          "description": "WorldFirst, max 128 chars.\n\nResponse condition: CREATE_B2B_ORDERS."
         }
       },
       "required": [

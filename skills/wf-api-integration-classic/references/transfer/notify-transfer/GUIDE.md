@@ -1,4 +1,4 @@
-# notifyTransfer webhook integration guide
+# Transfer status webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -19,13 +19,13 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 
 - [notifyTransfer official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_transfer)
 
-## Inbound request (WF → integrator)
+## Inbound request (WorldFirst → integrator)
 
 ### Request headers
 
 | Header | Description |
-|--------|-------------|
-| `Client-Id` | WF client identifier |
+| --- | --- |
+| `Client-Id` | WorldFirst client identifier |
 | `Signature` | `algorithm=RSA256, keyVersion=2, signature=*****` The integrator must verify the signature |
 | `Content-Type` | `application/json; charset=UTF-8` |
 | `Request-Time` | ISO 8601, e.g. `2019-04-04T12:08:56+08:00` |
@@ -33,7 +33,7 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 ### Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `transferFinishTime` | String | No | Transfer completion date, ISO 8601 format |
 | `transferFromDetail` | TransferFromDetail | No | Details of the transfer by the payer |
 | `transferToDetail` | TransferToDetail | No | Transfer details for beneficiary |
@@ -41,41 +41,41 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 ### TransferFromDetail
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `transferFromAmount` | Amount | No | Amount paid to |
 
 ### TransferToDetail
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `purposeCode` | String | No | Transfer destination code (GDS/TXS/ACM/GST/COM) |
 | `transferToAmount` | Amount | No | amount |
-| `feeAmount` | Amount | No | ♪ Fee ♪ |
-| `transferToMethod` | PaymentMethod | No | beneficial |
+| `feeAmount` | Amount | No | Fee |
+| `transferToMethod` | PaymentMethod | No | beneficiary |
 | `transferQuote` | Quote | No | Transfer |
 
 ### TransferOrderAddition
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `referenceOrderId` | String | No | Link to the definition of integrator order ID |
 
 ### Amount
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `currency` | String | **Yes** | ISO-4217 Currency code |
 | `value` | Long | **Yes** | It's a little bit of a crisis, but it's a little bit of an integer thing. |
 
 ### Result
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `resultCode` | String | **Yes** | Outcome code |
 | `resultStatus` | String | **Yes** | `S`/`F`/`U` |
 | `resultMessage` | String | No | Description of results |
 
-## Outbound response (integrator → WF)
+## Outbound response (integrator → WorldFirst)
 
 Back Before **Must signature**.
 
@@ -97,22 +97,22 @@ Back Before **Must signature**.
 
 ## WorldFirst retry policy
 
-WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
+WorldFirst Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
 
 ## Error codes
 
-### result.resultCode (Respond to result code)
+### Result.resultCode (respond to result code)
 
-| Code | resultStatus | Description |
-|------|-------------|-------------|
+| Code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Processed successfully |
-| `PROCESS_FAIL` | F | Business failed, WF not retrying |
-| `UNKNOWN_EXCEPTION` | U | Unknown error, WF will retry |
+| `PROCESS_FAIL` | F | Business failed, WorldFirst not retrying |
+| `UNKNOWN_EXCEPTION` | U | Unknown error, WorldFirst will retry |
 
-### transferResult.resultCode (Transfer Operations Result Code)
+### transferResult.resultCode (transfer operations result code)
 
-| Code | resultStatus | Description | Proposals for action |
-|------|-------------|-------------|----------|
+| Code | Result status | Description | Proposals for action |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Transfer succeeded | — |
 | `PROCESS_FAIL` | F | Business operation failed | Contact WorldFirst technical support |
 | `UNKNOWN_EXCEPTION` | U | Unknown error | Try again |
@@ -126,7 +126,7 @@ WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 1
 
 ## Examples
 
-### Request body example (WF → integrator)
+### Request body example (WorldFirst → integrator)
 
 ```json
 {
@@ -168,7 +168,7 @@ WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 1
 }
 ```
 
-### Response body example (integrator → WF)
+### Response body example (integrator → WorldFirst)
 
 ```json
 {

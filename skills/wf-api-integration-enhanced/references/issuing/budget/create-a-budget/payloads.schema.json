@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Budget",
+  "title": "Create a budget",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_budget.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -15,7 +15,7 @@
         "name": {
           "type": "string",
           "maxLength": 50,
-          "description": "Budget account name, max. 50 characters. Automatically assign names to the system when not transmitting"
+          "description": "Budget account name, max. 50 characters. Automatically assign names to the system when not transmitting."
         }
       },
       "required": [
@@ -27,16 +27,16 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account unique identifier, max. 64 characters for follow-up query / deposit / withdraw"
+          "description": "Budget account unique identifier, max. 64 characters for follow-up query / deposit / withdraw."
         },
         "name": {
           "type": "string",
-          "description": "Budget account name, echo request value. Request name automatically assigned to the system when not faxed"
+          "description": "Budget account name, echo request value. Request name automatically assigned to the system when not faxed."
         },
         "status": {
           "type": "string",
@@ -44,12 +44,12 @@
             "ACTIVE",
             "INACTIVE"
           ],
-          "description": "Budget account current status: `ACTIVE` (activated available, not final status), `FAILED` (create failed, final status)"
+          "description": "Budget account current status: `ACTIVE` (activated available, not final status), `FAILED` (create failed, final status)."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Budget account creation time, ISO 8601 extension format (e.g. `2026-08-08T12:46:26Z`)"
+          "description": "Budget account creation time, ISO 8601 extension format (e.g. `2026-08-08T12:46:26Z`)."
         }
       },
       "required": [

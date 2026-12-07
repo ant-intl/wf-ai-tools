@@ -1,4 +1,4 @@
-# Upload a File integration guide
+# Upload a file
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Upload a Base64-encoded file to WorldFirst for account opening, KYC or KYB, or o
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-30T10:30:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -53,16 +53,16 @@ Upload a Base64-encoded file to WorldFirst for account opening, KYC or KYB, or o
 
 ## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
-|------------|--------------|---------------|-----------------|
+| Result code | Result status | Result message | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | success | — |
-| `PARAM_ILLEGAL` | F | fileContent is not valid base64 encoding. | Check if `fileContent` is valid base64 encoding |
+| `PARAM_ILLEGAL` | F | fileContent is not valid Base64 encoding. | Check if `fileContent` is valid Base64 encoding |
 | `PARAM_ILLEGAL` | F | fileName length exceeds 256 characters. | Shorten `fileName` Retry after |
 | `PARAM_ILLEGAL` | F | Unsupported file extension. | Use one of the following extensions: pdf, jpg, jpeg, png |
 | `PARAM_ILLEGAL` | F | fileName contains illegal characters. | Remove illegal characters from file names: `, / : * ? " < > \|` (c commas and vertical lines are half angles) |
 | `FILE_SIZE_TOO_LARGE` | F | File size is too large. | Ensure original file size does not exceed 7 MB |
 | `SYSTEM_ERROR` | F | System error. | Try again using the same arguments |
-| `AUTHORIZATION_NOT_EXIST` | F | oauth not exist. | Validate `account-id` belongs to the current platform vendor |
+| `AUTHORIZATION_NOT_EXIST` | F | OAuth not exist. | Validate `account-id` belongs to the current platform vendor |
 
 ## Integration
 

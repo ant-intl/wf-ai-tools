@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Settlements",
+  "title": "List settlements",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_settlements.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -11,39 +11,39 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "description": "Number of records per page, range of values 1-100. Default when not transmitted 20"
+          "description": "Number of records per page, range of values 1-100. Default when omitted 20."
         },
         "cursor": {
           "type": "string",
-          "description": "Initial request omitted, follow-up request passed on to last responded `nextCursor` or `prevCursor`"
+          "description": "Omit this field in the initial request. For subsequent requests, pass the returned `nextCursor` or `prevCursor`."
         },
         "dealId": {
           "type": "string",
-          "description": "Press Linked translation ID filter"
+          "description": "Filter by linked transaction ID."
         },
         "sellCurrency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "Filter on sale currency (ISO 4217 triletter code)"
+          "description": "Filter on sale currency (ISO 4217 triletter code)."
         },
         "buyCurrency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "Filter on purchase currency (ISO 4217 triletter code)"
+          "description": "Filter on purchase currency (ISO 4217 triletter code)."
         },
         "status": {
           "type": "string",
-          "description": "Filter on Settlement Status (SettlementStatus enumeration)"
+          "description": "Filter on Settlement Status (SettlementStatus enumeration)."
         },
         "fromCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Create time range start (in ISO 8601 format). Maximum query span 30 days"
+          "description": "Create time range start (in ISO 8601 format). Maximum query span 30 days."
         },
         "toCreatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "End of creation time frame (in ISO 8601 format)"
+          "description": "End of creation time frame (in ISO 8601 format)."
         },
         "requestIds": {
           "type": "array"
@@ -55,7 +55,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -145,15 +145,15 @@
               }
             }
           },
-          "description": "Settlement Record List"
+          "description": "Settlement Record List."
         },
         "nextCursor": {
           "type": "string",
-          "description": "Next Cursor, return when more results are available"
+          "description": "Next cursor, returned when more results are available."
         },
         "prevCursor": {
           "type": "string",
-          "description": "Previous Cursor"
+          "description": "Previous Cursor."
         }
       },
       "required": [

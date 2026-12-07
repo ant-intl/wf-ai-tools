@@ -1,4 +1,4 @@
-# Create a Cardholder integration guide
+# Create a cardholder
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,31 +18,31 @@ Register a cardholder and submit identity documents for KYC review. The initial 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-15T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### PersonInfo Object
+### PersonInfo object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `userName` | UserName | Yes | Cardholdr name, see Data Times |
+| --- | --- | --- | --- |
+| `userName` | UserName | Yes | cardholder name, see Data Times |
 | `dateOfBirth` | string | Yes | Date of birth, format `yyyy-MM-dd` |
 
-### Identification Object
+### Identification object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `fileList` | array[IdentificationFile] | Yes | List of uploaded supporting documents. `EMPLOYEE` and `SHAREHOLDER` must contain identification documents, relationship proof is optional but recommended. WorldFirst identifies files in list order with the rules of operations |
 
-### IdentificationFile Object
+### IdentificationFile object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `fileKey` | string | Yes | File returned from file upload interface key. The supporting material files need to be uploaded before the returned key is entered here |
 | `fileName` | string | Yes | Original filename (including extension), e.g. `passport_front.jpg` |
 
@@ -98,11 +98,11 @@ Register a cardholder and submit identity documents for KYC review. The initial 
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
-| `SUCCESS` | S | Create successful | Cardholdr created and submitted for review |
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
+| `SUCCESS` | S | Create successful | cardholder created and submitted for review |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check whether `type`, `nationality` (ISO 3166-1 alpha-3) and `personInfo.dateOfBirth` (`yyyy-MM-dd`) comply with this norm |
-| `DUPLICATE_CARDHOLDER` | F | Caldholdr message repeats | Caldholdr of the same identity already exists, using List Cardholds to query existing records, and do not repeat creation |
+| `DUPLICATE_CARDHOLDER` | F | Duplicate cardholder | A cardholder with the same identity already exists. Check the existing record with the list endpoint |
 | `CONTRACT_CHECK_FAIL` | F | Agreement validation failed | Contact WorldFirst to support contract confirmation status retry |
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist | Confirm `account-id` / `access-token` validity of authorization relationship before retry |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |

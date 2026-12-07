@@ -1,4 +1,4 @@
-# notifyVostro integration guide
+# Incoming funds webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -19,38 +19,38 @@ WorldFirst sends this notification when funds are added to the integrator's Worl
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
 
-## Request Parameter (WF to integrator)
+## Inbound request parameters
 
-### PayerBankAccount Object
+### PayerBankAccount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `payerBankAccountNo` | String | Payer bank account number |
 | `payerBankName` | String | Payer Bank Name |
 
-### BeneficiaryBankAccount Object
+### BeneficiaryBankAccount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `beneficiaryBankAccountNo` | String | Account VA |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | String | ISO-4217 Currency code |
 | `value` | Long | Integer atmount |
 
-### Result Object (balanceResult)
+### Result object (balanceResult)
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `resultCode` | String | Outcome code |
 | `resultStatus` | String | S/F/U |
 | `resultMessage` | String | Description of results |
@@ -58,14 +58,14 @@ WorldFirst sends this notification when funds are added to the integrator's Worl
 ## balanceResult.resultCode
 
 | Outcome code | Value | Result code information | Proposals for action |
-|--------|-----|-----------|---------|
+| --- | --- | --- | --- |
 | SUCCESS | S | Success | It's a good advance. |
 | REFUND | S | Refund Success | Refund Success |
 
-## result.resultCode (response)
+## Result.resultCode (response)
 
 | Outcome code | Value | Result code information | Proposals for action |
-|--------|-----|-----------|---------|
+| --- | --- | --- | --- |
 | SUCCESS | S | Success | Confirmation of receipt of notification |
 | UNKNOWN_EXCEPTION | U | API failed due to an unknown reason | WorldFirst will try again |
 

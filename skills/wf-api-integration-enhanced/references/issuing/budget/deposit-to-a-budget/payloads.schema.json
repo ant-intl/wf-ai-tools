@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Deposit to a Budget",
+  "title": "Deposit to a budget",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/deposit_to_a_budget.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -15,7 +15,7 @@
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account unique identifier, max. 64 characters. From `create_a_budget` returned `id`"
+          "description": "Budget account unique identifier, max. 64 characters. From `create_a_budget` returned `id`."
         },
         "balanceType": {
           "type": "string",
@@ -23,11 +23,11 @@
             "NORMAL_BALANCE",
             "SAME_NAME_TOP_UP_BALANCE"
           ],
-          "description": "Type of account from source of funds: `NORMAL_BALANCE` (General balance, i.e., power vendor balance, default), `SAME_NAME_TOP_UP_BALANCE` (Purpose balance of the same name)"
+          "description": "Type of account from source of funds: `NORMAL_BALANCE` (General balance, i.e., power vendor balance, default), `SAME_NAME_TOP_UP_BALANCE` (Purpose balance of the same name)."
         },
         "amount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Amount of credit, `value` greater than 0"
+          "description": "Amount of credit, `value` greater than 0."
         }
       },
       "required": [
@@ -42,12 +42,12 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account unique identifier, max. 64 characters, echo request value"
+          "description": "Budget account unique identifier, max. 64 characters, echo request value."
         },
         "balanceType": {
           "type": "string",
@@ -55,15 +55,15 @@
             "NORMAL_BALANCE",
             "SAME_NAME_TOP_UP_BALANCE"
           ],
-          "description": "Source balance account type used for this entry, return request value"
+          "description": "Source balance account type used for this entry, return request value."
         },
         "amount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Amount of credit, return request value"
+          "description": "Amount of credit, return request value."
         },
         "status": {
           "type": "string",
-          "description": "Cash operation status, e.g. `SUCCESS`"
+          "description": "Cash operation status, e.g. `SUCCESS`."
         }
       },
       "required": [

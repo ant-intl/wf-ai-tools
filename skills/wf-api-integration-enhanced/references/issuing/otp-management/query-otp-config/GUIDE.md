@@ -1,4 +1,4 @@
-# Query OTP Config integration guide
+# Query OTP config
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ Check whether 3DS one-time password (OTP) notifications for the account's cards 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -51,8 +51,8 @@ None. Request for `{}` .
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | - |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |
 | `BUDGET_NOT_FOUND` | F | Budget account does not exist | Check whether the `id` is correct |

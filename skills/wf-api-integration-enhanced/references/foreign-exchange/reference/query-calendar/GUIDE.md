@@ -1,4 +1,4 @@
-# Query Trading Calendar integration guide
+# Query trading calendar
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the calendar for a currency pair and deal type over a date range. The reques
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:09:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -57,8 +57,8 @@ Get the calendar for a currency pair and deal type over a date range. The reques
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Verify that all required parameters are provided and properly formatted, `startDate` / `endDate` is YYYY-MM-DD and the currency code is valid ISO 4217 |
 | `USER_NOT_EXIST` | F | User does not exist | Validation vendor account completed KYC |

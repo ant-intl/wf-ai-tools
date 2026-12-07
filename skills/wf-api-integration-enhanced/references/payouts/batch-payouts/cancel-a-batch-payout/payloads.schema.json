@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cancel a Batch Payout",
+  "title": "Cancel a batch payout",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/cancel_a_batch_payout.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -120,7 +120,7 @@
                   "feeItemList": {
                     "type": "array",
                     "maxItems": 10,
-                    "description": "Itemized breakdown of the service fee, with one entry per fee item when multiple fee items apply. Returned when a service fee is charged. Up to 10 entries.\n\n**feeItemType (string)** – Path: `calculationSummary.currencyPairs[].feeItemList[].feeItemType`\n\nFee item type. See [FeeItemType](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#gOAUt).\n\n**feeItemAmount (Amount)** – Path: `calculationSummary.currencyPairs[].feeItemList[].feeItemAmount`\n\nFee charged for this fee item. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md)."
+                    "description": "Itemized breakdown of the service fee, with one entry per fee item when multiple fee items apply. Returned when a service fee is charged. Up to 10 entries.\n\n**feeItemType (string)** – Path: `calculationSummary.currencyPairs[].feeItemList[].feeItemType`.\n\nFee item type. See [FeeItemType](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#gOAUt).\n\n**feeItemAmount (Amount)** – Path: `calculationSummary.currencyPairs[].feeItemList[].feeItemAmount`.\n\nFee charged for this fee item. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md)."
                   },
                   "feeItemType": {
                     "type": "string"
@@ -139,7 +139,7 @@
                   "promotionList": {
                     "type": "array",
                     "maxItems": 10,
-                    "description": "Promotions applied to this currency pair. Returned when a promotion applies. Up to 10 entries.\n\n**promotionName (string)** – Path: `calculationSummary.currencyPairs[].promotionList[].promotionName`\n\nName of the promotion.\n\n**promotionType (string)** – Path: `calculationSummary.currencyPairs[].promotionList[].promotionType`\n\nType of the promotion.\n\n-   `FEE_DISCOUNT`: Service fee discount.\n\n**activeTime (datetime)** – Path: `calculationSummary.currencyPairs[].promotionList[].activeTime`\n\nTime the promotion takes effect, in ISO 8601 format.\n\n**expiredTime (datetime)** – Path: `calculationSummary.currencyPairs[].promotionList[].expiredTime`\n\nTime the promotion expires, in ISO 8601 format."
+                    "description": "Promotions applied to this currency pair. Returned when a promotion applies. Up to 10 entries.\n\n**promotionName (string)** – Path: `calculationSummary.currencyPairs[].promotionList[].promotionName`.\n\nName of the promotion.\n\n**promotionType (string)** – Path: `calculationSummary.currencyPairs[].promotionList[].promotionType`.\n\nType of the promotion.\n\n-   `FEE_DISCOUNT`: Service fee discount.\n\n**activeTime (datetime)** – Path: `calculationSummary.currencyPairs[].promotionList[].activeTime`.\n\nTime the promotion takes effect, in ISO 8601 format.\n\n**expiredTime (datetime)** – Path: `calculationSummary.currencyPairs[].promotionList[].expiredTime`.\n\nTime the promotion expires, in ISO 8601 format."
                   },
                   "promotionName": {
                     "type": "string"

@@ -1,4 +1,4 @@
-# inquiryStatementList integration guide
+# List statement entries
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,8 +17,8 @@ List WorldFirst account transactions with pagination.
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<base64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
@@ -28,7 +28,7 @@ List WorldFirst account transactions with pagination.
 ### Required fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `startTime` | DateTime | ISO 8601. fuzzyName is empty, time span ~ 100 days |
 | `endTime` | DateTime | ISO 8601 |
 | `pageSize` | Integer | **Fixed value 10** |
@@ -37,7 +37,7 @@ List WorldFirst account transactions with pagination.
 ### Organisation field
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `transactionTypeList` | List\<String\> | `TRANSFER`, `COLLECTION` et al. |
 | `currencyList` | List\<String\> | ISO-4217 |
 | `balanceTypes` | List\<String\> | `NORMAL_BALANCE` Wait. |
@@ -45,10 +45,10 @@ List WorldFirst account transactions with pagination.
 
 ## Response parameters
 
-### StatementRecord Main fields
+### StatementRecord main fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `transactionId` | String | Transactions ID |
 | `transactionTime` | String | ISO 8601 |
 | `transactionType` | String | TRANSFER, CHARGE, COLLECTION et al. |

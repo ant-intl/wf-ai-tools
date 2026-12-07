@@ -1,4 +1,4 @@
-# List Balance History integration guide
+# List balance history
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ List account balance changes with cursor pagination. Each record shows a credit 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -58,14 +58,14 @@ List account balance changes with cursor pagination. Each record shows a credit 
 ## Response parameters
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `nextCursor` | string | Next Cursor. Last Page is `null` |
+| --- | --- | --- |
+| `nextCursor` | string | next cursor. Last Page is `null` |
 | `prevCursor` | string | Previous Cursor. First page is `null` |
 
-### BalanceHistoryRecord Object
+### BalanceHistoryRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | Record unique identifiers |
 | `currency` | string | ISO 4217 currency code |
 | `changeAmount` | Amount | (positive and negative are accounted for) |
@@ -73,10 +73,10 @@ List account balance changes with cursor pagination. Each record shows a credit 
 | `description` | string | Description of changes |
 | `transactedAt` | datetime | Transaction Time (ISO 8601) |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -126,8 +126,8 @@ List account balance changes with cursor pagination. Each record shows a credit 
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Call successfully |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, cannot be retryed |
 | `INVALID_CURSOR` | F | Cursor invalid or expired, cannot be retryed |

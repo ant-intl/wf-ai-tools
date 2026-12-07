@@ -1,8 +1,8 @@
 # Step 3 · Configure sandbox security
 
-> Corresponds to Harness Node `security_setting` (skill: wf-security-setting).
+> Corresponds to Harness Node `security_setting` (skill: WorldFirst-security-setting).
 
-**Goal.** For API_KEY, the customer obtains and stores the API key and Webhook Secret, optionally configures the IP allowlist, and completes sandbox setup. For RSA, upload a 2048-bit merchant public key and retrieve the WorldFirst platform public key.
+**Goal.** For API_KEY, the customer obtains and stores the API key and webhook secret, optionally configures the IP allowlist, and completes sandbox setup. For RSA, upload a 2048-bit merchant public key and retrieve the WorldFirst platform public key.
 **Completion criteria.** An API_KEY application has left `SANDBOX_SETUP`, typically for `TESTING`. An RSA application's `publicKeyInfoList` contains a merchant public key with `issuer=partner`.
 
 Run `worldfirst app overview --app-id <ClientId> --json` first and read `appInfo.authMethod`. Use the API_KEY branch for `API_KEY` and the RSA branch for `RSA` or an omitted value. Determine the branch from the CLI rather than the application name or a guess. `app overview` masks credentials. Use only metadata such as `authMethod`, `state`, `apiKeyInfos[].keyUsage`, `apiKeyInfos[].ipWhiteList`, and `publicKeyInfoList`.
@@ -11,18 +11,18 @@ This version **does not support key rotation**. If asked, explain that rotation 
 
 ## API_KEY branch
 
-### Step 1 · The customer obtains the API key and Webhook Secret
+### Step 1 · The customer obtains the API key and webhook secret
 
 Verify that `apiKeyInfos` has a `keyUsage=API` entry and a `keyUsage=WEBHOOK` entry. Check metadata only.
 
-- The API key has an `irak_` prefix and authenticates requests via `Authorization: Bearer`. The Webhook Secret has an `iwsc_` prefix and verifies webhook signatures.
+- The API key has an `irak_` prefix and authenticates requests via `Authorization: Bearer`. The webhook secret has an `iwsc_` prefix and verifies webhook signatures.
 - Ask the customer to view the plaintext values in a separate terminal or in the Developer Center. Sandbox credentials can be viewed repeatedly. They must keep the command out of this conversation and the AI tool's `!` shell passthrough.
 
   ```bash
   worldfirst app api-key info --app-id <SANDBOX_ClientId>
   ```
 
-- `[API]` is the API key and `[WEBHOOK]` is the Webhook Secret. Have the customer store the values in environment variables or a secrets manager. System design will determine the final loading mechanism. Keep the values out of conversations, tickets, and logs.
+- `[API]` is the API key and `[WEBHOOK]` is the webhook secret. Have the customer store the values in environment variables or a secrets manager. System design will determine the final loading mechanism. Keep the values out of conversations, tickets, and logs.
 
 Ask the customer to say “Saved” without sharing the keys, then proceed to step 2. Never run the command above or read the credentials yourself.
 
@@ -58,9 +58,9 @@ Complete setup whether or not an allowlist was configured.
 
 3. If the command fails, explain the error and stay on this step.
 4. On success, run `app overview` again. Verify `state=TESTING` before completing the step. If the recheck fails or shows another state, report it and stay on this step.
-5. Tell the customer that the API key and Webhook Secret are ready and that the IP allowlist can be configured later. Mark the step `DONE` and ask whether to proceed with project setup.
+5. Tell the customer that the API key and webhook secret are ready and that the IP allowlist can be configured later. Mark the step `DONE` and ask whether to proceed with project setup.
 
-## RSA Branch
+## RSA branch
 
 ### If the merchant public key is already configured
 
@@ -113,6 +113,6 @@ chmod 600 private_key.pem
 ## Scope
 
 - If the authentication mode is missing, refresh it with `app overview`. If it still cannot be identified, report the failed lookup and do not create or modify any keys by default.
-- If the customer shares a private key, API key, or Webhook Secret in the conversation, ask them to retract it without repeating it. Suggest rotation in the Developer Center if it is a production credential.
+- If the customer shares a private key, API key, or webhook secret in the conversation, ask them to retract it without repeating it. Suggest rotation in the Developer Center if it is a production credential.
 - For API_KEY, the customer can skip the IP allowlist and must complete security setup.
 - For RSA, configure the public key before proceeding to application integration.

@@ -1,4 +1,4 @@
-# Create a Connected Account integration guide
+# Create a connected account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,18 +17,18 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-12T10:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### Top Fields
+### Top fields
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `referenceAccountId` | string | Yes | Integrator-defined merchant identifier and idempotency key, up to 64 characters. |
 | `registrationRegion` | string | Yes | Registered country/area, ISO 3166-1 alpha-2 code |
 | `registrationLegalName` | string | Yes | Name of registered legal entity, maximum 128 characters |
@@ -36,27 +36,27 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `legalEntityInfo` | LegalEntityInfo | Yes | Information on legal entities |
 | `agreements` | Agreements | Yes | Protocol records |
 
-### Contact Object
+### Contact object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `contactEmail` | string | Conditional | Contact email address. Specify exactly one of this field and contactPhone. |
 | `contactPhone` | string | Conditional | Contact phone number. Specify exactly one of this field and contactEmail. |
 
-### LegalEntityInfo Object
+### LegalEntityInfo object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `legalEntityType` | string | Yes | Type of legal entity: `INDIVIDUAL` (individual) or `COMPANY` (enterprise/corporate) |
 | `company` | Company | Conditional | Details of the legal entity of the company, required when legalEntityType is COMPANY |
 | `individual` | Individual | Conditional | Details of the individual legal entity, required when legalEntityType is INDIVIDUAL |
 | `businessProfile` | BusinessProfile | Yes | Commercial archives |
 | `relatedParties` | array[RelatedParty] | No | List of associated parties (UBO, directors, legal representatives, etc.) |
 
-### Company Object
+### Company object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `legalName` | string | Yes | Legal name of the company |
 | `registrationType` | string | Yes | Type of registration |
 | `registrationNo` | string | Yes | Company registration number |
@@ -75,10 +75,10 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `taxNo` | string | No | Tax number |
 | `vatNo` | string | No | VAT No. |
 
-### Individual Object
+### Individual object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `legalName` | string | Yes | Legal name |
 | `userName` | UserName | Yes | Username (full name, name, last name) |
 | `userEnglishName` | UserName | No | English Name |
@@ -98,10 +98,10 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `taxNo` | string | No | Tax number |
 | `vatNo` | string | No | VAT No. |
 
-### BusinessProfile Object
+### BusinessProfile object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `businessName` | string | Yes | Business name |
 | `englishBusinessName` | string | No | English Business Name |
 | `industryType` | string | Yes | Type of industry |
@@ -119,10 +119,10 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `webSiteReady` | boolean | No | Website availability |
 | `ecBusinessWebsites` | array[EcBusinessWebsite] | No | List of the electronics provider ' s business sites |
 
-### RelatedParty Object
+### RelatedParty object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `relationship` | string | Yes | Related Party Relationship Type (Relationshipship list) |
 | `legalEntityType` | string | Yes | Type of legal entity: INDIVIDUAL or COMPANY |
 | `individual` | Individual | Conditional | Personal details, required when legalEntityType is INDIVIDUAL |
@@ -132,10 +132,10 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `fundsDestinations` | array[string] | No | Where's the money? |
 | `additionalInfo` | string | No | Can not open message |
 
-### Certificate Object
+### Certificate object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `certificateType` | string | Yes | Document type (enumerate CertificateType) |
 | `certificateNo` | string | Yes | ID number. |
 | `files` | array[string] | Yes | Document File URL List |
@@ -145,18 +145,18 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `expiresDate` | string | No | Expiration date (in ISO 8601 format) |
 | `certificateAuthority` | string | No | Licensing authority |
 
-### Attachment Object
+### Attachment object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `attachmentType` | string | Yes | Attachment Type |
 | `attachmentKey` | string | Yes | Annex ID |
 | `attachmentName` | string | No | Attachment Name |
 
-### Address Object
+### Address object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `region` | string | Yes | Country/area (ISO 3166-1 alpha-2) |
 | `state` | string | No | State/Province |
 | `city` | string | Yes | Urban |
@@ -164,39 +164,39 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 | `address2` | string | No | Address Line 2 |
 | `zipCode` | string | No | Postal code |
 
-### UserName Object
+### UserName object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `fullName` | string | No | Full Name |
 | `firstName` | string | No | Synchronising folder |
 | `middleName` | string | No | Intermediate name |
 | `lastName` | string | No | Last name |
 
-### Store Object
+### Store object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `storeName` | string | Yes | Name of the store |
 | `storeAddress` | Address | Yes | Door address. |
 
-### EcBusinessWebsite Object
+### EcBusinessWebsite object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `url` | string | Yes | Website URL |
 
-### Agreements Object
+### Agreements object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `agreedToTermsAndConditions` | boolean | Yes | Whether to agree to the platform service agreement must be true |
 | `agreedToDataUsage` | boolean | Yes | Whether to agree to data use authorization must be true |
 | `agreedTo2C2PAnd2C2BPlusTermsAndConditions` | boolean | Conditional | TH Area recquired, consenting to articles 2C2P and 2C2B+ |
 | `accessType` | string | No | Access permissions type (lists AccessType) |
 | `accessScope` | string | No | Access range, required when accessType is SCOPED |
 
-### Request Example (Scenario COMPANY)
+### Request example (scenario COMPANY)
 
 ```json
 {
@@ -290,8 +290,8 @@ Register and onboard a connected merchant. Submit business, contact, and legal e
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Create successful, account is in the clearance process |
 | `REPEAT_REGISTRATION` | F | Repeated registration, referenceAccountId already exists |
 | `REGISTRATION_UNDER_REVIEW` | F | Account is under review. Unable to repeat |

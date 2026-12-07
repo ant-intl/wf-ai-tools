@@ -1,4 +1,4 @@
-# Close a Global Account integration guide
+# Close a global account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Permanently close a global account. Closed accounts cannot receive funds or be r
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -80,8 +80,8 @@ Returns full account information after closing, `status` will become `CLOSED`.
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check if `id` is a valid account identifier |
 | `ACCOUNT_NOT_EXIST` | F | Account does not exist | Validate the existence of an account to which `id` is directed |

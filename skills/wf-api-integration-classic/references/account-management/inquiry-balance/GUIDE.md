@@ -1,4 +1,4 @@
-# inquiryBalance integration guide
+# Query a balance
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,8 +17,8 @@ Get the WorldFirst account balance. Filter by currency and balance type.
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
@@ -26,10 +26,10 @@ Get the WorldFirst account balance. Filter by currency and balance type.
 
 ## Response parameters
 
-### AccountBalance Object
+### AccountBalance object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountNo` | String | Account number |
 | `currency` | String | Currency |
 | `balanceType` | String | Balance type |

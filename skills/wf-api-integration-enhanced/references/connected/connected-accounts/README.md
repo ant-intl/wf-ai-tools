@@ -1,14 +1,14 @@
-# Associated accounts (Connected Accounts) Module
+# Connected accounts
 
 ## Official documentation
 
-- [WorldFirst Developer document - Concluded Documents Overview](https://docs.worldfirst.com/wfdocs/api-sdk/connected_accounts_overview)
+- [WorldFirst documentation - Concluded Documents Overview](https://docs.worldfirst.com/wfdocs/api-sdk/connected_accounts_overview)
 - [create_a_connected_account](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_connected_account) | [query_a_connected_account](https://docs.worldfirst.com/wfdocs/api-sdk/query_a_connected_account) | [list_connected_accounts](https://docs.worldfirst.com/wfdocs/api-sdk/list_connected_accounts)
 
 ## Endpoints
 
-| Endpoint | Directory | Description | Endpoint |
-|------|------|------|----------|
+| Operation | Directory | Description | HTTP endpoint |
+| --- | --- | --- | --- |
 | Create Associate Account | `create-connected-account/GUIDE.md` | Registered for incorporation into new related business to WorldFirst | `POST /api/open/v1/accounts/create` |
 | Query for associated account details | `query-connected-account/GUIDE.md` | Query complete details of individual associated accounts according to ID | `POST /api/open/v1/accounts/query` |
 | Query Associated Account List | `list-connected-accounts/GUIDE.md` | Query the list of associated accounts by page, supporting the use of status, creating time-frame filters | `POST /api/open/v1/accounts/list` |
@@ -20,6 +20,7 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 ## Implementation notes
 
 ### create_a_connected_account
+
 - Use `referenceAccountId` as the idempotency key. Repeating the same identifier returns the existing account information without creating another account.
 - `contact` medium `contactEmail` and `contactPhone` provide at least one
 - When `legalEntityInfo.legalEntityType` is COMPANY, `company` is required. When it is INDIVIDUAL, `individual` is required.
@@ -28,13 +29,15 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - Create a successful account status is usually `REGISTERED`, pending completion of KYC/KYB audit
 
 ### query_a_connected_account
-- `id` Required, using a Created Account response or WorldFirst account captured in the Webhook notification ID
+
+- `id` Required, using a Created Account response or WorldFirst account captured in the webhook notification ID
 - `legalEntityInfo` may be `null` in an account registered in SDK but not yet submitted in KYC
-- `reasonCode` and `auditDetails` return only when `status` is `REJECT`
+- `reasonCode` and `auditDetails` returned only when `status` is `REJECT`
 - `auditDetails` returns up to 50
 
 ### list_connected_accounts
-- Use **♪ Cursor pagination ♪** (cursor-based page), non-traditional page numbers
+
+- Use cursor-based pagination
 - `limit` Value range 1-20, required
 - First request not to transmit `cursor`, follow-up request to last returned `nextCursor`
 - When `nextCursor` is empty, it means it's reached the last page.
@@ -42,9 +45,10 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - The account records in the `items` list are arranged in descending order of `createdAt`
 - `items` returns basic account information, full details to call query interface
 
-## Enum reference
+## Enumerations
 
 ### AccountStatus (account registration status)
+
 - `REGISTERED`: Submitted but not yet cleared
 - `PROCESSING`: KYC/KYB Auditing
 - `SUCCESS`: Audited and fully available account
@@ -52,10 +56,12 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `REJECT`: The review was rejected and resubmitted after additional information was required
 
 ### LegalEntityType (type of legal entity)
+
 - `INDIVIDUAL`: Personal
 - `COMPANY`: Enterprise/corporate
 
 ### CompanyType (type of company)
+
 - `SOLE_PROPRIETORSHIP_ENTERPRISE`: Self-employed
 - `PUBLIC_LIMITED`: Limited liability companies
 - `PUBLIC_LIMITED_SHARES`: Consumption Limited
@@ -70,6 +76,7 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `PUBLIC_LIMITED_GROUP`: Group
 
 ### Relationship (relationship)
+
 - `SHAREHOLDER`: Shareholders
 - `BOARD_MEMBER`: Board members
 - `BENEFICIAL_OWNER`: End beneficiaries UBO
@@ -80,7 +87,8 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `AFFILIATION_COMPANY`: Associated companies
 - `ENTITY_SHAREHOLDER`: Shareholders of legal persons
 
-### CertificateType (Certificate type)
+### CertificateType (certificate type)
+
 - `ID_CARD`: Identity card
 - `PASSPORT`: Passport
 - `DRIVING_LICENSE`: Driver's license
@@ -93,6 +101,7 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `HK_ID_CARD2`: Hong Kong identity card (new edition)
 
 ### RegistrationType (type of company registered)
+
 - `ENTERPRISE_REGISTRATION_CN`: CN - Business licence (Unified social credit code)
 - `CERTIFICATE_OF_INCORPORATION_HK`: HK - Certificate of incorporation
 - `BUSINESS_REGISTRATION_HK`: HK - Business registration certificate
@@ -108,7 +117,8 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `TRADE_REGISTER_EXTRACT_DE`: DE (EEA) - Handelsregisterauszug
 - `KBIS_EXTRACT_FR`: FR (EEA) - Extrait Kbis
 
-### AttachmentType (Annex type)
+### AttachmentType (annex type)
+
 - `ASSOCIATION_ARTICLE`: Charter of the Company
 - `AGREEMENT`: Protocol
 - `ADDRESS_PROOF`: Address certificate
@@ -125,9 +135,11 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `FACIAL_IMAGE`: Photo of the human face
 
 ### EffectivePeriodType (valuement period type)
+
 - `TIME_RANGE`: valid for specified time period
 - `LONG_TERM`: Long term validity
 
-### AccessType (Type of access rights)
+### AccessType (type of access rights)
+
 - `FULL_ACCESS`: Full operating privileges for sub-businesses (default)
 - `SCOPED`: Limited operating permissions to specify permissions through `accessScope`

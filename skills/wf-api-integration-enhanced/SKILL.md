@@ -1,15 +1,15 @@
 ---
 name: wf-api-integration-enhanced
 description: >-
-  Look up or integrate WorldFirst Enhanced HTTPS APIs (/api/open/v1/) in any language.
-  Covers global accounts, connected accounts, single and batch payouts, budgets, card issuing and
-  card statements, account statements, foreign exchange, OAuth 2.0, report downloads, and requests
-  for information. Provides API guides, JSON Schema, RSA256 signing and verification, API Key
-  authentication, and webhook processing. Use the language requested by the user or infer it from
-  the target project.
+  Look up or integrate with WorldFirst Enhanced HTTPS APIs (/api/open/v1/) in any language.
+  Find endpoint guides and JSON Schema for global and connected accounts, payouts, batch payouts,
+  budgets, card issuing and statements, account statements, foreign exchange, OAuth 2.0, report
+  downloads, and requests for information. Follow the guidance for API key authentication,
+  RSA256 signing and verification, and webhook processing. Use the requested language or infer
+  it from the target project.
 ---
 
-# WorldFirst Enhanced API Skill
+# WorldFirst Enhanced API integration
 
 Integrate with the WorldFirst Enhanced API over HTTPS. Enhanced endpoints use `/api/open/v1/`. Use `wf-api-integration-pipeline` to create a sandbox application, complete acceptance tests, and apply to go live.
 

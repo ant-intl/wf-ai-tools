@@ -1,4 +1,4 @@
-# notifyBalanceChange integration guide
+# Balance change webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -19,18 +19,18 @@ WorldFirst calls this endpoint to notify the integrator of all ledger changes wh
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
 
-## Request Parameter (WF to integrator)
+## Inbound request parameters
 
-### BalanceChangeLog Object
+### BalanceChangeLog object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `balanceChangeTime` | String | Yes | Time of change in account balance, ISO 8601 format |
 | `accountNo` | String | Yes | Only account defined by WorldFirst ID, max 32 characters |
 | `balanceType` | String | No | Balance type, take value as explained below, default `NORMAL_BALANCE` |
@@ -40,22 +40,22 @@ WorldFirst calls this endpoint to notify the integrator of all ledger changes wh
 | `transactionType` | String | Yes | Transaction type, take value as explained below |
 | `transactionId` | String | Conditional | WorldFirst defined transactions only ID with a maximum 64 characters. Required when transactionType is TRANSFER/TRANSFER_REFUND/WITHDRAWAL/WITHDRAWAL_REFUND |
 | `extTransactionId` | String | No | The only transaction ID defined by integrator, with a maximum 256 characters |
-| `beneficiaryName` | String | No | beneficial name (disallergic), max. 128 |
-| `beneficiaryAccountNo` | String | No | beneficial WorldFirst account (disallergic), max. 64 characters |
+| `beneficiaryName` | String | No | beneficiary name (masked), max. 128 |
+| `beneficiaryAccountNo` | String | No | beneficiary WorldFirst account (masked), max. 64 characters |
 | `remarks` | String | No | Transfer attachment, max. 512 characters |
 
-### balanceType Values
+### balanceType values
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `NORMAL_BALANCE` | Normal Balance Type (i.e. Electric Balance Type), Default value |
 | `SAME_NAME_TOP_UP_BALANCE` | Type of punctuated balance |
 | `BUDGET_BALANCE` | Type of budget account balance |
 
-### transactionType Values
+### transactionType values
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `TRANSFER` | Transfers |
 | `TRANSFER_REFUND` | Transfer |
 | `WITHDRAWAL` | Withdrawal |
@@ -69,27 +69,27 @@ WorldFirst calls this endpoint to notify the integrator of all ledger changes wh
 | `DEDUCTION` | Deductions |
 | `FUND_COLLECTION` | Collection of funds |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | String | ISO-4217 Currency code |
 | `value` | Long | Integer atmount |
 
-## Response parameter (integator returns to WF)
+## Response parameter (integator returns to WorldFirst)
 
-### Result Object
+### Result object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `resultCode` | String | Outcome code |
 | `resultStatus` | String | S/F/U |
 | `resultMessage` | String | Description of results |
 
-## result.resultCode (response)
+## Result.resultCode (response)
 
 | Outcome code | Value | Result code information | Proposals for action |
-|--------|-----|-----------|---------|
+| --- | --- | --- | --- |
 | SUCCESS | S | Success | Confirmation of receipt of notification |
 | UNKNOWN_EXCEPTION | U | API failed due to unknown reasons | WorldFirst will try again |
 | SYSTEM_ERROR | F | System error | Do not try again. Contact WorldFirst technical support. |

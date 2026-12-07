@@ -1,4 +1,4 @@
-# List Reports
+# List reports
 
 > Specification source: [Official list_reports](https://docs.worldfirst.com/wfdocs/api-sdk/list_reports). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,9 +9,9 @@ Retrieve a paginated list of report tasks created by the current account, ordere
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | success | N/A |
 | PARAM_ILLEGAL | F | Illegal parameter. Refer to the API documentation to verify the request header and parameters, then retry. | Ensure `limit` is within 1–100 and `cursor` is a value returned by a previous response. |
@@ -25,7 +25,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -35,7 +35,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

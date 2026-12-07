@@ -1,4 +1,4 @@
-# inquiryBeneficiaryTemplate integration guide
+# Query a beneficiary template
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -16,10 +16,10 @@ Get the card template for the specified country, currency, and account type to i
 
 ## Request parameters
 
-### beneficiaryType Value
+### beneficiaryType value
 
 | Value | Description |
-|-------|-------------|
+| --- | --- |
 | `THIRD_PARTY_PERSONAL_BANK_ACCOUNT` | Third-party individual bank account |
 | `THIRD_PARTY_COMPANY_BANK_ACCOUNT` | Third-party business bank account |
 | `PERSONAL_BANK_ACCOUNT` | Personal bank account (same name) |

@@ -1,4 +1,4 @@
-# Update a Beneficiary integration guide
+# Update a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,7 +17,7 @@ Update an `ACTIVE` beneficiary. Send only the fields you want to change. Omitted
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `paymentTypeList` | array[string] | No | Sets the list of supported pay methods: `LOCAL`, `CROSS` |
 | `walletDetails` | WalletDetail | No | Updated Wallet account details (to be sent only if wallet information has to be modified) |
 
@@ -40,7 +40,7 @@ Update an `ACTIVE` beneficiary. Send only the fields you want to change. Omitted
 Returns the full updated version of the Benedict object.
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `walletDetails` | WalletDetail | Walk account details (returned when `accountType` `DIGITAL_WALLET`) |
 
 ### Response example
@@ -72,8 +72,8 @@ Returns the full updated version of the Benedict object.
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `INVALID_PARAMETER` | F | parameter invalid | Check request parameter format and valid value |
 | `BENEFICIARY_NOT_FOUND` | F | Beneficiary does not exist | Confirm `id` is correct, and the list benefiaciries can be found correctly ID |

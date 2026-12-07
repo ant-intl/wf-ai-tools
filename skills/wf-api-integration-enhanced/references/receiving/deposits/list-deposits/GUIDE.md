@@ -1,4 +1,4 @@
-# List Deposits integration guide
+# List deposits
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,16 +17,16 @@ List deposits with cursor pagination. Filter by status, type, currency, and crea
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-05-22T10:15:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `limit` | integer | Yes | Number of records per page, range of values 1-100 |
 
 ### Cursor pagination
@@ -64,30 +64,30 @@ List deposits with cursor pagination. Filter by status, type, currency, and crea
 
 ## Response parameters
 
-### DepositRecord Object
+### DepositRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | Unique identification of deposits |
 | `accountId` | string | WorldFirst Account of the payee ID |
 | `type` | string | Type of deposit operation (lists DepositType) |
 | `status` | string | Deposit life cycle status (DepositStatus enumeration) |
 | `sourceAmount` | Amount | Original amount sent by Payer |
-| `amount` | Amount | Actual amount recorded, return when status is SUCCESS/PARTIAL_REFUNDED/REFUNDED |
+| `amount` | Amount | Actual amount recorded, returned when status is SUCCESS/PARTIAL_REFUNDED/REFUNDED |
 | `refundedAmount` | Amount | Refund amount accumulated, returns when status is PARTIAL_REFUNDED/REFUNDED |
 | `feeAmount` | Amount | Feed amount, returns when status is SUCCESS/PARTIAL_REFUNDED/REFUNDED |
 | `quote` | Quote | Trans-currency details, return only after trans-currency conversion has been completed |
-| `initiatingPaymentMethod` | InitiatingPaymentMethod | Payer Payment method details, return when payer information is recognized |
-| `receiveMethod` | ReceiveMethod | beneficial |
-| `reference` | string | Payer Transfer Remarks, return when Payer provides comments |
+| `initiatingPaymentMethod` | InitiatingPaymentMethod | Payer Payment method details, returned when payer information is recognized |
+| `receiveMethod` | ReceiveMethod | beneficiary |
+| `reference` | string | Payer Transfer Remarks, returned when Payer provides comments |
 | `createdAt` | datetime | Deposit records created (in ISO 8601 format) |
-| `succeededAt` | datetime | Fund entry time, return when status is SUCCESS/PARTIAL_REFUNDED |
+| `succeededAt` | datetime | Fund entry time, returned when status is SUCCESS/PARTIAL_REFUNDED |
 | `refundedAllAt` | datetime | Full refund time, returns when status is REFUNDED |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -129,8 +129,8 @@ List deposits with cursor pagination. Filter by status, type, currency, and crea
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `INVALID_PARAMETER` | F | Parameter is illegal, cannot be retryed |
 | `INVALID_CURSOR` | F | Cursor invalid or expired, cannot be retryed |

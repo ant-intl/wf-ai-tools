@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Statements",
+  "title": "List statements",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_statements.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -14,7 +14,7 @@
         },
         "cursor": {
           "type": "string",
-          "description": "Initial request omitted, follow-up request passed on to last responded `nextCursor` or `prevCursor`"
+          "description": "Omit this field in the initial request. For subsequent requests, pass the returned `nextCursor` or `prevCursor`."
         },
         "fromTransactAt": {
           "type": "string",
@@ -26,7 +26,7 @@
         },
         "transactionTypes": {
           "type": "array",
-          "description": "Filter (OR logic) by transaction type, omit to return all types"
+          "description": "Filter (OR logic) by transaction type, omit to return all types."
         },
         "currencies": {
           "type": "array",
@@ -34,19 +34,19 @@
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
-          "description": "Filter by Currency (ISO-4217 Three Letter Codes), omitting to return all currencies"
+          "description": "Filter by Currency (ISO-4217 Three Letter Codes), omitting to return all currencies."
         },
         "balanceTypes": {
           "type": "array",
-          "description": "Filter by Balance Type, omitted default to `NORMAL_BALANCE`"
+          "description": "Filter by Balance Type, omitted default to `NORMAL_BALANCE`."
         },
         "budgetAccountIds": {
           "type": "array",
-          "description": "Budget account ID list, required when `balanceTypes` contains `BUDGET_BALANCE`"
+          "description": "Budget account ID list, required when `balanceTypes` contains `BUDGET_BALANCE`."
         },
         "keyword": {
           "type": "string",
-          "description": "Fuzzy search keywords matching each other's names and comments"
+          "description": "Fuzzy search keywords matching each other's names and comments."
         }
       },
       "required": [
@@ -59,7 +59,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -175,11 +175,11 @@
               }
             }
           },
-          "description": "State Record List"
+          "description": "State Record List."
         },
         "nextCursor": {
           "type": "string",
-          "description": "Next Cursor, empty means no more data"
+          "description": "Cursor for the next page. An empty value indicates that there are no more results."
         },
         "prevCursor": {
           "type": [

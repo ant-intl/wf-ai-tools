@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryAvailableQuota Guidance for the use of interfaces",
+  "title": "Query available FX quota",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_available_quota and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,15 +9,15 @@
       "properties": {
         "quotaAccumulationMethod": {
           "type": "string",
-          "description": "FX Conversation Cumulative mode: `USER_ID` / `RECEIVING_ACCOUNT` / `VIRTUAL_ACCOUNT` / `BENEFICIARY`"
+          "description": "FX Conversation Cumulative mode: `USER_ID` / `RECEIVING_ACCOUNT` / `VIRTUAL_ACCOUNT` / `BENEFICIARY`."
         },
         "quotaAccumulationId": {
           "type": "string",
-          "description": "Cumulative mode identification (User ID/RA/ VA/ External Platform User ID)"
+          "description": "Cumulative mode identification (User ID/RA/ VA/ External Platform User ID)."
         },
         "currency": {
           "type": "string",
-          "description": "Currency (ISO 4217 criteria, e.g. \" USD \")"
+          "description": "Currency (ISO 4217 criteria, e.g. \" USD \")."
         },
         "tradeType": {
           "type": "string"
@@ -34,23 +34,23 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call result"
+          "description": "API result."
         },
         "quotaAccumulationMethod": {
           "type": "string",
-          "description": "FX Conversation Cumulative"
+          "description": "FX Conversation Cumulative."
         },
         "quotaAccumulationId": {
           "type": "string",
-          "description": "Accumulation identification"
+          "description": "Accumulation identification."
         },
         "availableQuota": {
           "$ref": "../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Declarable FX level (including Currence and value)"
+          "description": "Declarable FX level (including Currence and value)."
         },
         "tradeType": {
           "type": "string",
-          "description": "Type of trade (return on `BENEFICIARY`)"
+          "description": "Type of trade (return on `BENEFICIARY`)."
         }
       },
       "required": [

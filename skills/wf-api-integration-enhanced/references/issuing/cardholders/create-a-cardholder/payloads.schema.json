@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Cardholder",
+  "title": "Create a cardholder",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_cardholder.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -18,7 +18,7 @@
             "EMPLOYEE",
             "SHAREHOLDER"
           ],
-          "description": "Cardholdr type (CardholderType enumeration), determining how to resolve the identity file uploaded"
+          "description": "Cardholder type (CardholderType enumeration), determining how to resolve the identity file uploaded."
         },
         "personInfo": {
           "type": "object",
@@ -34,11 +34,11 @@
             "userName",
             "dateOfBirth"
           ],
-          "description": "Caldholdr personal details for KYC audit"
+          "description": "Cardholder personal details for KYC review."
         },
         "nationality": {
           "type": "string",
-          "description": "Cardholdr nationality, ISO 3166-1 alpha-3 letter country code (e.g. `CHN`)"
+          "description": "Cardholder nationality, ISO 3166-1 alpha-3 letter country code (e.g. `CHN`)."
         },
         "identification": {
           "type": "object",
@@ -61,7 +61,7 @@
           "required": [
             "fileList"
           ],
-          "description": "Identification documents submitted KYC for review"
+          "description": "Identification documents submitted KYC for review."
         }
       },
       "required": [
@@ -77,12 +77,12 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Caldholdr unique identifier, max. 64 characters. For follow-up queries, list, delete and card issuing"
+          "description": "Unique cardholder identifier of up to 64 characters. Use it to query, list, or delete cardholders, or to issue a card."
         },
         "type": {
           "type": "string",
@@ -90,7 +90,7 @@
             "EMPLOYEE",
             "SHAREHOLDER"
           ],
-          "description": "Cardholdr type, echo request value"
+          "description": "Cardholder type, echo request value."
         },
         "status": {
           "type": "string",
@@ -99,7 +99,7 @@
             "ACTIVE",
             "FAILED"
           ],
-          "description": "Caldholdr current status, created always as `PENDING`"
+          "description": "Current cardholder status. A newly created cardholder is always `PENDING`."
         },
         "personInfo": {
           "type": "object",
@@ -111,16 +111,16 @@
               "type": "string"
             }
           },
-          "description": "Cardholdr Personal Information, Return Request Value"
+          "description": "Cardholder Personal Information, Return Request Value."
         },
         "nationality": {
           "type": "string",
-          "description": "Cardholdr Nationality, ISO 3166-1 alpha-3 Tri-letter country code"
+          "description": "Cardholder Nationality, ISO 3166-1 alpha-3 Tri-letter country code."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Cardholdr creation time (in ISO 8601 format)"
+          "description": "Cardholder creation time (in ISO 8601 format)."
         }
       },
       "required": [

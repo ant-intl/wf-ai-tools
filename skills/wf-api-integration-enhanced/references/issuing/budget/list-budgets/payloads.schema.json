@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Budgets",
+  "title": "List budgets",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_budgets.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -13,7 +13,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -40,7 +40,7 @@
               }
             }
           },
-          "description": "Budget account list. Return empty list when no data are available"
+          "description": "Budget account list. Return empty list when no data are available."
         }
       },
       "required": [

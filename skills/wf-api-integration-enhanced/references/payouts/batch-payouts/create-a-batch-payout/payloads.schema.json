@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Batch Payout",
+  "title": "Create a batch payout",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_batch_payout.md",
   "$ref": "#/$defs/request",
   "$defs": {

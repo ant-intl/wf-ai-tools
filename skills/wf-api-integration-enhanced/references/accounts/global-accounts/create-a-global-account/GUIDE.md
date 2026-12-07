@@ -1,4 +1,4 @@
-# Create a Global Account integration guide
+# Create a global account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,18 +17,18 @@ Open a global account. Specify the bank region and receiving capabilities, inclu
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### RequiredFeature Object
+### RequiredFeature object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `currency` | string | Yes | Currency code (ISO-4217), e.g. `USD`, `EUR` |
 | `paymentType` | string | Yes | Payment method: `LOCAL` (local liquidation) or `CROSS` (cross-border remittance) |
 
@@ -48,29 +48,29 @@ Open a global account. Specify the bank region and receiving capabilities, inclu
 
 ## Response parameters
 
-### Institution Object
+### Institution object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `bankAddress` | string | Bank address |
 | `branchCode` | string | Branch code |
 | `bankName` | string | Bank name |
 | `bankRegion` | string | Region in which the bank is located (ISO 3166) |
 
-### SupportedFeature Object
+### SupportedFeature object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `type` | string | Capacity type, e.g. `RECEIVING` |
 | `currency` | string | Currency code |
 | `paymentNetwork` | string | Pay network, e.g. `ACH`, `SWIFT`, `SEPA` |
 | `routingCodes` | array[RoutingCode] | Route Code List |
 | `paymentType` | string | Payment method: `LOCAL` or `CROSS` |
 
-### RoutingCode Object
+### RoutingCode object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `type` | string | Route code type, e.g. `ACH`, `SWIFT`, `SORT_CODE` |
 | `value` | string | Route Code Value |
 
@@ -123,8 +123,8 @@ Open a global account. Specify the bank region and receiving capabilities, inclu
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `INVALID_ARGUMENT` | F | Invalid parameters | Check whether `bankRegion` is in ISO 3166 format, `requiredFeatures` is empty, `paymentType` is supported |
 | `ACCOUNT_STATUS_INVALID` | F | Account status not supported | Only ACTIVE or PROCESSING accounts may be modified |

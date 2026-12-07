@@ -1,4 +1,4 @@
-# Delete a Cardholder integration guide
+# Delete a cardholder
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Permanently delete a cardholder who has no linked cards. The deletion is irrever
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-15T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -49,15 +49,15 @@ Permanently delete a cardholder who has no linked cards. The deletion is irrever
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
-| `SUCCESS` | S | Delete Success | Caldholdr deleted |
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
+| `SUCCESS` | S | Deletion succeeded | The cardholder was deleted |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Confirmed `id` already loaded and formatted correctly |
-| `CARDHOLDER_NOT_EXIST` | F | Caldholdr does not exist | ID Error or deleted, can be confirmed by List Cardholds |
-| `CARDHOLDER_HAS_ASSOCIATED_CARD` | F | Cardholdr still has a card connection, cannot be deleted | Cancel or untie all the card in the name of the cardholdr, and try to delete it again. |
+| `CARDHOLDER_NOT_EXIST` | F | Cardholder not found | Check the ID or use the list endpoint to confirm whether the cardholder was deleted |
+| `CARDHOLDER_HAS_ASSOCIATED_CARD` | F | cardholder still has a card connection, cannot be deleted | Cancel or untie all the card in the name of the cardholder, and try to delete it again. |
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist | Confirm `account-id` / `access-token` validity of authorization relationship before retry |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |
-| `UNKNOWN_EXCEPTION` | F | Unknown error | **Query a Cardholdr to confirm whether deletion is effective or not before deciding whether to try again**. If the problem continues to be connected WorldFirst supports |
+| `UNKNOWN_EXCEPTION` | F | Unknown error | **Query a cardholder to confirm whether deletion is effective or not before deciding whether to try again**. If the problem continues to be connected WorldFirst supports |
 
 ## Integration
 

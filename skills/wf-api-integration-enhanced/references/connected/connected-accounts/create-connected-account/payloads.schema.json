@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Connected Account",
+  "title": "Create a connected account",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_connected_account.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -531,24 +531,24 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "status": {
           "type": "string",
-          "description": "Account Register status ((AccountStatus enumeration)"
+          "description": "Account Register status ((AccountStatus enumeration)."
         },
         "id": {
           "type": "string",
-          "description": "WorldFirst assigned only commercial identifier (Acaccount ID)"
+          "description": "WorldFirst assigned only commercial identifier (Acaccount ID)."
         },
         "referenceAccountId": {
           "type": "string",
-          "description": "Business identifier on the side of integrator (consistent with request)"
+          "description": "Business identifier on the side of integrator (consistent with request)."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Account creation time (in ISO 8601 format)"
+          "description": "Account creation time (in ISO 8601 format)."
         }
       },
       "required": [

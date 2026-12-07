@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Daily Balances",
+  "title": "List daily balances",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_daily_balances.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,16 +9,16 @@
       "properties": {
         "startDate": {
           "type": "string",
-          "description": "Query start date (client local time zone), format `yyyy-MM-dd`. Should be earlier or equal to `endDate`"
+          "description": "Query start date (client local time zone), format `yyyy-MM-dd`. Should be earlier or equal to `endDate`."
         },
         "endDate": {
           "type": "string",
-          "description": "Query end date (client 's local time zone), format `yyyy-MM-dd`. The span with `startDate` does not exceed 31 days"
+          "description": "Query end date (client 's local time zone), format `yyyy-MM-dd`. The span with `startDate` does not exceed 31 days."
         },
         "budgetId": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account ID, max. 64 characters. Returns daily balance of all budget accounts under the current account without transmission"
+          "description": "Budget account ID, max. 64 characters. Returns daily balance of all budget accounts under the current account without transmission."
         },
         "currencies": {
           "type": "array",
@@ -26,15 +26,15 @@
             "type": "string"
           },
           "maxItems": 10,
-          "description": "Currency filter, each with ISO 4217 letters of currency code, up to 10 entries. Return all currencies without transmission"
+          "description": "Currency filter, each with ISO 4217 letters of currency code, up to 10 entries. Return all currencies without transmission."
         },
         "cursor": {
           "type": "string",
-          "description": "Pagination Cursor. Initial request omitted, followed by last response `nextCursor` or `prevCursor`"
+          "description": "Pagination Cursor. Initial request omitted, followed by last response `nextCursor` or `prevCursor`."
         },
         "limit": {
           "type": "integer",
-          "description": "Number of records per page, range of values 1-100, default 20 when not transmitted"
+          "description": "Number of records per page, range of values 1-100, default 20 when omitted."
         }
       },
       "required": [
@@ -47,7 +47,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "dailyBalances": {
           "type": "array",
@@ -72,7 +72,7 @@
               }
             }
           },
-          "description": "Daily balance list. Return empty list when no data are available"
+          "description": "Daily balance list. Return empty list when no data are available."
         },
         "nextCursor": {
           "type": [

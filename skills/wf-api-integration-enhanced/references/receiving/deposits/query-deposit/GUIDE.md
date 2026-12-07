@@ -1,4 +1,4 @@
-# Query a Deposit integration guide
+# Query a deposit
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the complete details of a deposit by ID, including source and credited amoun
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-05-22T10:15:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,58 +35,58 @@ Get the complete details of a deposit by ID, including source and credited amoun
 
 ## Response parameters
 
-### Quote Object
+### Quote object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currencyPair` | string | Exchange ratte pair, separated by two ISO 4217 letters (e.g. EUR/USD) |
 | `clientRate` | string | Exchange rate applied to this deposit |
 
-### InitiatingPaymentMethod Object
+### InitiatingPaymentMethod object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `paymentAccountType` | string | Payer Account Type: BANK_ACCOUNT or DIGITAL_WALLET |
-| `bankDetails` | BankDetail | Bank account details, return when paymentAccountType is BANK_ACCOUNT |
+| `bankDetails` | BankDetail | Bank account details, returned when paymentAccountType is BANK_ACCOUNT |
 | `walletDetails` | WalletDetail | Number Wallet Details, returns when paymentAccountType is DIGITAL_WALLET |
 
-### BankDetail Object
+### BankDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountHolderName` | UserName | Name of account holder |
-| `accountNumber` | string | Bank account number (disallergic) |
+| `accountNumber` | string | Bank account number (masked) |
 | `bankBIC` | string | SWIFT/BIC Code |
 | `bankName` | string | Bank name |
 
-### WalletDetail Object
+### WalletDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountHolderName` | UserName | Name of account holder |
 | `walletBrandName` | string | Digital Wallet Brand ((WalletBrandName enumerates) |
-| `accountNumber` | string | Wallet account number (disallergic) |
+| `accountNumber` | string | Wallet account number (masked) |
 
-### UserName Object
+### UserName object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `firstName` | string | Name (given name) |
 | `middleName` | string | Intermediate name |
 | `lastName` | string | (family name) |
 | `fullName` | string | Full Name |
 
-### ReceiveMethod Object
+### ReceiveMethod object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `type` | string | Recital account type: VA (Global Account) or RA (Receiving Account) |
-| `accountNumber` | string | Collection account number (disallergic) |
+| `accountNumber` | string | Collection account number (masked) |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -126,8 +126,8 @@ Get the complete details of a deposit by ID, including source and credited amoun
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `DEPOSIT_NOT_FOUND` | F | Deposits do not exist or do not have access rights, cannot be re-tested |
 | `INVALID_PARAMETER` | F | Parameter is illegal, cannot be retryed |

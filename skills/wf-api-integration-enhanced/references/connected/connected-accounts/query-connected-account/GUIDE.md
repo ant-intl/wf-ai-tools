@@ -1,4 +1,4 @@
-# Query a Connected Account integration guide
+# Query a connected account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get complete details for a connected account by its WorldFirst ID, including reg
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-12T10:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,58 +35,58 @@ Get complete details for a connected account by its WorldFirst ID, including reg
 
 ## Response parameters
 
-### LegalEntityInfo Object
+### LegalEntityInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `legalEntityType` | string | Type of legal entity: `INDIVIDUAL` (individual) or `COMPANY` (enterprise/corporate) |
-| `company` | Company | Details of the legal entity of the company, return when legalEntityType is COMPANY |
+| `company` | Company | Details of the legal entity of the company, returned when legalEntityType is COMPANY |
 | `businessProfile` | BusinessProfile | Business archives, including major business activities and business addresses |
 | `relatedParties` | array[RelatedParty] | List of associated parties (UBO, directors, legal representatives, etc.) |
 
-### Company Object
+### Company object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `companyType` | string | Type of company (e.g. CompanyType) |
 | `registrationNumber` | string | Company registration number |
 | `registrationDate` | string | Date of incorporation (in ISO 8601 format) |
 | `registrationCountry` | string | State/area of incorporation (ISO 3166-1 alpha-2 code) |
 
-### BusinessProfile Object
+### BusinessProfile object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `mainBusinessActivity` | string | Description of main operational activities |
 | `businessAddress` | string | Business Address |
 
-### RelatedParty Object
+### RelatedParty object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `relationship` | string | Related Party Relationship Type (Relationshipship list) |
 | `name` | string | Related party name |
 | `certificateType` | string | Document type (enumerate CertificateType) |
 | `certificateNumber` | string | ID number. |
 
-### Contact Object
+### Contact object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `contactEmail` | string | Contact Mailbox Address |
 | `contactPhone` | string | Contact number |
 
-### Agreements Object
+### Agreements object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `agreedToTermsAndConditions` | boolean | Acceptance of Platform service agreements |
 | `agreedToDataUsage` | boolean | Consent to data use authorization |
 
-### AuditDetail Object
+### AuditDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `reasonCode` | string | Denied Reason Code |
 | `reasonMessage` | string | Description of the reason for rejection |
 | `supplementaryMaterial` | string | Description of additional information required |
@@ -120,8 +120,8 @@ Get complete details for a connected account by its WorldFirst ID, including reg
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, checking if `id` is a valid account identifier |
 | `ACCOUNT_NOT_EXIST` | F | The specified account does not exist, retry after confirming `id` value |

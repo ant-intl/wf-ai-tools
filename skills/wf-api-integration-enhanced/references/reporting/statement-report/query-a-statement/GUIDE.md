@@ -1,4 +1,4 @@
-# Query a Statement integration guide
+# Query a statement
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the complete details of a statement by ID, including the transaction amount,
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-18T10:15:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,70 +35,70 @@ Get the complete details of a statement by ID, including the transaction amount,
 
 ## Response parameters
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
-### ExchangeRate Object
+### ExchangeRate object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `sellCurrency` | string | Sell the currency. |
 | `buyCurrency` | string | Buying Currency |
 | `rate` | string | Exchange rate value |
 
-### FundFlowDetail Object
+### FundFlowDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `payerInfo` | PayerInfo | Payer information       |
-| `beneficiaryInfo` | BeneficiaryInfo | Beneficiary information       |
-| `paymentExplanation` | string | Additional comments provided by payer  |
-| `paymentSubject` | string | Subject of payment        |
-| `paymentVoucherNo` | string | Payment certificate number       |
+| --- | --- | --- |
+| `payerInfo` | PayerInfo | Payer information |
+| `beneficiaryInfo` | BeneficiaryInfo | Beneficiary information |
+| `paymentExplanation` | string | Additional comments provided by payer |
+| `paymentSubject` | string | Subject of payment |
+| `paymentVoucherNo` | string | Payment certificate number |
 
-### PayerInfo Object
+### PayerInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `payerUserId` | string | Unique ID for the payer's WorldFirst. |
-| `name` | string | Payer name (disallergic) |
-| `accountNo` | string | Payer account (disallergic) |
+| `name` | string | Payer name (masked) |
+| `accountNo` | string | Payer account (masked) |
 | `accountType` | string | Payer Account Type |
 | `bankName` | string | Payer Bank Name |
 
-### BeneficiaryInfo Object
+### BeneficiaryInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | beneficial name (disallergic) |
-| `accountNo` | string | beneficial account (disallergic) |
-| `accountType` | string | beneficial account type |
+| --- | --- | --- |
+| `name` | string | beneficiary name (masked) |
+| `accountNo` | string | beneficiary account (masked) |
+| `accountType` | string | beneficiary account type |
 | `bankRegion` | string | Beneficiary Account Area |
 | `bankName` | string | Bank name |
 | `storeName` | string | Bineficial store name |
 | `marketplaceName` | string | Name of the integrated platform registration |
 | `receiveAccount` | string | Account RA or VA |
 
-### GoodsInfo Object
+### GoodsInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `goodsName` | string | Declaration of trade names      |
-| `goodsAmount` | Amount | Declared amount of merchandise      |
+| --- | --- | --- |
+| `goodsName` | string | Declaration of trade names |
+| `goodsAmount` | Amount | Declared amount of merchandise |
 
-### CombinedTransaction Object
+### CombinedTransaction object
 
-| Field               | Type | Description |
-|---------------------|------|-------------|
-| `transactionAmount` | Amount | Linked transfer amount      |
-| `transactedAt`      | datetime | Linked translation time      |
-| `transactionId`     | string | Associated transaction only ID   |
-| `transactionType`   | string | Linked translation type      |
-| `status`            | string | Linked transfer status      |
+| Field | Type | Description |
+| --- | --- | --- |
+| `transactionAmount` | Amount | Linked transfer amount |
+| `transactedAt` | datetime | Linked translation time |
+| `transactionId` | string | Associated transaction only ID |
+| `transactionType` | string | Linked translation type |
+| `status` | string | Linked transfer status |
 
 ### Response example
 
@@ -163,8 +163,8 @@ Get the complete details of a statement by ID, including the transaction amount,
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Validation `id` is valid status ID for List Statements returns |
 | `PROCESS_FAIL` | F | Business processing failed, cannot be retested | Verify whether the vendor has the corresponding authority |

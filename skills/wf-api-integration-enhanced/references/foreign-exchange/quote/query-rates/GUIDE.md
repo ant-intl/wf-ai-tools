@@ -1,4 +1,4 @@
-# Query Rates integration guide
+# Query rates
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,25 +17,25 @@ Query live rates for one or more currency pairs, with up to 50 query conditions.
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### RateCondition Object
+### RateCondition object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `sellAmount` | Amount | No | Sell the amount, and buyAmount provide at least one, and only one side contains value |
 | `buyAmount` | Amount | No | Buy the amount, and sellAmount provide at least one, and only one side contains value |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (three letters code ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -54,13 +54,13 @@ Query live rates for one or more currency pairs, with up to 50 query conditions.
 
 ## Response parameters
 
-### RateDetail Object
+### RateDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `sellAmount` | Amount | Sell amount |
 | `buyAmount` | Amount | Buy amount |
-| `clientRate` | decimal | Client exthange rate, 8-bit decimal |
+| `clientRate` | decimal | Client exchange rate, up to eight decimal places |
 | `createdAt` | datetime | Exchange rate creation time (in ISO 8601 format) |
 
 ### Response example
@@ -85,8 +85,8 @@ Query live rates for one or more currency pairs, with up to 50 query conditions.
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `UNKNOWN_EXCEPTION` | U | Unknown error, contact technical support |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, checking required filed and formatting |
@@ -94,7 +94,7 @@ Query live rates for one or more currency pairs, with up to 50 query conditions.
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist |
 | `CURRENCY_NOT_SUPPORTED` | F | Not specified |
 | `FX_SETTLEMENT_DATE_NOT_SUPPORTED` | F | This currency is not supported by this settlement date |
-| `FX_CURRENCY_PAIR_RISK_BREAK` | F | Currency vs. trigger wind control |
+| `FX_CURRENCY_PAIR_RISK_BREAK` | F | The currency pair triggered a risk control |
 
 ## Integration
 

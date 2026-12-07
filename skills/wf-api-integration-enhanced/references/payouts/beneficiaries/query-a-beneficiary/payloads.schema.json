@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Beneficiary",
+  "title": "Query a beneficiary",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_beneficiary.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Payee ID"
+          "description": "Payee ID."
         }
       },
       "required": [
@@ -21,39 +21,39 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call results, see [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)"
+          "description": "API result. See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
         },
         "id": {
           "type": "string",
-          "description": "Payee only, for follow-up update/delete/payout operations"
+          "description": "Payee only, for follow-up update/delete/payout operations."
         },
         "referenceBeneficiaryId": {
           "type": "string"
         },
         "status": {
           "type": "string",
-          "description": "status, see [BeneficiaryStatus](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview), only `ACTIVE` status can be used for payout"
+          "description": "Status, see [BeneficiaryStatus](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview), only `ACTIVE` status can be used for payout."
         },
         "region": {
           "type": "string",
-          "description": "Area (two letters code ISO 3166)"
+          "description": "Area (two letters code ISO 3166)."
         },
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "Account Currency (three letters code ISO 4217)"
+          "description": "Account Currency (three letters code ISO 4217)."
         },
         "accountType": {
           "type": "string",
-          "description": "Account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`"
+          "description": "Account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`."
         },
         "entityType": {
           "type": "string",
-          "description": "Entity type: `COMPANY`, `PERSONAL`"
+          "description": "Entity type: `COMPANY`, `PERSONAL`."
         },
         "relationType": {
           "type": "string",
-          "description": "Relationship type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`"
+          "description": "Relationship type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`."
         },
         "classificationCode": {
           "type": "string",
@@ -150,7 +150,7 @@
               "type": "string"
             }
           },
-          "description": "Bank account details (returned when `accountType` is `BANK_ACCOUNT`)"
+          "description": "Bank account details (returned when `accountType` is `BANK_ACCOUNT`)."
         },
         "walletDetails": {
           "type": "object",
@@ -169,15 +169,15 @@
               "type": "string"
             }
           },
-          "description": "Walk account details (returned when `accountType` `DIGITAL_WALLET`)"
+          "description": "Walk account details (returned when `accountType` `DIGITAL_WALLET`)."
         },
         "paymentType": {
           "type": "string",
-          "description": "Payment method: `LOCAL`, `CROSS`"
+          "description": "Payment method: `LOCAL`, `CROSS`."
         },
         "nickname": {
           "type": "string",
-          "description": "Show name"
+          "description": "Show name."
         },
         "phone": {
           "type": "string",
@@ -185,20 +185,20 @@
         },
         "email": {
           "type": "string",
-          "description": "Contact Mailbox"
+          "description": "Contact Mailbox."
         },
         "address": {
           "type": "string",
-          "description": "Street address"
+          "description": "Street address."
         },
         "city": {
           "type": "string",
-          "description": "Urban"
+          "description": "Urban."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Created (ISO 8601)"
+          "description": "Created (ISO 8601)."
         }
       },
       "required": [

@@ -1,4 +1,4 @@
-# bindBeneficiary integration guide
+# Bind a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,10 +17,10 @@ Bind a beneficiary to the current WorldFirst account and get a `beneficiaryToken
 ## Error codes
 
 | Code | Description |
-|------|-------------|
+| --- | --- |
 | `CARD_TEMPLATE_NOT_EXIST` | The model doesn't exist. |
-| `BENEFICIARY_ALREADY_EXISTED` | ♪ Beneficiary exists ♪ |
-| `EXCEED_MAX_COUNT_LIMIT` | More than maximum number of beneficials |
+| `BENEFICIARY_ALREADY_EXISTED` | The beneficiary already exists |
+| `EXCEED_MAX_COUNT_LIMIT` | More than maximum number of beneficiaries |
 | `RISK_REJECT` | Rejected by risk controls |
 
 ## Integration

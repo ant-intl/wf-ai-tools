@@ -1,4 +1,4 @@
-# Revoke a Token integration guide
+# Revoke a token
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Revoke an issued access token. It becomes invalid immediately. Use this endpoint
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-06-24T07:13:29+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -49,8 +49,8 @@ Revoke an issued access token. It becomes invalid immediately. Use this endpoint
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Undo successful |
 | `PARAM_ILLEGAL` | F | Missing required parameter or parameter formatting invalid |
 | `PROCESS_FAIL` | F | General business failure, not retry |

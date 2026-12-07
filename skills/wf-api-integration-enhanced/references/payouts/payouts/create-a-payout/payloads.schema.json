@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Payout",
+  "title": "Create a payout",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_payout.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "requestId": {
           "type": "string",
-          "description": "Unique request identifier and idempotency key, such as a UUID"
+          "description": "Unique request identifier and idempotency key, such as a UUID."
         },
         "businessSceneCode": {
           "type": "string",
-          "description": "Business scene code"
+          "description": "Business scene code."
         },
         "purposeCode": {
           "type": "string",
@@ -26,7 +26,7 @@
             "SAL",
             "TXS"
           ],
-          "description": "Payment purpose code: `GDS`, `TXS`, `ACM`, `GST`, `COM`, `TOA`, `SAL`"
+          "description": "Payment purpose code: `GDS`, `TXS`, `ACM`, `GST`, `COM`, `TOA`, `SAL`."
         },
         "sourceAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
@@ -221,7 +221,7 @@
               "$ref": "../../../common/payloads.schema.json#/$defs/Address"
             }
           },
-          "description": "Payer information. Required for the on-behalf-of scenario"
+          "description": "Payer information. Required for the on-behalf-of scenario."
         },
         "transferQuote": {
           "type": "object",
@@ -257,7 +257,7 @@
           "enum": [
             "NEED_FVT"
           ],
-          "description": "Full-value transfer preference. Set `NEED_FVT` to request it"
+          "description": "Full-value transfer preference. Set `NEED_FVT` to request it."
         },
         "oboPreference": {
           "type": "string",
@@ -265,7 +265,7 @@
             "NEED_OBO",
             "NO_OBO"
           ],
-          "description": "On-behalf-of routing preference. Use `NEED_OBO` or `NO_OBO`"
+          "description": "On-behalf-of routing preference. Use `NEED_OBO` or `NO_OBO`."
         },
         "paymentType": {
           "type": "string",
@@ -273,19 +273,19 @@
             "LOCAL",
             "CROSS"
           ],
-          "description": "Payment channel type: `LOCAL` or `CROSS`"
+          "description": "Payment channel type: `LOCAL` or `CROSS`."
         },
         "paymentNetwork": {
           "type": "string",
-          "description": "Clearing network, such as `ACH`, `SEPA`, or `SWIFT`"
+          "description": "Clearing network, such as `ACH`, `SEPA`, or `SWIFT`."
         },
         "reference": {
           "type": "string",
-          "description": "Bank transfer reference"
+          "description": "Bank transfer reference."
         },
         "transferMemo": {
           "type": "string",
-          "description": "Internal transfer note"
+          "description": "Internal transfer note."
         },
         "additionalInfo": {
           "type": "object",
@@ -294,7 +294,7 @@
               "type": "boolean"
             }
           },
-          "description": "Additional business information (up to 10 key pairs)"
+          "description": "Additional business information (up to 10 key pairs)."
         },
         "quotaConsumptionPreference": {
           "type": "object",
@@ -376,11 +376,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call result"
+          "description": "API result."
         },
         "id": {
           "type": "string",
-          "description": "Unique payout identifier"
+          "description": "Unique payout identifier."
         },
         "status": {
           "$ref": "../../../common/payloads.schema.json#/$defs/PayoutStatus",
@@ -423,7 +423,7 @@
               "$ref": "../../../common/payloads.schema.json#/$defs/Address"
             }
           },
-          "description": "Payer information"
+          "description": "Payer information."
         },
         "beneficiary": {
           "type": "object",
@@ -532,22 +532,22 @@
               }
             }
           },
-          "description": "Beneficiary information"
+          "description": "Beneficiary information."
         },
         "sourceAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Source amount"
+          "description": "Source amount."
         },
         "payoutAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Target amount"
+          "description": "Target amount."
         },
         "businessSceneCode": {
           "type": "string"
         },
         "purposeCode": {
           "type": "string",
-          "description": "Payment purpose code"
+          "description": "Payment purpose code."
         },
         "transferQuote": {
           "type": "object",
@@ -571,11 +571,11 @@
               "format": "date-time"
             }
           },
-          "description": "FX quote returned for cross-currency payouts"
+          "description": "FX quote returned for cross-currency payouts."
         },
         "feeAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Total fee"
+          "description": "Total fee."
         },
         "feeItemList": {
           "type": "array",
@@ -590,7 +590,7 @@
               }
             }
           },
-          "description": "Fee breakdown"
+          "description": "Fee breakdown."
         },
         "originalFeeRate": {
           "type": "string"
@@ -641,19 +641,19 @@
             "LOCAL",
             "CROSS"
           ],
-          "description": "Payment channel type"
+          "description": "Payment channel type."
         },
         "paymentNetwork": {
           "type": "string",
-          "description": "Clearing network"
+          "description": "Clearing network."
         },
         "reference": {
           "type": "string",
-          "description": "Bank transfer reference"
+          "description": "Bank transfer reference."
         },
         "transferMemo": {
           "type": "string",
-          "description": "Internal transfer note"
+          "description": "Internal transfer note."
         },
         "additionalInfo": {
           "type": "object",

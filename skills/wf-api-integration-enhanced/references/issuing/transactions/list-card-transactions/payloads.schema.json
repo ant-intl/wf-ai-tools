@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Card Transactions",
+  "title": "List card transactions",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_card_transactions.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -120,7 +120,7 @@
               "updatedAt": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Update time. Returned only in Webhook notification snapshots. ISO 8601 extended format."
+                "description": "Update time. Returned only in webhook notification snapshots. ISO 8601 extended format."
               },
               "maskedCardNo": {
                 "type": "string",

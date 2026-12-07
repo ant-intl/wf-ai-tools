@@ -1,4 +1,4 @@
-# notifyBindBeneficiary webhook integration guide
+# Beneficiary binding webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -17,13 +17,13 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 
 - [notifyBindBeneficiary official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_bind_beneficiary)
 
-## Inbound request (WF → integrator)
+## Inbound request (WorldFirst → integrator)
 
 ### Request headers
 
 | Header | Description |
-|--------|-------------|
-| `Client-Id` | WF client identifier |
+| --- | --- |
+| `Client-Id` | WorldFirst client identifier |
 | `Signature` | `algorithm=RSA256, keyVersion=2, signature=*****` The integrator must verify the signature |
 | `Content-Type` | `application/json; charset=UTF-8` |
 | `Request-Time` | ISO 8601, e.g. `2019-04-04T12:08:56+08:00` |
@@ -31,18 +31,18 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 ### Beneficiary
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `beneficiaryToken` | String | **Yes** | Base64 encrypted bank account information |
 | `bindBeneficiaryRequestId` | String | **Yes** | Integrator-defined idempotent request ID. |
 | `beneficiaryBankAccount` | Object | No | Information between different banks account |
 | `countryCode` | String | No | Country/area of the receiving line, ISO-3166 2 letters |
 | `currency` | String | No | Currency, ISO-4217 3-bit letter |
 | `beneficiaryType` | String | No | Account type |
-| `beneficiaryNick` | String | No | nickname for beneficiory |
+| `beneficiaryNick` | String | No | nickname for beneficiary |
 | `status` | String | **Yes** | Benefisary Available: `SUCCESS` / `FAIL` |
-| `referenceBeneficiaryId` | String | No | Only ID integrator defined for beneficiory, max. 64 characters |
+| `referenceBeneficiaryId` | String | No | Only ID integrator defined for beneficiary, max. 64 characters |
 
-## Outbound response (integrator → WF)
+## Outbound response (integrator → WorldFirst)
 
 Back Before **Must signature**.
 
@@ -61,19 +61,19 @@ Back Before **Must signature**.
 
 ## WorldFirst retry policy
 
-WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
+WorldFirst Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
 
 ## Error codes
 
-| Code | resultStatus | Description |
-|------|-------------|-------------|
+| Code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Processed successfully |
-| `PROCESS_FAIL` | F | Business failed, WF not retrying |
-| `UNKNOWN_EXCEPTION` | U | Unknown error, WF will retry |
+| `PROCESS_FAIL` | F | Business failed, WorldFirst not retrying |
+| `UNKNOWN_EXCEPTION` | U | Unknown error, WorldFirst will retry |
 
 ## Examples
 
-### Request body example (WF → integrator)
+### Request body example (WorldFirst → integrator)
 
 ```json
 {
@@ -91,7 +91,7 @@ WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 1
 }
 ```
 
-### Response body example (integrator → WF)
+### Response body example (integrator → WorldFirst)
 
 ```json
 {

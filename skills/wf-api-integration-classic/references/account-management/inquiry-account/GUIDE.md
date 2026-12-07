@@ -1,4 +1,4 @@
-# inquiryAccount integration guide
+# Query an account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,8 +17,8 @@ Get WorldFirst account information, including the account type, account number, 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
@@ -26,23 +26,23 @@ Get WorldFirst account information, including the account type, account number, 
 
 ## Response parameters
 
-### AccountInfo Object
+### AccountInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountNo` | String | Account number (returned on `VIRTUAL_ACCOUNT` / `RECEIVE_ACCOUNT`) |
 | `currencyList` | List\<String\> | List of accounts currencies (ISO-4217) |
 | `accountType` | String | Account type |
 | `accountStatus` | String | Account status: `ACTIVE` (activated), `ABNORMAL` (extraordinary) |
 | `bankAccountList` | List\<BankAccount\> | Bank account information (returned on `VIRTUAL_ACCOUNT` |
 
-### BankAccount Object
+### BankAccount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `bankAccountNo` | String | Bank account number |
-| `holderName` | UserName | Name of account head |
-| `holderAccountType` | String | Household head account type: `INDIVIDUAL` / `COMPANY` |
+| `holderName` | UserName | Account holder name |
+| `holderAccountType` | String | Account holder type: `INDIVIDUAL` / `COMPANY` |
 | `holderAddress` | Address | Address of head of household |
 | `currencyList` | List\<String\> | VA List of equivalent currencies |
 | `bankName` | String | Bank name |
@@ -60,10 +60,10 @@ Get WorldFirst account information, including the account type, account number, 
 | `wireRoutingNumber` | String | Wire remittance route number (required on USD+ US) |
 | `sortCode` | String | Sort Code (required on GBP + GB or EUR + GB) |
 
-### Customer Object
+### Customer object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountId` | String | WorldFirst Account Identification |
 | `referenceCustomerId` | String | Integrator User ID |
 | `customerCompanyName` | String | Name of registered company |
@@ -72,34 +72,34 @@ Get WorldFirst account information, including the account type, account number, 
 | `logonId` | String | Login account |
 | `verificationLevel` | String | Identification level: `NOT_ALLOW_COLLECTION` / `ALLOW_COLLECTION` |
 
-### Certificate Object
+### Certificate object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `certificateNo` | String | Business licence number |
 | `certificateType` | String | Certificate type: `ENTERPRISE_REGISTRATION` |
 
-### AlipayCustomer Object
+### AlipayCustomer object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `alipayNo` | String | Alipay Account |
 | `companyName` | String | Name of enterprise |
 | `region` | String | Country/area (ISO-3166 II) |
 
-### UserName Object
+### UserName object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `firstName` | String | Name |
 | `middleName` | String | Intermediate name |
 | `lastName` | String | Family name |
 | `fullName` | String | Full Name |
 
-### Address Object
+### Address object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `region` | String | Country/area (ISO-3166 II) |
 | `state` | String | Province/State |
 | `city` | String | Urban |
@@ -109,11 +109,11 @@ Get WorldFirst account information, including the account type, account number, 
 
 ## Error codes
 
-### System Result Code (not retries resultStatus = F)
+### System result code (not retries resultStatus = F)
 
 `PARAM_ILLEGAL`, `OAUTH_FAIL`, `INVALID_API`, `INVALID_CLIENT`, `INVALID_SIGNATURE`, `METHOD_NOT_SUPPORTED`, `KEY_NOT_FOUND`, `MEDIA_TYPE_NOT_ACCEPTABLE`
 
-### Business Outcome Code (not retryable resultStatus = F)
+### Business outcome code (not retryable resultStatus = F)
 
 `ACCESS_DENIED`, `ACCOUNT_NOT_EXIST`, `ACCESS_TOKEN_EXPIRED`, `AUTHORIZATION_NOT_EXIST`
 

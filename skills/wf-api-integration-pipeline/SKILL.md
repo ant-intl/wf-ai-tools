@@ -1,33 +1,32 @@
 ---
 name: wf-api-integration-pipeline
 description: >-
-  Run the end-to-end WorldFirst Enhanced API integration pipeline using the worldfirst CLI.
-  Create sandbox applications, subscribe to webhooks, configure authentication, integrate the API
-  in the target project's language, run acceptance tests, submit go-live approval, and configure
-  production. Covers all four stages and ten steps of Developer Harness and saves progress so work
-  can resume in a later session.
+  Guide a WorldFirst Enhanced API integration with the worldfirst CLI, from sandbox application setup
+  and authentication through acceptance testing, go-live approval, and production configuration.
+  Follow all four stages and ten steps of Developer Harness. Integrate in the target project's
+  language and save progress so the customer can resume in a later session.
 metadata:
   version: "1.0.0"
 ---
 
-# WorldFirst API Integration Pipeline
+# WorldFirst API integration pipeline
 
-Run the Developer Harness integration pipeline in a conversation. Developer Harness is the local WorldFirst web console. The agent orchestrates each step and uses the `worldfirst` CLI through Bash for actual reads and writes. Customers can work entirely in their own AI assistant, from selecting APIs to going live.
+Guide customers through the WorldFirst Developer Harness workflow from their AI assistant. Developer Harness is the local WorldFirst web console. Use the `worldfirst` CLI through Bash to check progress and carry out approved operations, from API selection through production configuration.
 
 ## Pipeline overview
 
 | Stage | # | Step ID | Goal | Completion criteria | Reference |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Application creation | 1 | Basic information `basic_info` | Select APIs, sign the API service agreement, choose a name and authentication method, and create a sandbox application | Receive a ClientId prefixed with `SANDBOX_` | [01-basic-info](references/nodes/01-basic-info.md) |
-| | 2 | Webhook subscription `webhook` | Subscribe to event notifications | At least one subscription exists, or the customer chooses to defer setup | [02-webhook](references/nodes/02-webhook.md) |
-| | 3 | Security configuration `security_setting` | API_KEY mode obtains credentials and optionally sets an IP allowlist. RSA mode uploads a public key | The API_KEY application reaches TESTING, or the merchant's RSA public key is configured | [03-security-setting](references/nodes/03-security-setting.md) |
+|  | 2 | Webhook subscription `webhook` | Subscribe to event notifications | At least one subscription exists, or the customer chooses to defer setup | [02-webhook](references/nodes/02-webhook.md) |
+|  | 3 | Security configuration `security_setting` | API_KEY mode obtains credentials and optionally sets an IP allowlist. RSA mode uploads a public key | The API_KEY application reaches `TESTING`, or the merchant's RSA public key is configured | [03-security-setting](references/nodes/03-security-setting.md) |
 | Application integration | 4 | Project setup `dev_settings` | Choose an integration method, confirm the project directory, prepare Git, and detect the environment | Produce an environment report, or the customer chooses to skip code integration | [04-dev-settings](references/nodes/04-dev-settings.md) |
-| | 5 | System design `sys_analysis` | Decide how to manage credentials and write the system design document | Create `docs/wf-system-analysis.md` | [05-sys-analysis](references/nodes/05-sys-analysis.md) |
-| | 6 | Implementation `coding` | Generate production-grade integration code in the customer's project | Generate code and pass build checks | [06-coding](references/nodes/06-coding.md) |
+|  | 5 | System design `sys_analysis` | Decide how to manage credentials and write the system design document | Create `docs/wf-system-analysis.md` | [05-sys-analysis](references/nodes/05-sys-analysis.md) |
+|  | 6 | Implementation `coding` | Generate production-grade integration code in the customer's project | Generate code and pass build checks | [06-coding](references/nodes/06-coding.md) |
 | Acceptance testing | 7 | Test planning `integration_case` | Map all required server-side cases one-to-one and explain their pass criteria | The customer approves the plan and it is saved | [07-integration-case](references/nodes/07-integration-case.md) |
-| | 8 | Test execution `case_execution` | Run each case, evaluate logs, and verify progress on the server | All required server-side cases reach FINISH | [08-case-execution](references/nodes/08-case-execution.md) |
-| Release | 9 | Release submission `release_submit` | Verify KYB L3, submit go-live approval, and confirm activation | The application reaches LIVE | [09-release-submit](references/nodes/09-release-submit.md) |
-| | 10 | Production configuration `prod_config` | Retrieve production information and configure production public keys, IP allowlists, or sub-account permissions | Production is configured | [10-prod-config](references/nodes/10-prod-config.md) |
+|  | 8 | Test execution `case_execution` | Run each case, evaluate logs, and verify progress on the server | All required server-side cases reach `FINISH` | [08-case-execution](references/nodes/08-case-execution.md) |
+| Release | 9 | Release submission `release_submit` | Verify KYB L3, submit go-live approval, and confirm activation | The application reaches `LIVE` | [09-release-submit](references/nodes/09-release-submit.md) |
+|  | 10 | Production configuration `prod_config` | Retrieve production information and configure production public keys, IP allowlists, or sub-account permissions | Production is configured | [10-prod-config](references/nodes/10-prod-config.md) |
 
 Read the complete reference for the current step before following it. Load the other step references as needed. See [CLI usage and errors](references/cli.md) and [progress and resumption](references/state.md).
 
@@ -92,7 +91,7 @@ WorldFirst integration progress · WF_Global_Payouts (SANDBOX_XXXX, API_KEY)
 The following operations have lasting effects. Before executing one, summarize the proposed action and its key parameters in one sentence and obtain explicit customer consent. Pass `--consent` or `--yes` only after approval.
 
 | Operation | Command |
-|---|---|
+| --- | --- |
 | Sign the API service agreement | `contract sign --consent` |
 | Create an application with its permanent authentication method | `app create ... --consent` |
 | Replace the full set of integrated APIs | `app update-interfaces` |

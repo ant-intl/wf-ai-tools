@@ -1,4 +1,4 @@
-# notifyPayout webhook integration guide
+# Payout status webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -19,13 +19,13 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 
 - [notifyPayout official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_payout)
 
-## Inbound request (WF → integrator)
+## Inbound request (WorldFirst → integrator)
 
 ### Request headers
 
 | Header | Description |
-|--------|-------------|
-| `Client-Id` | WF client identifier |
+| --- | --- |
+| `Client-Id` | WorldFirst client identifier |
 | `Signature` | `algorithm=RSA256, keyVersion=2, signature=*****`. The integrator must verify it. |
 | `Content-Type` | `application/json; charset=UTF-8` |
 | `Request-Time` | ISO 8601, e.g. `2019-04-04T12:08:56+08:00` |
@@ -33,15 +33,15 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 ### TransferResult
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `resultStatus` | String | **Yes** | `S` – Success. `F` – Failed |
 | `resultCode` | String | **Yes** | Result code, e.g. `SUCCESS`, `PROCESS_FAIL` et al. |
 | `resultMessage` | String | No | Description of results |
 
-### transferResult.resultCode Values
+### transferResult.resultCode values
 
-| Outcome code | resultStatus | Description |
-|--------|-------------|------|
+| Outcome code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Transfer succeeded |
 | `PROCESS_FAIL` | F | Business failure. Do not retry. |
 | `USER_ACCOUNT_ABNORMAL` | F | User Account status anomaly |
@@ -56,22 +56,22 @@ Acknowledge each notification. If WorldFirst does not receive the acknowledgment
 ### TransferFromDetail
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `transferFromAmount` | Amount | **Yes** | Amount paid to |
 | `transferFromMethod` | TransferFromMethod | No | Payment-party transfers |
 
 ### TransferToDetail
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `transferToAmount` | Amount | **Yes** | amount |
-| `transferToMethod` | TransferToMethod | **Yes** | Beneficial Transfer Method |
-| `transferQuote` | TransferQuote | No | Information for FX quite |
+| `transferToMethod` | TransferToMethod | **Yes** | beneficiary Transfer Method |
+| `transferQuote` | TransferQuote | No | Information for FX quote |
 | `purposeCode` | String | No | Transfer User Code |
 | `transferNotifyUrl` | String | No | Asynchronous notification callback URL |
 | `feeAmount` | Amount | No | Fee Amount |
 
-## Outbound response (integrator → WF)
+## Outbound response (integrator → WorldFirst)
 
 Sign the response before returning it.
 
@@ -94,15 +94,15 @@ If WorldFirst receives no valid response, it retries seven times at intervals of
 
 ## Error codes
 
-| Code | resultStatus | Description |
-|------|-------------|-------------|
+| Code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Processed successfully |
-| `PROCESS_FAIL` | F | Business failed, WF not retrying |
-| `UNKNOWN_EXCEPTION` | U | Unknown error, WF will retry |
+| `PROCESS_FAIL` | F | Business failed, WorldFirst not retrying |
+| `UNKNOWN_EXCEPTION` | U | Unknown error, WorldFirst will retry |
 
 ## Examples
 
-### Request body example (WF → integrator)
+### Request body example (WorldFirst → integrator)
 
 ```json
 {
@@ -137,7 +137,7 @@ If WorldFirst receives no valid response, it retries seven times at intervals of
 }
 ```
 
-### Response body example (integrator → WF)
+### Response body example (integrator → WorldFirst)
 
 ```json
 {

@@ -1,4 +1,4 @@
-# Query Supported Currencies integration guide
+# Query supported currencies
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ List the currency pairs supported for FX deals. Filter by deal type to verify a 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:09:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,10 +35,10 @@ List the currency pairs supported for FX deals. Filter by deal type to verify a 
 
 ## Response parameters
 
-### CurrencyPair Object
+### CurrencyPair object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `sellCurrency` | string | Sell currency, ISO 4217, three letters code |
 | `buyCurrency` | string | Buy currency, ISO 4217, three letters code |
 
@@ -61,12 +61,12 @@ List the currency pairs supported for FX deals. Filter by deal type to verify a 
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check whether `dealType` is one of SPOT/UNFUNDED_SPOT/FORWARD |
 | `USER_NOT_EXIST` | F | User does not exist | Validate API certificates and business accounts |
-| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure that API Key has FX reference data access |
+| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure that API key has FX reference data access |
 | `UNKNOWN_EXCEPTION` | U | Unknown error, retry | Try again later, if the problem continues to contact technical support |
 
 ## Integration

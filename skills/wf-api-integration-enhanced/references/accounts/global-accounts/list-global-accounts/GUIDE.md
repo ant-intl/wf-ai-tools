@@ -1,4 +1,4 @@
-# List Global Accounts integration guide
+# List global accounts
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,24 +17,24 @@ List global accounts with cursor pagination. Filter by bank region, status, rece
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `limit` | integer | Yes | Number of records per page, range 1-20 |
 
-### supportedFeatures Filter object
+### supportedFeatures filter object
 
 Reuse `RequiredFeature` object structure, filtered to open collection capacity.
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `currency` | string | Yes | Currency code (ISO-4217) |
 | `paymentType` | string | No | Payment method: `LOCAL` (local liquidation) or `CROSS` (cross-border remittance) |
 
@@ -59,8 +59,8 @@ Reuse `RequiredFeature` object structure, filtered to open collection capacity.
 ## Response parameters
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `nextCursor` | string | Next Cursor, Last Page is `null` |
+| --- | --- | --- |
+| `nextCursor` | string | next cursor, Last Page is `null` |
 | `prevCursor` | string | Previous Cursor, first page is `null` |
 
 ### Response example
@@ -111,8 +111,8 @@ Reuse `RequiredFeature` object structure, filtered to open collection capacity.
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check if filter conditions are valid, whether `limit` is between 1-20 |
 | `PERMISSION_DENIED` | F | No Permissions | Verify whether there is authority to execute this operation |

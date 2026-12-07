@@ -1,14 +1,14 @@
-# WorldFirst Transfer Module (Transfer)
+# Transfers
 
 ## Official documentation
 
-- [WorldFirst Developer Document - Transfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/transfer)
+- [WorldFirst documentation - Transfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/transfer)
 - [consultTransfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_transfer) | [createTransfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_transfer) | [inquiryTransfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_transfer) | [notifyTransfer](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_transfer)
 
 ## Endpoints
 
 | Endpoint | Directory | Description |
-|------|------|------|
+| --- | --- | --- |
 | Consultancy transfers | `consult-transfer/` | Call consultTransfer interface to get information on exchange rate, feed etc. before transfer |
 | Home-to-house transfers | `create-transfer/` | Call createTransfer interface, transfer between WorldFirst accounts |
 | Query transfer results | `inquiry-transfer/` | Call inquiryTransfer interface, query transfer results |

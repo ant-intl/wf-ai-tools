@@ -1,4 +1,4 @@
-# inquiryBeneficiaryList integration guide
+# List beneficiaries
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 

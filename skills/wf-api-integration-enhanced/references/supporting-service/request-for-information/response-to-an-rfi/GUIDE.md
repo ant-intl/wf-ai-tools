@@ -9,21 +9,23 @@ Submits the merchant's answers to the questions in a Request for Information (RF
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Request Parameters
+## Request parameters
 
-#### answers (array, REQUIRED)
-##### files (array)
-###### fileId (string, REQUIRED)
+#### Answers (array, required)
+
+##### Files (array)
+
+###### fileId (string, required)
 
 Unique file identifier. Use the id returned by [Upload a File](https://docs.worldfirst.com/wfdocs/api-sdk/upload_a_file.md).
 
-###### fileName (string, REQUIRED)
+###### fileName (string, required)
 
 Original file name including extension. Use the fileName returned by [Upload a File](https://docs.worldfirst.com/wfdocs/api-sdk/upload_a_file.md).
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | success | N/A |
 | RFI_NOT_FOUND | F | The requested RFI does not exist. Please verify the id and retry. | Check the `id` matches an existing RFI. |
@@ -38,7 +40,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -61,7 +63,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

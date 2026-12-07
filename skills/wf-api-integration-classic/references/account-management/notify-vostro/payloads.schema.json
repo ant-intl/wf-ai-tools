@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "notifyVostro integration guide",
+  "title": "Incoming funds webhook",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_vostro and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -25,7 +25,7 @@
               "type": "string"
             }
           },
-          "description": "On behalf of the success of this advance"
+          "description": "On behalf of the success of this advance."
         },
         "payerBankAccount": {
           "type": "object",
@@ -37,7 +37,7 @@
               "type": "string"
             }
           },
-          "description": "Payer bank account information"
+          "description": "Payer bank account information."
         },
         "beneficiaryAccount": {
           "type": "object",
@@ -46,7 +46,7 @@
               "type": "string"
             }
           },
-          "description": "Account information for beneficiory WorldFirst VA"
+          "description": "Account information for beneficiary WorldFirst VA."
         },
         "balanceChangeAmount": {
           "type": "object",
@@ -58,17 +58,17 @@
               "type": "integer"
             }
           },
-          "description": "Changes in account balances"
+          "description": "Changes in account balances."
         },
         "balanceChangeTime": {
           "type": "string",
           "format": "date-time",
-          "description": "Time of change in account balance, ISO 8601 format"
+          "description": "Time of change in account balance, ISO 8601 format."
         },
         "remitInfo": {
           "type": "string",
           "maxLength": 530,
-          "description": "Advance request for additional information, max. 530 characters"
+          "description": "Advance request for additional information, max. 530 characters."
         }
       },
       "required": [
@@ -84,7 +84,7 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "Call results on behalf of interface"
+          "description": "Call results on behalf of interface."
         }
       },
       "required": [

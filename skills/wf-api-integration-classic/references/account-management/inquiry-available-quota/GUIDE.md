@@ -1,4 +1,4 @@
-# inquiryAvailableQuota Guidance for the use of interfaces
+# Query available FX quota
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -10,7 +10,7 @@ Use `inquiryAvailableQuota` to query the FX conversion quota available for decla
 
 - [inquiryAvailableQuota official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_available_quota)
 
-## Interface Path
+## Interface path
 
 ```
 POST /amsin/api/v1/business/account/inquiryAvailableQuota
@@ -18,9 +18,9 @@ POST /amsin/api/v1/business/account/inquiryAvailableQuota
 
 ## Request parameters
 
-| Fields                    | Type   | Required     | Description                                                                            |
-| ----------------------- | ------ | -------- | ------------------------------------------------------------------------------- |
-| tradeType               | String | Required | Type of trade: `GOODS` (goods)/`SERVICE` (services). `BENEFICIARY`                |
+| Fields | Type | Required | Description |
+| --- | --- | --- | --- |
+| tradeType | String | Required | Type of trade: `GOODS` (goods)/`SERVICE` (services). `BENEFICIARY` |
 
 ## Integration
 
@@ -64,7 +64,7 @@ The FX conversion level for: querying the designation of a virtual account (VA)
 }
 ```
 
-### 4. BENEFICIARY (cumulative by beneficial)
+### 4. BENEFICIARY (cumulative by beneficiary)
 
 For: Query specify the amount of FX conversion to beneficracy, **Must be passed in tradeType**
 
@@ -79,12 +79,12 @@ For: Query specify the amount of FX conversion to beneficracy, **Must be passed 
 
 ## Error processing
 
-### Parameter Validation Error
+### Parameter validation error
 
 - `PARAM_ILLEGAL`: Required parameter is empty or not formatted correctly
 - When `quotaAccumulationMethod=BENEFICIARY` must be passed into `tradeType`
 
-### Response Status
+### Response status
 
 - `S`: Success, return to declared amount
 - `F`: Failed, processed according to resultCode

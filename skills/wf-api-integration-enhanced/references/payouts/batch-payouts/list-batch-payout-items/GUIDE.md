@@ -1,4 +1,4 @@
-# List Batch Payout Items
+# List batch payout items
 
 > Specification source: [Official list_batch_payout_items](https://docs.worldfirst.com/wfdocs/api-sdk/list_batch_payout_items). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,9 +9,9 @@ Retrieves a paginated list of items in a batch payout. Use this endpoint to insp
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | Success | N/A |
 | PARAM_ILLEGAL | F | Illegal parameters exist. | Verify `id`, `limit` (1 - 100), and `cursor` format; check that `status` matches an accepted enum value. |
@@ -19,7 +19,7 @@ See [payloads.schema.json](payloads.schema.json) for the request (root) and resp
 | BATCH_NOT_EXIST | F | The batch payout does not exist. | Confirm `id` matches a batch returned by \[Create a Batch Payout\](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_batch_payout). |
 | PROCESS_FAIL | F | A general business failure occurred. | Retry with the same `cursor`; if the issue persists, contact WorldFirst support. |
 
-## whole field
+## Whole field
 
 Below are the Query a Payout response field (remove the outer layer result and change the id to itemId). The batch entry may also be accompanied by requestId. Its status uses BatchPayoutItemStatus.
 
@@ -27,7 +27,7 @@ Below are the Query a Payout response field (remove the outer layer result and c
 
 WorldFirst-assigned unique payout ID. Use this ID for subsequent query calls.
 
-#### status (string)
+#### Status (string)
 
 Current payout status. See [PayoutStatus](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#iyEQy).
 
@@ -47,15 +47,15 @@ Business scene code for this payout. See [BusinessSceneCode](https://docs.worldf
 
 Payment purpose code applied. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#XOHdL).
 
-#### sourceAmount (Amount)
+#### sourceAmount (amount)
 
 Source currency amount debited from the payer's account. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount)
+#### payoutAmount (amount)
 
 Target currency amount received (or to be received) by the beneficiary. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### transferQuote (Quote)
+#### transferQuote (quote)
 
 Exchange rate applied to this payout. Returned for cross-currency payouts.
 
@@ -79,7 +79,7 @@ Time when the rate became effective. ISO 8601 extended format.
 
 Time when the quote expires. ISO 8601 extended format.
 
-#### payer (Payer)
+#### Payer (payer)
 
 Payer information recorded for this payout.
 
@@ -91,27 +91,27 @@ Payer account type. Default: BALANCE.
 
 Payer account number.
 
-##### region (string)
+##### Region (string)
 
 Payer's country/region. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Payer's phone number.
 
-##### email (string)
+##### Email (string)
 
 Payer's email address.
 
-##### name (UserName)
+##### Name (UserName)
 
 Payer's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-##### address (Address)
+##### Address (address)
 
 Payer's mailing address. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary)
+#### Beneficiary (beneficiary)
 
 Beneficiary information recorded for this payout.
 
@@ -119,23 +119,23 @@ Beneficiary information recorded for this payout.
 
 External beneficiary reference ID assigned by your system. Use this only if you want to declare recipient info/quota for CNY settlement.
 
-##### region (string)
+##### Region (string)
 
 Beneficiary's country/region if beneficiaryId/referenceBeneficiaryId is not provided. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Beneficiary's phone number.
 
-##### email (string)
+##### Email (string)
 
 Beneficiary's email address.
 
-##### city (string)
+##### City (string)
 
 Beneficiary's city.
 
-##### address (string)
+##### Address (string)
 
 Beneficiary's street address.
 
@@ -163,7 +163,7 @@ Bank account details of the recipient.
 
 Bank account number.
 
-###### iban (string)
+###### IBAN (string)
 
 International Bank Account Number (IBAN). Used for SEPA and IBAN-based transfers.
 
@@ -235,11 +235,11 @@ Wallet account number.
 
 Wallet brand. See [WalletBrandName](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#lZBBs).
 
-###### iban (string)
+###### IBAN (string)
 
 IBAN for the wallet account, if applicable.
 
-#### feeAmount (Amount)
+#### feeAmount (amount)
 
 Total service fee charged for this payout. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
@@ -251,7 +251,7 @@ Itemized fee breakdown. Returned when multiple fee components apply.
 
 Fee item type. See [FeeItemType](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#gOAUt).
 
-##### feeItemAmount (Amount)
+##### feeItemAmount (amount)
 
 Fee amount for this item. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
@@ -263,15 +263,15 @@ Original fee rate before any promotional discounts.
 
 Actual fee rate after promotional discounts are applied.
 
-#### originalFeeAmount (Amount)
+#### originalFeeAmount (amount)
 
 Original service fee before promotional discounts. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### discountFeeAmount (Amount)
+#### discountFeeAmount (amount)
 
 Promotional fee reduction amount. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### returnedAmount (Amount)
+#### returnedAmount (amount)
 
 Amount returned to the payer. Returned when status is RETURNED. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
@@ -325,7 +325,7 @@ Payment channel type used for this payout.
 
 Specific clearing network used. See [PaymentNetwork](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UFKUW).
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text.
 
@@ -347,7 +347,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -357,7 +357,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

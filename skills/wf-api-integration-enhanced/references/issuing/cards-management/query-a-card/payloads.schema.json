@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Card",
+  "title": "Query a card",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_card.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,7 +10,7 @@
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Unique card identifier. Max 64 characters."
+          "description": "Unique card identifier. Maximum length is 64 characters."
         }
       },
       "required": [
@@ -27,7 +27,7 @@
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Unique card identifier. Max 64 characters."
+          "description": "Unique card identifier. Maximum length is 64 characters."
         },
         "status": {
           "type": "string",
@@ -93,12 +93,12 @@
         "note": {
           "type": "string",
           "maxLength": 512,
-          "description": "Free-text note. Max 512 characters."
+          "description": "Free-text note. Maximum length is 512 characters."
         },
         "purpose": {
           "type": "string",
           "maxLength": 64,
-          "description": "Card purpose description. Max 64 characters."
+          "description": "Description of the card's purpose. Maximum length is 64 characters."
         },
         "email": {
           "type": "string",

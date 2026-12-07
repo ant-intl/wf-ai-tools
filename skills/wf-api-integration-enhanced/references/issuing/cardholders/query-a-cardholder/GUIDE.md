@@ -1,4 +1,4 @@
-# Query a Cardholder integration guide
+# Query a cardholder
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ Get a cardholder's details and review status by ID. Poll this endpoint after cre
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-15T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -36,11 +36,11 @@ Get a cardholder's details and review status by ID. Poll this endpoint after cre
 
 ## Response parameters
 
-### PersonInfo Object
+### PersonInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `userName` | UserName | Cardholdr name, see Data Times |
+| --- | --- | --- |
+| `userName` | UserName | cardholder name, see Data Times |
 | `dateOfBirth` | string | Date of birth, format `yyyy-MM-dd` |
 
 ### Response example
@@ -70,11 +70,11 @@ Get a cardholder's details and review status by ID. Poll this endpoint after cre
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Confirmed `id` already loaded and formatted correctly |
-| `CARDHOLDER_NOT_EXIST` | F | Caldholdr does not exist | ID Mistake or the cardholdr has been deleted, can be confirmed by List Cardholds |
+| `CARDHOLDER_NOT_EXIST` | F | Cardholder not found | Check the ID or use the list endpoint to confirm whether the cardholder was deleted |
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist | Confirm `account-id` / `access-token` validity of authorization relationship before retry |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |
 | `UNKNOWN_EXCEPTION` | F | Unknown error | Try again later. If the problem continues to be connected WorldFirst supports |

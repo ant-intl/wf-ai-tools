@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryBeneficiaryList integration guide",
+  "title": "List beneficiaries",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_beneficiary and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,34 +9,34 @@
       "properties": {
         "pageSize": {
           "type": "integer",
-          "description": "Number of bars per page, max. 50"
+          "description": "Number of bars per page, max. 50."
         },
         "pageNumber": {
           "type": "integer",
-          "description": "Page number (starting with 1)"
+          "description": "Page number (starting with 1)."
         },
         "beneficiaryToken": {
           "type": "string",
-          "description": "Accurate Match"
+          "description": "Accurate Match."
         },
         "beneficiaryNick": {
           "type": "string",
-          "description": "Fuzzy Match"
+          "description": "Fuzzy Match."
         },
         "bankAccountNo": {
           "type": "string",
-          "description": "Fuzzy Match"
+          "description": "Fuzzy Match."
         },
         "currencyList": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Currency Filter"
+          "description": "Currency Filter."
         },
         "assetType": {
           "type": "string",
-          "description": "`BANK_ACCOUNT` or `ALIPAY_ACCOUNT`"
+          "description": "`BANK_ACCOUNT` or `ALIPAY_ACCOUNT`."
         },
         "accessToken": {
           "type": "string",
@@ -70,30 +70,30 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result"
+          "description": "API result."
         },
         "responseId": {
           "type": "string",
-          "description": "Response ID"
+          "description": "Response ID."
         },
         "beneficiaries": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "list of beneficials"
+          "description": "List of beneficiaries."
         },
         "totalCount": {
           "type": "integer",
-          "description": "Total number of articles"
+          "description": "Total number of articles."
         },
         "totalPageNumber": {
           "type": "integer",
-          "description": "Total number of pages"
+          "description": "Total number of pages."
         },
         "currentPageNumber": {
           "type": "integer",
-          "description": "Current Page Number"
+          "description": "Current Page Number."
         }
       },
       "required": [

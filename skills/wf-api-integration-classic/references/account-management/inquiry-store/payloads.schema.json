@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryStore integration guide",
+  "title": "Query a store",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_store and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "pageSize": {
           "type": "integer",
-          "description": "Number of entries per page"
+          "description": "Number of entries per page."
         },
         "pageNumber": {
           "type": "integer",
-          "description": "Current page number, starting with 1"
+          "description": "Current page number, starting with 1."
         }
       },
       "required": [
@@ -26,7 +26,7 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "`resultStatus` (S/F/U)"
+          "description": "`resultStatus` (S/F/U)."
         },
         "storeInformation": {
           "type": "array",
@@ -202,19 +202,19 @@
               }
             }
           },
-          "description": "Shop information list, returns as required when resultStatus = S"
+          "description": "Shop information list, returns as required when resultStatus = S."
         },
         "totalCount": {
           "type": "integer",
-          "description": "Number of total entries with maximum 8 characters, resultStatus = S returns"
+          "description": "Total number of entries, up to 8 characters. Returned when `resultStatus=S`."
         },
         "totalPageNumber": {
           "type": "integer",
-          "description": "The total number of pages with a maximum of 8 characters, resultStatus = S returns"
+          "description": "Total number of pages, up to 8 characters. Returned when `resultStatus=S`."
         },
         "currentPageNumber": {
           "type": "integer",
-          "description": "Current page number, maximum 8 characters, resultStatus = S returns"
+          "description": "Current page number, up to 8 characters. Returned when `resultStatus=S`."
         }
       },
       "required": [

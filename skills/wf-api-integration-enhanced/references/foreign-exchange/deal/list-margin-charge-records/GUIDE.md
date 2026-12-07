@@ -1,4 +1,4 @@
-# List Margin Charge Records integration guide
+# List margin charge records
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ List forward-deal margin calls with cursor pagination. Filter by deal ID, margin
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:10:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -56,10 +56,10 @@ List forward-deal margin calls with cursor pagination. Filter by deal ID, margin
 
 ## Response parameters
 
-### MarginChargeRecord Object
+### MarginChargeRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | Unique identification of bond recovery records |
 | `dealId` | string | Associated transaction ID |
 | `scene` | string | Guaranteed gold scene (MarginScene list, e.g. `INITIAL_MARGIN`) |
@@ -67,18 +67,18 @@ List forward-deal margin calls with cursor pagination. Filter by deal ID, margin
 | `status` | string | Guarantee recovery status (e.g. MarginChargeStatus) |
 | `cancelReason` | string | Cancel Reason ((MarginCancelReason list), `status` returns when CANCELLED |
 | `amount` | Amount | Amount of guarantee |
-| `dueAt` | datetime | Guarantee payment deadline, return when applicable |
+| `dueAt` | datetime | Guarantee payment deadline, returned when applicable |
 | `closeOutAt` | datetime | Force silo trigger time to trigger return on force level |
 | `succeededAt` | datetime | Completion time, `status` returns when SUCCESS |
-| `failedAt` | datetime | Recovery failure time, return when recovery fails |
-| `cancelledAt` | datetime | Cancel time, return when `status` is CANCELLED |
-| `closedOutAt` | datetime | Force silo completion time, return when `status` is CLOSED_OUT |
+| `failedAt` | datetime | Recovery failure time, returned when recovery fails |
+| `cancelledAt` | datetime | Cancel time, returned when `status` is CANCELLED |
+| `closedOutAt` | datetime | Force silo completion time, returned when `status` is CLOSED_OUT |
 | `createdAt` | datetime | Record creation time (in ISO 8601 format) |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 25.00  value = 2,500) |
 
@@ -108,15 +108,15 @@ List forward-deal margin calls with cursor pagination. Filter by deal ID, margin
 
 ## Error codes
 
-The official contract currently lists only `SUCCESS`, and the remaining result code follows the WF Universal Error Code (`resultStatus` is `F`/ `U`).
+The official contract currently lists only `SUCCESS`, and the remaining result code follows the WorldFirst Universal Error Code (`resultStatus` is `F`/ `U`).
 The following table lists the client `WfErrorCode` defined generic numbers that this interface may have been killed (non-contractual item by item, for reference only):
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check if `limit` is in between 1-100, the time parameter is valid ISO 8601 formatted and does not exceed 31 days |
 | `INVALID_CURSOR` | F | Cursor invalid or expired | Remove `cursor` Retrieve from page one |
-| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure that API Key has FX transactional privileges |
+| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure that API key has FX transactional privileges |
 | `USER_NOT_EXIST` | F | User does not exist | Validate API certificates and business accounts |
 | `UNKNOWN_EXCEPTION` | U | Unknown error, retry | Carry transaction ID and time retry, if continuing contact with technical support |
 

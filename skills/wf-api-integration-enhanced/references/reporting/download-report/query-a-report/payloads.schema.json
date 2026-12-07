@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Report",
+  "title": "Query a report",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_report.md",
   "$ref": "#/$defs/request",
   "$defs": {

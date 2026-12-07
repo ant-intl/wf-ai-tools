@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Card",
+  "title": "Create a card",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_card.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -44,12 +44,12 @@
         "note": {
           "type": "string",
           "maxLength": 512,
-          "description": "Free-text note. Max 512 characters."
+          "description": "Free-text note. Maximum length is 512 characters."
         },
         "purpose": {
           "type": "string",
           "maxLength": 64,
-          "description": "Card purpose description. Max 64 characters."
+          "description": "Description of the card's purpose. Maximum length is 64 characters."
         },
         "email": {
           "type": "string",
@@ -229,12 +229,12 @@
         "note": {
           "type": "string",
           "maxLength": 512,
-          "description": "Free-text note. Max 512 characters."
+          "description": "Free-text note. Maximum length is 512 characters."
         },
         "purpose": {
           "type": "string",
           "maxLength": 64,
-          "description": "Card purpose description. Max 64 characters."
+          "description": "Description of the card's purpose. Maximum length is 64 characters."
         },
         "email": {
           "type": "string",

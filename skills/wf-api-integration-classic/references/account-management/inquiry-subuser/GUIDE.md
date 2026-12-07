@@ -1,4 +1,4 @@
-# inquirySubuser integration guide
+# List accounts and sub-accounts
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,20 +17,20 @@ List WorldFirst main-account and sub-account information with pagination. Only t
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
 | `Connected-AccountId` | Conditional | Required while the platform's client operates a business account |
-| `Access-Token` | Conditional | Use OAUTH authorization |
+| `Access-Token` | Conditional | Use OAuth authorization |
 
 ## Response parameters
 
-### SubUserInfo Subject (primaryUserInformation/ userInformations elements)
+### SubUserInfo subject (primaryUserInformation/ userInformations elements)
 
 | Field | Type | Max Length | Description |
-|-------|------|------------|-------------|
+| --- | --- | --- | --- |
 | `userId` | String | 32 | Miles Remit Users ID |
 | `userName` | UserName | — | Username (main account returns) |
 | `logonId` | String | 128 | User-in-account |
@@ -39,19 +39,19 @@ List WorldFirst main-account and sub-account information with pagination. Only t
 | `userEmail` | String | 67 | User Mailbox |
 | `userMobile` | String | 32 | User cell number |
 
-### UserName Object
+### UserName object
 
 | Field | Type | Max Length | Description |
-|-------|------|------------|-------------|
+| --- | --- | --- | --- |
 | `firstName` | String | 32 | Name |
 | `middleName` | String | 32 | Intermediate name |
 | `lastName` | String | 32 | Family name |
 | `fullName` | String | 96 | Full name (required) |
 
-### Address Object
+### Address object
 
 | Field | Type | Max Length | Description |
-|-------|------|------------|-------------|
+| --- | --- | --- | --- |
 | `region` | String | 2 | Country/ Area ISO-3166 2-letter code (required) |
 | `state` | String | 8 | Province/State/shire |
 | `city` | String | 32 | Urban |

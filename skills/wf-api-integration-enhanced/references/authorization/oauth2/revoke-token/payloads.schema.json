@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Revoke a Token",
+  "title": "Revoke a token",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/revoke_a_token.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,7 +10,7 @@
         "token": {
           "type": "string",
           "maxLength": 512,
-          "description": "Access token to cancel. Maximum length: 512 characters"
+          "description": "Access token to cancel. Maximum length: 512 characters."
         }
       },
       "required": [
@@ -22,7 +22,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call results (`resultStatus` S/F/U, `resultCode`, `resultMessage`). See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)"
+          "description": "API Call results (`resultStatus` S/F/U, `resultCode`, `resultMessage`). See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
         }
       },
       "required": [

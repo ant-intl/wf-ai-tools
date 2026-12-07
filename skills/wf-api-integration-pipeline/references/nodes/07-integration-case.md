@@ -1,6 +1,6 @@
 # Step 7 · Plan acceptance tests
 
-> Corresponds to Harness step `integration_case` (skill: wf-integration-case).
+> Corresponds to Harness step `integration_case` (skill: WorldFirst-integration-case).
 
 **Goal.** Retrieve the required Developer Center acceptance cases for the application. Build a one-to-one plan that orders cases by business dependencies and translates the server's description into pass criteria for each step.
 **Completion criteria.** The customer has confirmed the plan and the plan file is saved.
@@ -13,7 +13,7 @@
 4. **Translate the pass criteria.** Derive `expect` solely from `description`, `checkPoints`, and `expectedResults` for the step. Keep the server's conditions unchanged.
 5. **Use customer-visible results.** Keep internal resultCodeIds such as `IPAY_RS_*` out of `expect`. Use verifiable outcomes such as `resultStatus=S`, a returned `payoutId`, or `PROCESSING`. Use the current server data for all assertions.
 
-## Step 1: Pulling is required
+## Step 1 · Retrieve the acceptance requirements
 
 ```bash
 worldfirst acceptance cases --client-id <ClientId> --json
@@ -21,59 +21,59 @@ worldfirst acceptance cases --client-id <ClientId> --json
 
 `data` contains `caseCount` and `cases[]`. Each case includes `caseOrderId`, `caseDefineId`, `groupName`, `name`, `description`, `status`, `flowOrderId`, `interfaceUrl`, and `steps[]`. Each step includes `nodeDefineId`, `step`, `name`, `nodeType`, `description`, `checkPoints`, `expectedResults`, `interfaceUrl`, `requestMethod`, and `status`. The server already filters the required cases and customer-actionable steps. Use the complete returned set.
 
-- Command failed (no login, application is not authorized, network error): stop after explanation (no login  finish CLI authorization. Apply unauthorised  `worldfirst login --reauth` ticking application), never switch to other sources for example.
-- `caseCount=0`: Inform "Developer Center that the application has not yet been generated, please continue with the interface selection and case initialization of the Developer Center", stop.
+- If retrieval fails, report the actual CLI error and stop. Ask the customer to sign in if needed or run `worldfirst login --reauth` to grant application access.
+- If `caseCount=0`, ask the customer to finish API selection and case initialization in the Developer Center before continuing.
 
-## Step 2: Sorting by operational relevance
+## Step 2 · Choose an execution order
 
 Order the cases by business data flow. Resources, records, and quotes from upstream cases become inputs or verification data for downstream cases. Follow the usual workflow using only the cases returned by the server. Skip missing stages without inventing cases.
 
-| The scene's main line. | Execute by Case Order |
-|---|---|
-| Payments / Transfers | Check balance  preparation for lock price / status pre-payment  Create payment  Query payment  Current review  Status check |
-| On-the-shelf exchange | quitte setlement setlement  Balance review |
-| forward foreign exchange | Create forward  Forward query  Setlement |
-| Cardholder and Card | Create cardholdr — open card — card queries — card transactions |
-| Global recording account | Opening account  Account query (update/ close) |
-| Collections / Accounts | Check the ledger. Check the bill list. |
+| Scenario | Case execution order |
+| --- | --- |
+| Payouts and transfers | Balance query → beneficiary setup → FX quote → payout consultation → payout creation → payout status query → transaction review → statement reconciliation |
+| Spot FX | Rate query → quote → FX settlement → settlement query → balance check |
+| Forward FX | Quote → create a forward deal → query the deal → cancel if applicable → settle |
+| Cardholders and cards | Create a cardholder → issue a card → query the card → review card transactions |
+| Global accounts | Create an account → query the account → update or close if applicable |
+| Collections and deposits | Query a deposit → list deposits |
 
-- `execOrder` Numbering continues from 1 to overwrite all cases, do not repeat.
-- Reliance sequences. Undependable lines behind the main line, press `groupName` to gather, to facilitate the client's continuous operation by module.
-- The case already `status=FINISH` is also retained (1:1) and may be placed at the end.
-- `scenario` Fill out the business scene name, and try to be as close to each other as possible for the same scene.
+- Number cases with `execOrder` from 1, with one number per case.
+- Order dependent cases first by dependency. Place independent cases afterward and group them by `groupName`.
+- Keep all cases with `status=FINISH` in the plan. They can appear at the end.
+- Use `scenario` for the business scenario name and group related cases together.
 
-## Step 3: step by step translation pass conditions
+## Step 3 · Derive pass criteria for each step
 
 Use the step's `description`, `checkPoints[]`, and `expectedResults[].description`. `successTip` can supply extra context. Write one or two sentences in Chinese describing the action and what constitutes a pass. For example, specify that creating the payout succeeds when the response contains `resultStatus=S`, includes `payoutId`, and reports `PROCESSING` or `SUCCESS` if the server lists those conditions.
 
-- The status given in the service-end description, the field value is kept as it is, and no more stringent or looser.
-- If the description is vague, only those parts that are translated can be noted at the end "based on the interface document response note." Description is empty. "Calming the interface document response statement to determine the call success (the service does not provide a more detailed checkpoint).
+- Preserve the exact statuses and field values in the server's criteria.
+- If the description is ambiguous, write only the criteria it provides and refer to the endpoint's response documentation. If the description is empty, say that the endpoint documentation defines success and the server supplied no more detailed criteria.
 
-## Step 4: Self-check (article-by-article check before presentation)
+## Step 4 · Check the plan against the requirements
 
-- Scheme Case = `caseCount`. Each `caseOrderId` from CLI returns, no repetition, no omissions, no creation.
-- Number of steps per case = number of service end `steps`, `nodeDefineId` pools are identical.
-- `execOrder` is a continuous integer of 1.N.
-- Each `expect` is not empty and does not contain internal result numbers.
+- The plan contains `caseCount` cases, with each CLI `caseOrderId` present exactly once.
+- Each case has the same number of steps and the same `nodeDefineId` values as its server `steps`.
+- The `execOrder` values are consecutive integers starting at 1.
+- Each `expect` is populated and excludes internal result identifiers.
 
-## Step 5: Presentation of the programme and recognition
+## Step 5 · Present the plan for confirmation
 
 Summarize the ordering, including the required case count, the main business sequence, and independent cases. Group by scenario in a read-only table with execution order, case name, step names, and pass criteria. Ask the customer to confirm or request adjustments.
 
-Allowed adjustments **There are only two types.**:
+The customer can request either of these changes.
 
-- Reorder the execution order (e.g. "check state before transfer")  Rehearsal `execOrder`, re-show the complete scheme.
-- Adjust scene classification or translation language Update `scenario` / `expect`, re-show complete scheme.
+- Reorder cases. Update `execOrder` and show the complete revised plan.
+- Refine scenario labels or wording. Update `scenario` or `expect` while preserving all server conditions and show the revised plan.
 
 Decline requests to add, delete, merge, or split cases, to add or remove steps, or to change the server's pass criteria. Explain that the Developer Center determines the case set, steps, and conditions. Offer to adjust case order instead. Keep every `caseOrderId` and `nodeDefineId` unchanged.
 
-## Step 6: Conservation scheme
+## Step 6 · Save the confirmed plan
 
 After the customer confirms, run `acceptance cases` again and repeat the one-to-one check from step 4. Rebuild the plan from the latest results if the server's case list has changed. If the check passes, save the plan and update the progress file with `acceptance.planFile`, `acceptance.confirmedAt`, and the step status `DONE`.
 
 ### Plan file
 
-Path `<Workspace-Root>/.worldfirst/acceptance-plan.json`. Only the value added of AI (order, scenario, condition). Use an example, describe, describe, and use the most recent return of the service 's end when defining fields such as the interface path, and not rewrite here:
+Save the plan at `<Workspace-Root>/.worldfirst/acceptance-plan.json`. Record the proposed order, scenario labels, and pass criteria. Use the latest server response for endpoint paths and other server-defined fields.
 
 ```json
 {
@@ -94,9 +94,9 @@ Path `<Workspace-Root>/.worldfirst/acceptance-plan.json`. Only the value added o
 }
 ```
 
-Saved Output Summary: All Ns are identified as having to perform test cases (consistent with Development Center), show the execution order by table, scenario, by example, step. Ask whether to enter the execution integration case.
+After saving, confirm that the plan covers every required Developer Center case. Show execution order, scenarios, cases, and steps, then ask whether to start testing.
 
 ## Scope
 
-- Client requests to delete or merge the case: refuse by the words above, and offer "reordering the execution" instead.
-- Clients ask business rules questions other than service-end usage: state that "the details are based on the WorldFirst official document", do not make up, or change the list of cases accordingly.
+- If the customer requests merging or removing cases, explain that Developer Center controls the case set and offer to change the execution order.
+- Use the official WorldFirst documentation for business-rule questions. Keep the server-provided case list unchanged.

@@ -1,4 +1,4 @@
-# Create a Beneficiary integration guide
+# Create a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,35 +17,35 @@ Register a new payout beneficiary with a bank account or digital wallet. Use the
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601 |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### BankDetail Main fields
+### BankDetail main fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountHolderName` | UserName | Legal name of account holder |
 | `accountNumber` | string | Bank account number |
 | `iban` | string | IBAN |
 | `bankBIC` | string | SWIFT/BIC Code |
 | `routingNumber` | string | Local clearance route. |
 | `bankName` | string | Bank name |
-| `beneficiaryRegion` | string | beneficial country/area code |
+| `beneficiaryRegion` | string | beneficiary country/area code |
 | `beneficiaryDepositType` | string | Type of deposit: `CC` (required), `CP` (fixed-term) |
 
-### WalletDetail Fields
+### WalletDetail fields
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `accountHolderName` | UserName | Yes | wallet account name of the holder |
 | `walletBrandName` | string | Yes | Wallet brand (OVO, GOPAY, ALIPAY et al.) |
 | `accountNumber` | string | No | Wallet account or associated cell phone number/mail box |
-| `walletAccountType` | string | No | Walk account type WORLDFIRST, ALIPAY) |
+| `walletAccountType` | string | No | Walk account type WorldFirst, ALIPAY) |
 | `iban` | string | No | Association IBAN |
 
 ### Request example
@@ -100,13 +100,13 @@ Register a new payout beneficiary with a bank account or digital wallet. Use the
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Success |
 | `PARAM_ILLEGAL` | F | Invalid parameters |
 | `CONTRACT_CHECK_FAIL` | F | Agreement validation failed |
 | `RISK_REJECT` | F | Rejected by risk controls |
-| `BENEFICIARY_ALREADY_EXISTED` | F | ♪ Beneficiary exists ♪ |
+| `BENEFICIARY_ALREADY_EXISTED` | F | The beneficiary already exists |
 | `USER_NO_PERMISSION` | F | No Permissions |
 
 ## Integration

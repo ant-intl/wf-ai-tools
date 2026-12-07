@@ -1,4 +1,4 @@
-# Query a Global Account integration guide
+# Query a global account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the details of one global account by its unique ID, including status, bank i
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-01T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -78,8 +78,8 @@ Get the details of one global account by its unique ID, including status, bank i
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check if `id` is a valid account identifier |
 | `PERMISSION_DENIED` | F | No Permissions | Verify whether there is authority to execute this operation |

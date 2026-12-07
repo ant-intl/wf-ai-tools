@@ -1,104 +1,104 @@
-# Step 2 Subscription
+# Step 2 · Subscribe to webhooks
 
-> Corresponds to Harness Node `webhook` (skill: wf-webhook-setting).
+> Corresponds to Developer Harness step `webhook`.
 
-**Objective**: Support for viewing, adding, modifying, deleting subscriptions for the application of the Webhook Event Notification for subscriptions.
-**Signing completed**: Apply at least 1 subscription configuration... or apply no subscriptions, the client chooses "not set yet" (remember `SKIPPED`).
+**Goal.** Review and manage the application's webhook event subscriptions.
+**Completion criteria.** The application has at least one subscription, or the customer defers setup and the step is marked `SKIPPED`.
 
 ## Product restrictions
 
-- A maximum of **5** subscription configurations is applied: no new settings are provided when 5 are in place, leading clients to modify or delete existing configurations.
-- An event can only be subscribed to by one subscription configuration: an event that has been configured (`occupied=true`) may not appear in any new or additional options.
-- Maximum number of **100** events per subscription configuration.
+- Each application supports up to five subscription configurations. At the limit, offer to modify or delete an existing configuration.
+- Each event can belong to a single configuration. Treat `occupied=true` as unavailable when adding events.
+- Each subscription configuration supports up to 100 events.
 
 ## Sources
 
-- Current subscription: `webhookConfigs` (`id`, `name`, `url`, `eventGroups[].events[].eventCode` of `worldfirst app overview --app-id <ClientId> --json`.
-- Subscriptionable event directory (sole source, no static pocket): `worldfirst webhooks events --app-id <ClientId> --json`, grouped by module. Each event:
+- Read existing subscriptions from `webhookConfigs` (`id`, `name`, `url`, and `eventGroups[].events[].eventCode`) in `worldfirst app overview --app-id <ClientId> --json`.
+- Use `worldfirst webhooks events --app-id <ClientId> --json` as the source of truth for subscribable events. The response groups events by module.
 
-| Fields | Usage |
-|---|---|
-| `moduleName` | English module name, switch to Chinese in the following table for presentation |
-| `funcName` / `url` | Event encoding (the same, for example `payouts.SUCCESS`), always based on return raw content (e.g. `FAIL`, `CANCELED` such spelling cannot be rewrited by itself) |
-| `interfaceId` | `webhooks subscribe --webhook-id` Required event ID, can only be obtained from here |
-| `recommended` | Backends direct access to recommended events based on application of selected options |
+| Field | Usage |
+| --- | --- |
+| `moduleName` | Module name returned by the API. Use the labels below for display. |
+| `funcName` / `url` | Event code, such as `payouts.SUCCESS`. Preserve the exact spelling, including values such as `FAIL` and `CANCELED`. |
+| `interfaceId` | Event ID accepted by `webhooks subscribe --webhook-id`. Use the current catalog value. |
+| `recommended` | The server recommends the event for the application's enabled APIs. |
 | `occupied` | The event is subscribed by another configuration in this application. Exclude it. |
 | `selected` | Already subscribed by the specified configuration. This applies when the query includes `--config-id`. |
 
-(Modules not available in the table are used directly in the `moduleName` original name, do not compose Chinese):
+Use the original `moduleName` for any unlisted module.
 
-| moduleName | Chinese Name | Typical event |
-|---|---|---|
-| GlobalAccounts | Global recording account | `globalAccounts.ACTIVE/FAILED`  Global account status change notice |
-| Balance | Balance management | `balances.CHANGED` Notification of changes in balance |
-| Payouts | Global payments | `payouts.SUCCESS/FAILED`  Notification of payment results |
-| Beneficiaries | beneficial management | `beneficiaries.ACTIVE/REJECTED` _ BENEFISIARY QUICKING RESULTS |
-| Settlement | Foreign exit setlement | `fx.settlements.*`  announcement of results for foreign exchange settlement |
-| ForwardDeal | forward foreign exchange | `fx.deals.*`  Forward foreign exchange transaction status/ bond change notice |
-| ConfirmationLetter | Documents supporting documents | `confirmationLetters.*`  Notice of completion of document generation |
+| Module | Display label | Example events |
+| --- | --- | --- |
+| GlobalAccounts | Global accounts | `globalAccounts.ACTIVE/FAILED` for account status changes. |
+| Balance | Balances | `balances.CHANGED` for balance changes. |
+| Payouts | Payouts | `payouts.SUCCESS/FAILED` for payout results. |
+| Beneficiaries | Beneficiary management | `beneficiaries.ACTIVE/REJECTED` for beneficiary verification results. |
+| Settlement | FX settlement | `fx.settlements.*` for settlement outcomes. |
+| ForwardDeal | FX forward deals | `fx.deals.*` for deal status and margin changes. |
+| ConfirmationLetter | Confirmation letters | `confirmationLetters.*` for document generation. |
 
-The event directory does not contain a description in Chinese, produces a description by "module Chinese name + status": SUCCESS  the result was successful, FAILED/FAIL the result failed, CANCELED/CANCELLED  cancelled, PENDING  the process is pending, OVERDUE  overdue, CHANGED  the event has been changed. The failure can be described together (e.g. `payouts.*` unified to "notification of payment results"). The client asks about an event that is not in the directory, and replies that "the event is not open to subscription".
+Describe events by module and status when the catalog provides only a code. For example, describe `payouts.*` as payout status notifications. If an event is absent from the current catalog, explain that it is unavailable for subscription.
 
-## Step 0: Show Subscriptions
+## Step 0 · Show existing subscriptions
 
 Read `app overview`:
 
-- **Synchronising folder**: Show (name, URL, event number and event code), describe "N subscription configurations" and ask: 1) New subscriptions (to be provided less than 5 times) 2) Modify a subscription 3) The subscriptions have met the need to complete this step. Clients have selected to complete this step `DONE`.
-- **No subscriptions**: Enter step 1.
+- **Existing subscriptions.** Show the count, names, URLs, and event codes. Offer to add a subscription if below the limit, modify an existing one, or mark the step `DONE` if the current subscriptions meet the customer's needs.
+- **No subscriptions.** Proceed to step 1.
 
-## Step 1: Recommended Event Confirmation (New Process Step 1)
+## Step 1 · Confirm a recommended event set
 
-Execute `webhooks events` (one full take), recommended set = `recommended=true` and `occupied=false` events, write down `interfaceId` for each event for use in step 3. Skip this step when the recommended collection is empty (or the recommended event has been subscribed), and go straight to step 2.
+Run `webhooks events` and collect available recommendations with `recommended=true` and `occupied=false`. Keep each `interfaceId` for step 3. If all recommended events are already subscribed or there are no available recommendations, continue to step 2.
 
-`recommended` When all is false, recommend in the bottom of the classification of API that has been integrated: account management GlobalAccounts, Balance. Global payments — Payouts, Beneficiaries. Foreign transaction — Setlement, ForwardDeal. Document and documentation management — ConfirmationLetter. The rest of the classification has no corresponding module.
+When every `recommended` value is false, use the module coverage of the enabled APIs to suggest events. Account management maps to GlobalAccounts and Balance, payouts to Payouts and Beneficiaries, FX to Settlement and ForwardDeal, and document management to ConfirmationLetter.
 
-First: " I recommend the Webhook event that you should subscribe to based on your API integration... " , then group the recommended event by module number (in Chinese + Event Code), description **Select All by Default**, client can reply to the number to be excluded. Option:
+Group recommended events by module and show each event's code and a description in Chinese. Select the recommended events by default and allow the customer to exclude any by number. Offer these choices.
 
-1. Confirm subscription to these events, enter name and configuration URL
-2. Events that continue to add other categories
-3. Apply never set subscriptions: not set Webhook. Otherwise: discard this addition
+1. Confirm the selected events and proceed to name and URL entry.
+2. Review additional events from other modules.
+3. Defer webhook setup if no configuration exists, or discard the new configuration if one already exists.
 
-- Select 1 § Selected events are final lists, enter step 3. Clients remove all events from the list by prompting "please select at least one event to continue" and reconfirming them.
-- Option two: enter step two.
-- "Not set for the time being" notes this step as `SKIPPED`, informs the client that subscriptions can be made at any time, and asks if the security settings are in place.
-- "Forget the new one" confirms waiver, returns step 0 to show the existing subscriptions.
+- On confirmation, use the final list and proceed to step 3. If the customer removes every event, ask them to select at least one.
+- To review additional events, continue to step 2.
+- To defer setup, mark this step `SKIPPED`. Explain that the customer can add subscriptions later and offer to proceed to security settings.
+- To discard the addition, return to step 0 and show the existing configurations.
 
-## Step 2: Select Module  Select Events (Add Process Step 2)
+## Step 2 · Select modules and events
 
-1. Lists all modules for "There are still Subscriptionable Events" (with "N Subscription Events"), and select the modules for the client.
-2. List all unsubscribeed `occupied=false` events by selected module, **Default not selected**, up to 4 modules per module, with client selection.
-3. After at least one, the final list = step 1 has been selected (if any) + this step has been selected, entering step 3.
+1. List modules with available events and include the event count for each. Ask the customer to select modules.
+2. In batches of up to four modules, list events with `occupied=false` and let the customer select them. Leave additional events unselected by default.
+3. Combine confirmed events from steps 1 and 2. Proceed to step 3 once the list includes at least one event.
 
-When the client wants to "all", select all available subscriptions for all modules (excluding occupied, no more than 100).
+If the customer selects all events, include available events up to the 100-event limit and exclude occupied events.
 
-## Step 3: Nam and URL, execute subscriptions
+## Step 3 · Name and create subscriptions
 
-1. Clients are requested to confirm subscription name and receipt URL:
-   - Name 3–30 characters (letters, numbers, Chinese, underlined), only. Recommended name: Single Category "WF_ "+ keyword + " Event Notification". Double Categorization with two keywords. Three and more "WF_ "+ Keyword + "Composite Event Notification".
-   - URL must be a valid http/https address, a POST notification for receiving WorldFirst. When a customer has no public Internet address for the time being, the intended address may be filled in and the caller ' s `worldfirst listen --app-id <ClientId> --forward-to http://localhost:<Port>` forward the Sandbox notification to the local (see cli.md " debugging tool " ).
-2. Converting the final event list to an event ID: directly reused `webhooks events` returned `interfaceId` (subscription changes occurred during the period, or retraced when the result was not available). When an event is not available ID, indicate that it is not for the time being to subscribe to and remove it from the list, **No speculation or history ID**.
-3. Repeat "Name, URL, N Event", after customer confirmation execute:
+1. Ask the customer to confirm the subscription name and callback URL.
+   - Use a name of 3–30 characters containing letters, digits, Chinese characters, or underscores. Start suggested names with `WF_` and use keywords from the selected categories.
+   - Use a valid HTTP or HTTPS URL that accepts WorldFirst POST notifications. For local sandbox testing, the customer can receive notifications with `worldfirst listen --app-id <ClientId> --forward-to http://localhost:<Port>`. See the [CLI debugging guide](../cli.md#debugging-tools).
+2. Resolve the confirmed event codes to the `interfaceId` values returned by `webhooks events`. Refresh the catalog if it is missing or subscriptions changed. If an ID remains unavailable, explain the omission and remove the event from the proposed list.
+3. Review the name, URL, and event count with the customer. Run the following command after confirmation.
 
    ```bash
    worldfirst webhooks subscribe --app-id <ClientId> --name "<name>" --url <URL> --webhook-id <event-ids> --json
    ```
 
-4. **Success**: Update the subscription relationship according to the returned `config`, display it on a table, inform "subscribe success". This step `DONE`, ask the client whether to continue adding it or enter the security settings.
-5. **Failed**: Explain the reason (name repeated, URL illegal, event occupied, exceeding number limit, etc.), re-examine name / URL or adjust the list of events until success.
+4. **On success**, show the returned `config`, mark this step `DONE`, and ask whether to configure another subscription or continue to security settings.
+5. **On failure**, explain the error, such as a duplicate name, invalid URL, occupied event, or configuration limit. Confirm any correction before retrying.
 
-## Modify Subscriptions (clients say "modify X" or select changes at step 0)
+## Modify subscriptions
 
-1. Position the configuration from `app overview` ID, name, URL and current event.
+1. Use `app overview` to identify the configuration ID, name, URL, and current events.
 2. Ask the customer to choose an action. 1) Add events. 2) Remove events. 3) Change the name or URL. 4) Delete the subscription. 5) Cancel the change.
-3. **Add Events**: Execute `webhooks events --app-id <ClientId> --config-id <config-id> --json`, first list the module "events with this configuration not subscribed to and not occupied by another configuration" and then list the additional events by the selected module (default not selected). Execute after confirmation `webhooks subscribe --app-id <ClientId> --config-id <config-id> --webhook-id <Full-amount-of-current-event-ID-+-new-event-ID>`.
-4. **Remove Event**: Numbering of the configuration of the current subscription, requesting the client to give the number to delete, displaying the retention list and confirming, executable `webhooks subscribe --app-id <ClientId> --config-id <config-id> --webhook-id <Keep-Event-ID>`. The retention list cannot be empty. To delete all of it, delete the entire subscription.
-5. **Change Name or URL**: Show present value, collect new values and confirm and execute `webhooks subscribe --app-id <ClientId> --config-id <config-id> [--name "<new-name>"] [--url <new-URL>]`.
-6. **Delete Full Subscription**: Explicit notification that these events are no longer accepted, client confirmation will be executed `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete --id <config-id> --yes --json`.
-7. **Discard Changes**: Confirming waiver, displaying original subscription.
-8. The latest subscriptions are displayed after each change has been successful.
+3. **Add events.** Run `webhooks events --app-id <ClientId> --config-id <config-id> --json`. Show events that are neither selected in this configuration nor occupied elsewhere. After confirmation, submit the full updated list with `webhooks subscribe --app-id <ClientId> --config-id <config-id> --webhook-id <Full-amount-of-current-event-ID-+-new-event-ID>`.
+4. **Remove events.** Show the current events, collect the customer's selection, and confirm the retained list. Run `webhooks subscribe --app-id <ClientId> --config-id <config-id> --webhook-id <Keep-Event-ID>`. Use the delete operation to remove the entire subscription.
+5. **Change the name or URL.** Show the current values and confirm the changes before running `webhooks subscribe --app-id <ClientId> --config-id <config-id> [--name "<new-name>"] [--url <new-URL>]`.
+6. **Delete the subscription.** Explain that the application will stop receiving these events. After confirmation, run `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete --id <config-id> --yes --json`.
+7. **Cancel changes.** Show the existing subscription.
+8. Show the latest subscription after each successful change.
 
 ## Scope
 
-- Clients don't know which events they're going to subscribe to, and brief them on the purpose of each type of event.
-- Clients change their minds, allowing them to go back to the previous steps to change their choices.
+- If the customer is unsure which events to select, explain the purpose of each relevant event group.
+- Let the customer revisit earlier selections before applying changes.
 - If `webhooks events` or `app overview` fails, explain the actual cause, such as network access or authorization, and suggest retrying. Never invent event codes or IDs.

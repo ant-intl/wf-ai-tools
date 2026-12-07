@@ -1,4 +1,4 @@
-# Add Items to a Batch Payout
+# Add items to a batch payout
 
 > Specification source: [Officially, add_items_to_a_batch_payout](https://docs.worldfirst.com/wfdocs/api-sdk/add_items_to_a_batch_payout). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,9 +9,9 @@ Append up to 10 payout items to an existing batch per call until the batch reach
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | Success | N/A |
 | PARAM_ILLEGAL | F | Illegal parameters exist | Verify that `items` contains 1–10 entries and that each field meets its documented constraints. |
@@ -39,7 +39,7 @@ See [payloads.schema.json](payloads.schema.json) for the request (root) and resp
 
 ## Project scenario structure
 
-Read [item-scenarios.md](../item-scenarios.md), press bank account, wallet, already beneficial, WF account or Chinese payment scene to fill the nested fields.
+Read [item-scenarios.md](../item-scenarios.md), press bank account, wallet, already beneficiary, WorldFirst account or Chinese payment scene to fill the nested fields.
 
 ## Request headers and authentication
 
@@ -47,7 +47,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -72,7 +72,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

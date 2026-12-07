@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Report",
+  "title": "Create a report",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_report.md",
   "$ref": "#/$defs/request",
   "$defs": {

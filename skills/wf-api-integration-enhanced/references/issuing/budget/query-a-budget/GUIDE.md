@@ -1,4 +1,4 @@
-# Query a Budget integration guide
+# Query a budget
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ Query a budget account by ID for its details and **multi-currency balances**. `b
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -36,10 +36,10 @@ Query a budget account by ID for its details and **multi-currency balances**. `b
 
 ## Response parameters
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | ISO 4217 Three-letter currency code. Offshore yuan use `CNH` |
 | `value` | long | Integer amount in **minor currency units** (e.g. 100.50 USD `10050`. 200 JPY `200`) |
 
@@ -64,8 +64,8 @@ Query a budget account by ID for its details and **multi-currency balances**. `b
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | - |
 | `BUDGET_NOT_FOUND` | F | Budget account does not exist | Check`id` for correctness, get valid ID with `list_budgets` |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |

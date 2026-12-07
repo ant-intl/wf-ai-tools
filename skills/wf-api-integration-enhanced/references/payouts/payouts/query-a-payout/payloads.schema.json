@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Payout",
+  "title": "Query a payout",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_payout.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Payout order ID (returned by create_a_payout)"
+          "description": "Payout order ID (returned by create_a_payout)."
         }
       },
       "required": [
@@ -21,11 +21,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call result"
+          "description": "API result."
         },
         "id": {
           "type": "string",
-          "description": "Payout order ID"
+          "description": "Payout order ID."
         },
         "status": {
           "$ref": "../../../common/payloads.schema.json#/$defs/PayoutStatus"
@@ -43,15 +43,15 @@
         },
         "purposeCode": {
           "type": "string",
-          "description": "Payment purpose code"
+          "description": "Payment purpose code."
         },
         "sourceAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Source amount"
+          "description": "Source amount."
         },
         "payoutAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Target amount"
+          "description": "Target amount."
         },
         "transferQuote": {
           "type": "object",
@@ -75,7 +75,7 @@
               "format": "date-time"
             }
           },
-          "description": "FX quite"
+          "description": "FX quote."
         },
         "payer": {
           "type": "object",
@@ -207,7 +207,7 @@
         },
         "feeAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Total fee"
+          "description": "Total fee."
         },
         "feeItemList": {
           "type": "array",
@@ -288,15 +288,15 @@
             "LOCAL",
             "CROSS"
           ],
-          "description": "Payment channel type"
+          "description": "Payment channel type."
         },
         "paymentNetwork": {
           "type": "string",
-          "description": "Clearing network"
+          "description": "Clearing network."
         },
         "reference": {
           "type": "string",
-          "description": "Bank transfer reference"
+          "description": "Bank transfer reference."
         },
         "transferMemo": {
           "type": "string"

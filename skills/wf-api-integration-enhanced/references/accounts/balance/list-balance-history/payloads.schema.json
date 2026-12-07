@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Balance History",
+  "title": "List balance history",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_balance_history.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -11,26 +11,26 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "description": "Number of records per page, range 1-100, default 20"
+          "description": "Number of records per page, range 1-100, default 20."
         },
         "cursor": {
           "type": "string",
-          "description": "First request omitted, follow-up request sent to last reply `nextCursor`"
+          "description": "First request omitted, follow-up request sent to last reply `nextCursor`."
         },
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "ISO 4217 currency filters. Returns all currency change records empty"
+          "description": "ISO 4217 currency filters. Returns all currency change records empty."
         },
         "fromTransactAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Start of query (ISO 8601), e.g. `2024-01-01T00:00:00+08:00`"
+          "description": "Start of query (ISO 8601), e.g. `2024-01-01T00:00:00+08:00`."
         },
         "toTransactAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Query end time (ISO 8601). Distance `fromTransactAt` does not exceed 3 months"
+          "description": "Query end time (ISO 8601). Distance `fromTransactAt` does not exceed 3 months."
         }
       }
     },
@@ -39,7 +39,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "nextCursor": {
           "type": [
@@ -81,7 +81,7 @@
             }
           },
           "maxItems": 100,
-          "description": "List of balances change records, in descending order of `transactedAt`"
+          "description": "List of balances change records, in descending order of `transactedAt`."
         }
       },
       "required": [

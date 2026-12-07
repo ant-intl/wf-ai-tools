@@ -1,4 +1,4 @@
-# Create a Budget integration guide
+# Create a budget
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ Create a budget account to allocate and hold funds for card spending. A merchant
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -55,8 +55,8 @@ Create a budget account to allocate and hold funds for card spending. A merchant
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Create successful | Budget account created and available |
 | `BUDGET_ACCOUNT_NUMBER_OVER_LIMIT` | F | Budget accounts were overstretched | Up to 3 budget accounts for individual accounts, reassigned to `list_budgets` to reconcile and reuse existing accounts |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |

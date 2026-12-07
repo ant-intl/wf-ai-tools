@@ -1,4 +1,4 @@
-# Query a Beneficiary integration guide
+# Query a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -58,8 +58,8 @@ Returns the complete Benedict object (same response structure as the new_a_benef
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Confirm `id` parameter is not empty and does not exceed 64 characters |
 | `BENEFICIARY_NOT_FOUND` | F | Beneficiary does not exist | Confirm `id` is correct, and the list benefiaciries can be found correctly ID |

@@ -1,4 +1,4 @@
-# Create a Batch Payout
+# Create a batch payout
 
 > Specification source: [Officialcreate_a_batch_payout](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_batch_payout). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,9 +9,9 @@ Create an empty batch payout container. The batch is created in INIT status with
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | Success | N/A |
 | PARAM_ILLEGAL | F | Illegal parameters exist. | Verify required fields, string length limits, and enum values. |
@@ -29,7 +29,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -39,7 +39,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

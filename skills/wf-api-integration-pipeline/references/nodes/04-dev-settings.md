@@ -1,31 +1,31 @@
-# Step 4 Project Settings
+# Step 4 · Prepare the target project
 
-> Corresponds to Harness Node `dev_settings` (skill: wf-dev-setting).
+> Corresponds to Developer Harness step `dev_settings`.
 
-**Objective**: Confirm integration. When selecting code integration, confirm the project directory, use Git decision tree to prepare the branch, identify the project environment.
-**Signing completed**: Output project environmental reports and recording of project catalogues... or client selection of "jump application integration".
+**Goal.** Select an integration method, confirm the project directory, check Git, and document the target environment.
+**Completion criteria.** The project directory and environment report are recorded, or the customer chooses to skip code integration.
 
-## Step 1: Integration
+## Step 1 · Select an integration method
 
-Description of the purpose of this step: Preparation for integrated development in WorldFirst API. Question:
+Ask how the customer wants to proceed.
 
-1. **Please help me with the code writing.**: Analyse your project and directly generate the integration code.
-2. **Skip application integration**: Not write code here (for example, integrated code already exists, or developed by other teams), go directly to integration testing.
+1. **Generate integration code.** Inspect the target project and implement the integration.
+2. **Skip code integration.** Continue to acceptance planning if the code already exists or another team will implement it.
 
-- Option 1: Step 2.
-- Choose 2  Ben Step `DONE`, `integration.mode="skip"`, system design and encoding as `SKIPPED`, next step is planned for integration. After the client changes his mind to write the code, he can re-select this step.
+- To generate code, proceed to step 2.
+- To skip code integration, mark this step `DONE`, record `integration.mode="skip"`, mark system design and coding `SKIPPED`, and proceed to acceptance planning. The customer can return to this step to change the choice.
 
-Except here, Ben Step doesn't provide "jump application integration."
+The customer can select the skip option at this step.
 
-## Step 2: Confirmation of the Project Directory
+## Step 2 · Confirm the project directory
 
-By default, use the current root directory of the workspace to confirm to the client whether "incorporated in this `<Current-Directory>` project." The client can also give an absolute path to other projects. Write down this absolute path, and all subsequent file reading and writing and Git operations are based on it (with `git -C "<project-directory>" ...` or entering the directory first), and do not operate in other directories.
+Confirm the current workspace root as the target project, or ask the customer for an absolute path. Record it and use that directory for subsequent file and Git operations, for example `git -C "<project-directory>" ...`.
 
-The project directory differs from the current workspace, moves the whole `.worldfirst/` to the project directory (which is also included in the project `.git/info/exclude`) and reminds the client to open the AI session later in the project directory in order to continue.
+If the project differs from the current workspace, move its `.worldfirst/` progress directory into the selected project, add it to that project's `.git/info/exclude`, and tell the customer which workspace to open when resuming.
 
-## Step 3: Git Test (to be done before getting the directory)
+## Step 3 · Check the Git state before inspecting the project
 
-When you get the project directory, **First.** use Bash to actually perform the following tests and confirm to the client by using the decision tree, the client makes a choice to perform the corresponding Git operation (or choose not to use Git) before entering step 4. Do not get the directory or read the project directly, and make an environmental report.
+Run the following checks from the confirmed project directory. Discuss the applicable Git options and carry out the customer's choice before inspecting the project environment.
 
 ```bash
 git --version                                         # 1 Whether Git is installed
@@ -34,53 +34,53 @@ git -C "<project-directory>" rev-parse --abbrev-ref HEAD       # 3 Current Branc
 git -C "<project-directory>" status --porcelain                # 3 No changes submitted
 ```
 
-**Iron Rule.**: This step only allows `git --version`, `rev-parse`, `status` such reading operations, and, with the consent of the client, `git init`, `git checkout -b`, `git checkout <Branch>`. **Never.** `commit`, `push`, `stash`, `reset`, `clean`, and does not discard the customer code in any way.
+**Git operation limits.** Use read-only commands such as `git --version`, `rev-parse`, and `status`. With the customer's consent, this step may use `git init`, `git checkout -b`, or `git checkout <Branch>`. Preserve existing work and avoid `commit`, `push`, `stash`, `reset`, or `clean` during project setup.
 
-### A. Whether Git was installed
+### A. Check whether Git is installed
 
-- Installed
-- Not installed: detection platform and package manager (`uname -s`. `command -v brew` / `apt-get` / `dnf` / `yum`. Windows `winget --version`) and then ask:
-  1. Allow me to install Git.
-  2. I'll try again when I install it myself.
-  3. Do not use Git, directly generate code (not able to use branch separation and change tracking)
-  - Option 1: Execute the corresponding installation order (e.g. `brew install git`, `sudo apt-get install -y git`, `sudo dnf install -y git`, `winget install --id Git.Git -e`), if the output is returned, then enter B. after `git --version` review requires an interactive input code that cannot be completed, or if there is no available package manager, **You can't lie about success.**, explain the reasons and recommend that the customer install it itself.
-  - Option 2: Retest the client when it's loaded.
-  - Option 3: Skip all Git operations, go to step 4, with "not used" in the report.
+- If Git is installed, continue to section B.
+- If Git is unavailable, check the platform and available package manager with `uname -s`, `command -v brew`, `apt-get`, `dnf`, `yum`, or `winget --version`. Ask the customer to choose a path.
+  1. Authorize installing Git.
+  2. Install Git separately and return to this step.
+  3. Continue with code generation without Git or branch tracking.
+  - For option 1, run the appropriate command, such as `brew install git`, `sudo apt-get install -y git`, `sudo dnf install -y git`, or `winget install --id Git.Git -e`. Verify `git --version` before continuing. If installation requires interaction or the package manager is unavailable, explain the blocker and ask the customer to finish installation.
+  - For option 2, rerun the Git checks after installation.
+  - For option 3, proceed to step 4 and record that Git is unused.
 
-### B. Whether or not to be a Git warehouse
+### B. Check whether the project is a Git repository
 
-- Not Git Repository, Ask:
-  1. Initialize Git for me and create a new integrated branch (to `worldfirst-integration` branch after `git init`)
-  2. Re-select Project Directory
-  3. Do not use Git, directly generate code
-  - Option 1: Execute `git -C "<project-directory>" init` and `git -C "<project-directory>" checkout -b worldfirst-integration`, write `.worldfirst/` to `.git/info/exclude` in the new warehouse, and return results into step 4.
-  - Option 2: Go back to step 2, recheck A after getting a new directory.
-  - Option 3: Go to Step 4, with "Unused Git" indicated in the report.
-- It's the Git warehouse.
+- If the project is outside a Git repository, ask the customer to choose an option.
+  1. Initialize Git and create a `worldfirst-integration` branch.
+  2. Select a different project directory.
+  3. Continue with code generation without Git.
+  - For option 1, run `git -C "<project-directory>" init` and `git -C "<project-directory>" checkout -b worldfirst-integration`. Add `.worldfirst/` to `.git/info/exclude`, then proceed to step 4.
+  - For option 2, return to step 2 and rerun the checks for the selected directory.
+  - For option 3, proceed to step 4 and record that Git is unused.
+- If the project is a Git repository, continue to section C.
 
-### C. Branch and non-submission of changes
+### C. Review the branch and uncommitted changes
 
-If the current branch and the `status --porcelain` change list are displayed. Note: Ben skill's own `.worldfirst/` is written in `.git/info/exclude` and will not appear in the change list. If it appears, specify that the exclude is not in force, then check it out.
+Show the current branch and the `status --porcelain` output. If `.worldfirst/` appears, check that `.git/info/exclude` excludes it.
 
-- **The workspace is clean.** Ask:
-  1. New Integrated Branch `worldfirst-integration` (Recommended, without prejudice to current branch)
-  2. Use current branch
-  - Option 1: Execute `git -C "<project-directory>" checkout -b worldfirst-integration` (changed to `git -C "<project-directory>" checkout worldfirst-integration` when the same branch exists), and return to step 4.
-  - Option 2: No branch, into step 4.
-- **There are other unsubmitted codes** (The client must decide for himself not to stash, committee or discard), asking:
-  1. I'll handle the changes myself, re-test them later.
-  2. Bring unsubmitted changes to the new integrated branch (`checkout -b`, with changes to the workspace)
-  3. Continue with current branch (integral code with existing branch)
-  - Option 1: Without any Git writing, the client is requested to submit or roll back to tell you that it has been disposed of. Further `status --porcelain`, the remaining changes indicate that there are still a few things left to wait, and after clean implementation `checkout -b worldfirst-integration` enter step 4.
-  - Option 2: Execute `git -C "<project-directory>" checkout -b worldfirst-integration`, return into step 4.
-  - Option 3: No branch, into step 4.
+- **Clean worktree.** Ask the customer how to proceed.
+  1. Create a `worldfirst-integration` branch.
+  2. Continue on the current branch.
+  - For option 1, run `git -C "<project-directory>" checkout -b worldfirst-integration` or, if it exists, `git -C "<project-directory>" checkout worldfirst-integration`. Then proceed to step 4.
+  - For option 2, proceed to step 4 on the current branch.
+- **Uncommitted changes.** Give the customer control over how to preserve their work.
+  1. Let the customer handle the changes and rerun the checks afterward.
+  2. Carry the current changes into a new integration branch.
+  3. Continue on the current branch with its existing changes.
+  - For option 1, wait for the customer to handle the changes. Rerun `status --porcelain` and continue only once the worktree is ready. Use `checkout -b worldfirst-integration` if the customer chose a new branch.
+  - For option 2, run `git -C "<project-directory>" checkout -b worldfirst-integration` and proceed to step 4.
+  - For option 3, proceed to step 4 on the current branch.
 
-## Step 4: Project environmental reporting
+## Step 4 · Report the project environment
 
-Pre-entry self-check: 123 tests performed. Confirmation of Git decision-making and performance of corresponding operations (or customer 's explicit choice not to use Git). Return to step 3 for any non-satisfaction.
+Before reporting, verify that the Git checks are complete and the customer's chosen action was carried out, or that the customer explicitly chose to proceed without Git.
 
 View the source code of the target module, build the list and configuration (e.g. `pom.xml`, `build.gradle`, `package.json`, `go.mod`, `requirements.txt`/`pyproject.toml`, `composer.json`). Give priority to the language specified by the client, or follow the language of the module actually responsible for external calls. When multiple modules are equally appropriate or cannot be judged from engineering, ask the client to select the target module or language.
 
-Output Markdown Environmental Report, Recording Development Language and Versions, Build Tools, Frames, Key Dependences, Package Structure or Directory Structures, Configuration and Git Usage.
+Write a Markdown report covering the target language and version, build tool, framework, key dependencies, project structure, configuration, and Git status.
 
-Report the output of this step `DONE`: write to `integration.mode="code"`, `projectDir`, `git`, `environment`, informs that "the next step will be entered and then the code step will complete the integration" and asks if it will continue.
+Mark this step `DONE`. Record `integration.mode="code"`, `projectDir`, `git`, and `environment`. Summarize the outcome and offer to proceed to system design.

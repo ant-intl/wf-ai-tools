@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cancel a Deal",
+  "title": "Cancel a deal",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/cancel_a_deal.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "To cancel a transaction ID, the transaction must be in PROCESSING status and belong to the current account"
+          "description": "To cancel a transaction ID, the transaction must be in PROCESSING status and belong to the current account."
         }
       },
       "required": [
@@ -21,11 +21,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
-          "description": "Unique Identifier for Transactions"
+          "description": "Unique Identifier for Transactions."
         },
         "requestId": {
           "type": "string"
@@ -37,7 +37,7 @@
             "UNFUNDED_SPOT",
             "FORWARD"
           ],
-          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD"
+          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD."
         },
         "quote": {
           "type": "object",
@@ -60,15 +60,15 @@
               "format": "date-time"
             }
           },
-          "description": "Quote Info"
+          "description": "Quote information."
         },
         "sellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Sell amount"
+          "description": "Sell amount."
         },
         "buyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Buy amount"
+          "description": "Buy amount."
         },
         "creditSupport": {
           "type": "object",
@@ -86,7 +86,7 @@
               "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
             }
           },
-          "description": "Credit support information, only FORWARD transaction returns"
+          "description": "Credit support information, only FORWARD transaction returns."
         },
         "settlementPeriod": {
           "type": "object",
@@ -106,33 +106,33 @@
               ]
             }
           },
-          "description": "Settlement cycle information, UNFUNDED_SPOT and FORWARD transactions return"
+          "description": "Settlement cycle information, UNFUNDED_SPOT and FORWARD transactions return."
         },
         "unSettleBuyAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Unsettled buy-in amount, filled after cancellation (UNFUNDED_SPOT and FORWARD)"
+          "description": "Unsettled buy-in amount, filled after cancellation (UNFUNDED_SPOT and FORWARD)."
         },
         "unSettleSellAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Unsettled sales amount, cancelled and filled (UNFUNDED_SPOT and FORWARD)"
+          "description": "Unsettled sales amount, cancelled and filled (UNFUNDED_SPOT and FORWARD)."
         },
         "cancelFeeAmount": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
-          "description": "Cancel fee amount, return when `status` is CANCELLED"
+          "description": "Cancel fee amount, returned when `status` is CANCELLED."
         },
         "status": {
           "type": "string",
-          "description": "Current transaction status, cancelled with CANCELLED"
+          "description": "Current transaction status, cancelled with CANCELLED."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transaction creation time (in ISO 8601 format)"
+          "description": "Transaction creation time (in ISO 8601 format)."
         },
         "cancelledAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Transactions cancelled (in ISO 8601 format), filled after cancellation"
+          "description": "Transactions cancelled (in ISO 8601 format), filled after cancellation."
         }
       },
       "required": [

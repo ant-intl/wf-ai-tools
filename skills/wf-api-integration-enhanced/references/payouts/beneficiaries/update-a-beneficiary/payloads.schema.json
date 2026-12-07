@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Update a Beneficiary",
+  "title": "Update a beneficiary",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/update_a_beneficiary.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Payee ID"
+          "description": "Payee ID."
         },
         "nickname": {
           "type": "string",
-          "description": "New Display Name"
+          "description": "New Display Name."
         },
         "phone": {
           "type": "string",
@@ -22,19 +22,19 @@
         "email": {
           "type": "string",
           "maxLength": 64,
-          "description": "New Contact Mailbox (maximum 64 characters)"
+          "description": "New Contact Mailbox (maximum 64 characters)."
         },
         "region": {
           "type": "string"
         },
         "city": {
           "type": "string",
-          "description": "New cities"
+          "description": "New cities."
         },
         "address": {
           "type": "string",
           "maxLength": 256,
-          "description": "New Street Address (Max 256 Characters)"
+          "description": "New Street Address (Max 256 Characters)."
         },
         "bankDetails": {
           "type": "object",
@@ -62,7 +62,7 @@
               "maxLength": 1024
             }
           },
-          "description": "Updated bank account details (to be sent only if bank information is modified)"
+          "description": "Updated bank account details (to be sent only if bank information is modified)."
         }
       },
       "required": [
@@ -74,34 +74,34 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call results, see [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)"
+          "description": "API result. See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
         },
         "id": {
           "type": "string",
-          "description": "benefisciary unique identification"
+          "description": "Benefisciary unique identification."
         },
         "referenceBeneficiaryId": {
           "type": "string"
         },
         "status": {
           "type": "string",
-          "description": "Status, see [BeneficiaryStatus](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview)"
+          "description": "Status, see [BeneficiaryStatus](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview)."
         },
         "region": {
           "type": "string",
-          "description": "Area (two letters code ISO 3166)"
+          "description": "Area (two letters code ISO 3166)."
         },
         "accountType": {
           "type": "string",
-          "description": "Account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`"
+          "description": "Account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`."
         },
         "entityType": {
           "type": "string",
-          "description": "Entity type: `COMPANY`, `PERSONAL`"
+          "description": "Entity type: `COMPANY`, `PERSONAL`."
         },
         "relationType": {
           "type": "string",
-          "description": "Relationship type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`"
+          "description": "Relationship type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`."
         },
         "classificationCode": {
           "type": "string"
@@ -109,15 +109,15 @@
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "Account Currency (three letters code ISO 4217)"
+          "description": "Account Currency (three letters code ISO 4217)."
         },
         "paymentType": {
           "type": "string",
-          "description": "Updatement method: `LOCAL`, `CROSS`"
+          "description": "Updatement method: `LOCAL`, `CROSS`."
         },
         "nickname": {
           "type": "string",
-          "description": "Show name"
+          "description": "Show name."
         },
         "phone": {
           "type": "string",
@@ -125,15 +125,15 @@
         },
         "email": {
           "type": "string",
-          "description": "Contact Mailbox"
+          "description": "Contact Mailbox."
         },
         "address": {
           "type": "string",
-          "description": "Street address"
+          "description": "Street address."
         },
         "city": {
           "type": "string",
-          "description": "Urban"
+          "description": "Urban."
         },
         "bankDetails": {
           "type": "object",
@@ -220,12 +220,12 @@
               "type": "string"
             }
           },
-          "description": "Bank account details (returned when `accountType` is `BANK_ACCOUNT`)"
+          "description": "Bank account details (returned when `accountType` is `BANK_ACCOUNT`)."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Original creation time (ISO 8601)"
+          "description": "Original creation time (ISO 8601)."
         }
       },
       "required": [

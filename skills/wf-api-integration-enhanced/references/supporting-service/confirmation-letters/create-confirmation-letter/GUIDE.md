@@ -1,4 +1,4 @@
-# Create a Confirmation Letter integration guide
+# Create a confirmation letter
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,29 +17,29 @@ Create a confirmation letter download task. The task runs asynchronously. Poll Q
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-27T12:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### StatementDetailLetterParams Object
+### StatementDetailLetterParams object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `statementId` | string | Yes | State ID, max. 64 characters |
 | `electronicallySigned` | boolean | No | Whether to include an electronic signature, default when omitting `false` |
 | `language` | string | No | The language in which the confirmation is generated, default `EN_GB` when omitted, maximum 10 characters |
 
-### AccountVerificationLetterParams Object
+### AccountVerificationLetterParams object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `globalAccountId` | string | Yes | Global Account ID, max. 64 characters |
 
-### Request Example (STATEMENT_DETAIL_LETTER)
+### Request example (STATEMENT_DETAIL_LETTER)
 
 ```json
 {
@@ -53,7 +53,7 @@ Create a confirmation letter download task. The task runs asynchronously. Poll Q
 }
 ```
 
-### Request Example (ACCOUNT_VERIFICATION_LETTER)
+### Request example (ACCOUNT_VERIFICATION_LETTER)
 
 ```json
 {
@@ -84,8 +84,8 @@ Create a confirmation letter download task. The task runs asynchronously. Poll Q
 
 ## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
-|------------|--------------|---------------|-----------------|
+| Result code | Result status | Result message | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | success | — |
 | `PARAM_ILLEGAL` | F | Illegal parameter. Refer to the API documentation to verify the request header and parameters, then retry. | Check whether `confirmationLetterType` legal value. `STATEMENT_DETAIL_LETTER` type to provide `statementDetailLetterParams.statementId`. `ACCOUNT_VERIFICATION_LETTER` type to provide `accountVerificationLetterParams.globalAccountId` |
 | `REPEAT_REQ_INCONSISTENT` | F | A request with the same requestId already exists but with different parameters. Use a new requestId or the same parameters. | `requestId` has been used but the parameters differ, please generate a new unique `requestId` |

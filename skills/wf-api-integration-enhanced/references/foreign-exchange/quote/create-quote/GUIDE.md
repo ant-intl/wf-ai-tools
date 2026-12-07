@@ -1,4 +1,4 @@
-# Create a Quote integration guide
+# Create a quote
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,41 +17,41 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:08:56+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (three letters code ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
-### CreditSupport Object
+### CreditSupport object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `marginCurrency` | string | Yes | Guarantee gold currency (ISO 4217 standard, fixed 3 characters) |
 | `marginAmount` | Amount | Yes | Amount of guarantee |
 | `creditLineAmount` | Amount | Yes | Credit Line |
 | `creditLineBaseAmount` | Amount | Yes | Baseline amount of credit line |
 
-### SettlementPeriod Object
+### SettlementPeriod object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `startDate` | string | No | Settlement start date (YYYY-MM-DD format, UTC), UNFUNDED_SPOT prohibits the use of ... FORWARD and required when the mode is WINDOWED |
 | `endDate` | string | Yes | Settlement end date (YYYY-MM-DD format, UTC), UNFUNDED_SPOT and FORWARD required |
 | `mode` | string | No | Settlement date type: FIXED (fixed), FLEXIBLE (flexible), WINDOWED (windows) |
 
 ### Request example
 
-#### SPOT Transactions
+#### SPOT transactions
 
 ```json
 {
@@ -61,7 +61,7 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 }
 ```
 
-#### UNFUNDED_SPOT Transactions
+#### UNFUNDED_SPOT transactions
 
 ```json
 {
@@ -75,7 +75,7 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 }
 ```
 
-#### FORWARD Transactions
+#### FORWARD transactions
 
 ```json
 {
@@ -98,10 +98,10 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 
 ## Response parameters
 
-### QuoteDetail Object
+### QuoteDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `quoteId` | string | Quote unique identifier, use this ID for subsequent transaction creation |
 | `currencyPair` | string | Currency pair, formatted as BASE/QUOTE (e.g. USD/HKD), fixed 7 characters |
 | `clientRate` | decimal | Quoted exchange rate with 8 decimal places |
@@ -132,8 +132,8 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Create successful |
 | `UNKNOWN_EXCEPTION` | U | Unknown error, contact technical support |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, check required field and type of transaction |
@@ -142,7 +142,7 @@ Create a binding FX quote to lock a rate for a later deal. The response includes
 | `CURRENCY_NOT_SUPPORTED` | F | Not specified |
 | `FX_FORWARD_LEI_CHECK_FAILED` | F | Failed to check forward transaction LEI |
 | `FX_DEAL_QUOTA_NOT_ENOUGH` | F | Insufficient amount of transactions |
-| `FX_CURRENCY_PAIR_RISK_BREAK` | F | Currency vs. trigger wind control |
+| `FX_CURRENCY_PAIR_RISK_BREAK` | F | The currency pair triggered a risk control |
 
 ## Integration
 

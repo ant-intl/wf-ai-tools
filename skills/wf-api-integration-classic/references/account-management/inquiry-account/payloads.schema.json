@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryAccount integration guide",
+  "title": "Query an account",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_account and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,19 +9,19 @@
       "properties": {
         "accountType": {
           "type": "string",
-          "description": "Query type: `RECEIVE_ACCOUNT` (receiving account), `VIRTUAL_ACCOUNT` (virtual account), `ALIPAY_WALLET` ( Alipay wallet), `ALIPAY_SHADOW_WALLET` (associated company Alipay wallet), `ALIPAY_ORIGIN_WALLET` (enterprise Alipay wallet)"
+          "description": "Query type: `RECEIVE_ACCOUNT` (receiving account), `VIRTUAL_ACCOUNT` (virtual account), `ALIPAY_WALLET` ( Alipay wallet), `ALIPAY_SHADOW_WALLET` (associated company Alipay wallet), `ALIPAY_ORIGIN_WALLET` (enterprise Alipay wallet)."
         },
         "referenceCustomerId": {
           "type": "string",
-          "description": "The only user ID. `accountType` assigned to registered users is required when `RECEIVE_ACCOUNT` or `ALIPAY_WALLET`. Maximum length: 64"
+          "description": "The only user ID. `accountType` assigned to registered users is required when `RECEIVE_ACCOUNT` or `ALIPAY_WALLET`. Maximum length: 64."
         },
         "accountId": {
           "type": "string",
-          "description": "WorldFirst account unique identifier. `accountType` Required at `ALIPAY_SHADOW_WALLET`. Maximum length: 64"
+          "description": "WorldFirst account unique identifier. `accountType` Required at `ALIPAY_SHADOW_WALLET`. Maximum length: 64."
         },
         "accessToken": {
           "type": "string",
-          "description": "OAuth access token. Required when `accountType` is `VIRTUAL_ACCOUNT`. Maximum length: 64"
+          "description": "OAuth access token. Required when `accountType` is `VIRTUAL_ACCOUNT`. Maximum length: 64."
         },
         "referenceAccountId": {
           "type": "string",
@@ -37,15 +37,15 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "`resultStatus` (S/F/U)"
+          "description": "`resultStatus` (S/F/U)."
         },
         "responseId": {
           "type": "string",
-          "description": "Unique response ID, max. 32 bit"
+          "description": "Unique response ID, max. 32 bit."
         },
         "accountId": {
           "type": "string",
-          "description": "WorldFirst Account unique identification (returned when `VIRTUAL_ACCOUNT` / `RECEIVE_ACCOUNT` / `ALIPAY_SHADOW_WALLET`)"
+          "description": "WorldFirst Account unique identification (returned when `VIRTUAL_ACCOUNT` / `RECEIVE_ACCOUNT` / `ALIPAY_SHADOW_WALLET`)."
         },
         "accountInfos": {
           "type": "array",
@@ -191,7 +191,7 @@
               }
             }
           },
-          "description": "Account Information List (returned when `VIRTUAL_ACCOUNT` / `RECEIVE_ACCOUNT` / `ALIPAY_SHADOW_WALLET`)"
+          "description": "Account Information List (returned when `VIRTUAL_ACCOUNT` / `RECEIVE_ACCOUNT` / `ALIPAY_SHADOW_WALLET`)."
         },
         "customer": {
           "type": "object",
@@ -229,7 +229,7 @@
               "type": "string"
             }
           },
-          "description": "Client Information"
+          "description": "Client Information."
         },
         "alipayCustomer": {
           "type": "object",
@@ -244,7 +244,7 @@
               "type": "string"
             }
           },
-          "description": "Enterprise Alipay User Information (returned on `ALIPAY_ORIGIN_WALLET` time)"
+          "description": "Enterprise Alipay User Information (returned on `ALIPAY_ORIGIN_WALLET` time)."
         },
         "affiliatedCustomer": {
           "type": "object",
@@ -259,7 +259,7 @@
               "type": "string"
             }
           },
-          "description": "Associated company information (returned when `ALIPAY_SHADOW_WALLET`"
+          "description": "Associated company information (returned when `ALIPAY_SHADOW_WALLET`."
         }
       },
       "required": [

@@ -1,6 +1,6 @@
 # Step 9 · Submit for release
 
-> Corresponds to Harness step `release_submit` (skill: wf-release-submit).
+> Corresponds to Harness step `release_submit` (skill: WorldFirst-release-submit).
 
 **Goal**
 
@@ -15,7 +15,7 @@ The approval is `APPROVED` and `app detail` returns `state=LIVE`.
 Run `worldfirst whoami --verify --json` and read `data.server_biz_certification_level`.
 
 | Value | Action |
-|---|---|
+| --- | --- |
 | `L3` | Continue to step 1. |
 | `L0` / `L1` | Ask the customer to complete KYB and stop this step. |
 | Missing or empty | Treat the level as unknown. Explain that the level could not be confirmed, which may be temporary. Direct the customer to KYB or retry the check later. |
@@ -86,7 +86,7 @@ Both conditions must hold. `app approval detail` must report `processStatus=APPR
 
 ### Collect production credentials before activating an API_KEY application
 
-The server generates the production API key at approval. The plaintext API key can be collected **once** and is masked permanently afterward. The production Webhook Secret can be viewed again. The server blocks `activate` until the API key has been collected.
+The server generates the production API key at approval. The plaintext API key can be collected **once** and is masked permanently afterward. The production webhook secret can be viewed again. The server blocks `activate` until the API key has been collected.
 
 Ask the customer to run the command in a separate terminal and enter `y` when prompted. Keep the command out of the conversation and AI shell passthrough such as `!`.
 
@@ -94,7 +94,7 @@ Ask the customer to run the command in a separate terminal and enter `y` when pr
 worldfirst app api-key reveal --app-id <ClientId> --webhook
 ```
 
-- `[API]` contains the production API key. Have the customer save it immediately in their production secrets manager. `[WEBHOOK]` contains the production Webhook Secret, which the customer can view again with `worldfirst app api-key info --app-id <ProdClientId> --webhook`.
+- `[API]` contains the production API key. Have the customer save it immediately in their production secrets manager. `[WEBHOOK]` contains the production webhook secret, which the customer can view again with `worldfirst app api-key info --app-id <ProdClientId> --webhook`.
 - Ask the customer to say “Saved” without including the key. Obtain activation confirmation before running the activation command.
 
 Never run `app api-key reveal` or `app api-key info`, or read credential values through any other means.
@@ -102,6 +102,6 @@ Never run `app api-key reveal` or `app api-key info`, or read credential values 
 ## Scope
 
 - If the production API key was lost before being saved, explain that plaintext is available only once. The customer must rotate the key in the Developer Center.
-- If the production Webhook Secret was lost, the customer can run `app api-key info --app-id <ProdClientId> --webhook` in their terminal. Rotation is unnecessary.
+- If the production webhook secret was lost, the customer can run `app api-key info --app-id <ProdClientId> --webhook` in their terminal. Rotation is unnecessary.
 - For progress queries, run `app approval detail` and report in the step 3 format.
 - If the CLI fails, interpret the error and help the customer check login status with `worldfirst whoami` or retry later.

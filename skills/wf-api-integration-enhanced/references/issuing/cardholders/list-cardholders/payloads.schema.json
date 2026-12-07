@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Cardholders",
+  "title": "List cardholders",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_cardholders.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -14,7 +14,7 @@
             "ACTIVE",
             "FAILED"
           ],
-          "description": "Filter on cardholdr status (CardholderStatus list). Returns all status when not transmitted"
+          "description": "Filter on cardholder status (CardholderStatus list). Returns all statuses when omitted."
         },
         "limit": {
           "type": "integer",
@@ -23,7 +23,7 @@
         },
         "cursor": {
           "type": "string",
-          "description": "Pagination cursor. Initial request omitted, follow-up reply `nextCursor`"
+          "description": "Pagination cursor. Initial request omitted, follow-up reply `nextCursor`."
         }
       }
     },
@@ -32,7 +32,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "items": {
           "type": "array",
@@ -78,19 +78,19 @@
               }
             }
           },
-          "description": "Current page cardholder list, returns empty list when no match is available"
+          "description": "Current page cardholder list, returns empty list when no match is available."
         },
         "nextCursor": {
           "type": "string",
-          "description": "Next Cursor, no return indicates no more data"
+          "description": "Next cursor, no return indicates no more data."
         },
         "prevCursor": {
           "type": "string",
-          "description": "Previous Cursor"
+          "description": "Previous Cursor."
         },
         "totalCount": {
           "type": "integer",
-          "description": "Match total number of cardholdr, only return when query conditions allow"
+          "description": "Match total number of cardholder, only returned when query conditions allow."
         }
       },
       "required": [

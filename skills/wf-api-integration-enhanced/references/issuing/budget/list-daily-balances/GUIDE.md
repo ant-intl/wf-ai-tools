@@ -1,4 +1,4 @@
-# List Daily Balances integration guide
+# List daily balances
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -19,9 +19,9 @@ Get **end-of-day balances** and **daily inflow and outflow totals** for budget a
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -43,14 +43,14 @@ Get **end-of-day balances** and **daily inflow and outflow totals** for budget a
 ## Response parameters
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `nextCursor` | string | Next Cursor. Not returned to last page |
+| --- | --- | --- |
+| `nextCursor` | string | next cursor. Not returned to last page |
 | `prevCursor` | string | Previous Cursor. Not returned to current as first page |
 
-### DailyBalanceRecord Object
+### DailyBalanceRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `budgetId` | string | Budget account unique identifier, max. 64 characters |
 | `date` | string | Balance date, format `yyyy-MM-dd` |
 | `endOfDayBalance` | Amount | Total end-of-day balance |
@@ -82,8 +82,8 @@ Get **end-of-day balances** and **daily inflow and outflow totals** for budget a
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | - |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Reconciliation of date format and inter-zone span (31 days), currency code (three letters, item 10) |
 | `USER_NO_PERMISSION` | F | User permissions | Retry with users with access to target budget accounts |

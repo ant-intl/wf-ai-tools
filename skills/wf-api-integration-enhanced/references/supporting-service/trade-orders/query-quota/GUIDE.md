@@ -1,4 +1,4 @@
-# Query Available Settlement Quota integration guide
+# Query available settlement quota
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,16 +17,16 @@ Query the remaining CNY settlement quota for the specified currency and accumula
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-05-08T14:30:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `currency` | string | Yes | Query currency, ISO 4217 letters code (e.g. `USD`, `EUR`) |
 | `tradeCategory` | string | Conditional | Category filter: `GOODS` or `SERVICE`, only when checking beneficiary level |
 
@@ -43,25 +43,25 @@ Query the remaining CNY settlement quota for the specified currency and accumula
 
 ## Response parameters
 
-### AvailableQuotaEntry Object
+### AvailableQuotaEntry object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `quotaAccumulationId` | string | Cumulative identification of the line entry |
 | `availableQuota` | Amount | Total amount available in requested currency |
 | `availableQuotaByCurrency` | array | Breakdown of available amounts broken down by currency |
 
-### QuotaByCurrency Object
+### QuotaByCurrency object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `value` | integer | Amount of amount, MINOR CURRENcy unit (if USD score) |
 | `currency` | string | Currency code, ISO 4217, 3-letter code |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -89,8 +89,8 @@ Query the remaining CNY settlement quota for the specified currency and accumula
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `PARAM_ILLEGAL` | F | Arguments are illegal (e.g. bug in curency format, quotaAccumulationId is empty), cannot be retryed |
 | `ACCOUNT_NOT_EXIST` | F | An account does not exist, cannot be retryed |

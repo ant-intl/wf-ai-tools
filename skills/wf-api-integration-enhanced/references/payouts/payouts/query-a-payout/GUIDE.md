@@ -1,4 +1,4 @@
-# Query a Payout integration guide
+# Query a payout
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get the current status and full details of a payout by ID. Poll this endpoint to
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601 |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -62,8 +62,8 @@ When the query succeeds, use the top-level `status` for the payout outcome. `FAI
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Success |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, check id |
 | `FUND_ORDER_NOT_EXIST` | F | Payout order does not exist |

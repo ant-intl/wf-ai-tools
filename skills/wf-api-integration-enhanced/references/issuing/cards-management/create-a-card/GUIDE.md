@@ -1,4 +1,4 @@
-# Create a Card
+# Create a card
 
 > Specification source: [Official create_a_card](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_card). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,21 +9,23 @@ Issue a new virtual card, optionally linked to a cardholder and a budget account
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Request Parameters
+## Request parameters
 
 #### transactionLimits (array of TransactionLimits)
-##### limits (array of TransactionLimit, REQUIRED)
-###### interval (string, REQUIRED)
+
+##### Limits (array of TransactionLimit, required)
+
+###### Interval (string, required)
 
 Limit period. Supported values: PER_TRANSACTION, DAILY, MONTHLY, and ALL_TIME.
 
-###### rangeAmount (integer, REQUIRED)
+###### rangeAmount (integer, required)
 
 Limit ceiling, in the smallest currency unit. Minimum 1.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | Success. | N/A |
 | PARAM_ILLEGAL | F | Illegal parameters exist. | Provide `requestId`, `cardBrand`, `email`, `mobilePhone`, and `billingAddress`. Verify any supplied `transactionLimits` and `authorizationControl` against their field definitions. |
@@ -43,7 +45,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -101,7 +103,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

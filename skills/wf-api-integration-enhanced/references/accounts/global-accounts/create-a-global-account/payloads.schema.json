@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Create a Global Account",
+  "title": "Create a global account",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_global_account.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -13,7 +13,7 @@
         },
         "bankRegion": {
           "type": "string",
-          "description": "Region where the bank is located (ISO 3166), e.g. `US`, `GB`, `HK`"
+          "description": "Region where the bank is located (ISO 3166), e.g. `US`, `GB`, `HK`."
         },
         "requiredFeatures": {
           "type": "array",
@@ -37,11 +37,11 @@
             ]
           },
           "maxItems": 10,
-          "description": "The list of the collection capacity requested, specifying a currency for each element + Payment method, up to 10"
+          "description": "The list of the collection capacity requested, specifying a currency for each element + Payment method, up to 10."
         },
         "nickName": {
           "type": "string",
-          "description": "User custom account label, not displayed on bank state. Default business name when not supplied"
+          "description": "User custom account label, not displayed on bank state. Default business name when not supplied."
         }
       },
       "required": [
@@ -55,43 +55,43 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
-          "description": "Account unique identifier for follow-up queries, update, close operations"
+          "description": "Account unique identifier for follow-up queries, update, close operations."
         },
         "accountName": {
           "type": "string",
-          "description": "Legal name of account holder (bank registration name)"
+          "description": "Legal name of account holder (bank registration name)."
         },
         "nickName": {
           "type": "string",
-          "description": "User-defined account label"
+          "description": "User-defined account label."
         },
         "accountType": {
           "type": "string",
-          "description": "Account type, currently only supported `CHECKING`"
+          "description": "Account type, currently only supported `CHECKING`."
         },
         "status": {
           "type": "string",
-          "description": "Account status: `PROCESSING`, `ACTIVE`, `FAILED`, `CLOSED`"
+          "description": "Account status: `PROCESSING`, `ACTIVE`, `FAILED`, `CLOSED`."
         },
         "failureReason": {
           "type": "string",
-          "description": "Opening account failed, `status` returns when `FAILED`"
+          "description": "Opening account failed, `status` returns when `FAILED`."
         },
         "accountNumber": {
           "type": "string",
-          "description": "Bank account number (for local collection), `status` returns when `ACTIVE`"
+          "description": "Bank account number (for local collection), `status` returns when `ACTIVE`."
         },
         "iban": {
           "type": "string",
-          "description": "International bank account number (IBAN), applicable to the area supporting IBAN"
+          "description": "International bank account number (IBAN), applicable to the area supporting IBAN."
         },
         "swiftCode": {
           "type": "string",
-          "description": "SWIFT/BIC Code (for cross-border remittances)"
+          "description": "SWIFT/BIC Code (for cross-border remittances)."
         },
         "institution": {
           "type": "object",
@@ -109,7 +109,7 @@
               "type": "string"
             }
           },
-          "description": "Information on banking institutions"
+          "description": "Bank information."
         },
         "requiredFeatures": {
           "type": "array",
@@ -128,7 +128,7 @@
               }
             }
           },
-          "description": "Capacity to collect applications (reflection)"
+          "description": "Capacity to collect applications (reflection)."
         },
         "supportedFeatures": {
           "type": "array",
@@ -168,12 +168,12 @@
               }
             }
           },
-          "description": "Opened collection capacity, `status` returns when `ACTIVE`"
+          "description": "Opened collection capacity, `status` returns when `ACTIVE`."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Account creation time (ISO 8601)"
+          "description": "Account creation time (ISO 8601)."
         }
       },
       "required": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "bindBeneficiary integration guide",
+  "title": "Bind a beneficiary",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/bind_beneficiary and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,36 +10,36 @@
         "bindBeneficiaryRequestId": {
           "type": "string",
           "maxLength": 64,
-          "description": "Request for idempotency ID, max. 64 characters"
+          "description": "Idempotency key for this request. Maximum length is 64 characters."
         },
         "beneficiaryType": {
           "type": "string",
-          "description": "Account type"
+          "description": "Account type."
         },
         "beneficiaryBankAccount": {
           "type": "object",
-          "description": "Bank account information, by card template field"
+          "description": "Bank account information, by card template field."
         },
         "beneficiaryAlipayAccount": {
           "type": "object",
-          "description": "Alipay Account Information"
+          "description": "Alipay Account Information."
         },
         "thirdPartyIdentity": {
           "type": "object",
-          "description": "Triangular Identity Information (CN/CNY triangular scene required)"
+          "description": "Triangular Identity Information (CN/CNY triangular scene required)."
         },
         "countryCode": {
           "type": "string",
-          "description": "ISO-3166 2 bit letters"
+          "description": "ISO-3166 2 bit letters."
         },
         "currency": {
           "type": "string",
-          "description": "ISO-4217 3 bit letters"
+          "description": "ISO-4217 3 bit letters."
         },
         "beneficiaryNick": {
           "type": "string",
           "maxLength": 70,
-          "description": "beneficial nickname, max. 70 characters"
+          "description": "Beneficiary nickname, max. 70 characters."
         },
         "accessToken": {
           "type": "string",
@@ -63,11 +63,11 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result"
+          "description": "API result."
         },
         "beneficiary": {
           "type": "object",
-          "description": "Bind information (includes `beneficiaryToken`)"
+          "description": "Bind information (includes `beneficiaryToken`)."
         }
       },
       "required": [

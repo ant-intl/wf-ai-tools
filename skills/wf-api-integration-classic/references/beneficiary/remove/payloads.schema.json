@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "removeBeneficiary integration guide",
+  "title": "Remove a beneficiary",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/remove_beneficiary and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,12 +10,12 @@
         "removeBeneficiaryRequestId": {
           "type": "string",
           "maxLength": 64,
-          "description": "Request for idempotency ID, max. 64 characters"
+          "description": "Idempotency key for this request. Maximum length is 64 characters."
         },
         "beneficiaryToken": {
           "type": "string",
           "maxLength": 128,
-          "description": "beneficial (Base64), max. 128"
+          "description": "Beneficiary (Base64), max. 128."
         },
         "accessToken": {
           "type": "string",
@@ -32,11 +32,11 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result"
+          "description": "API result."
         },
         "beneficiaryToken": {
           "type": "string",
-          "description": "Deleted beneficial medals"
+          "description": "Deleted beneficiary medals."
         }
       },
       "required": [

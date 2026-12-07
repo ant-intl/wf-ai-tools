@@ -170,7 +170,7 @@ Use these keywords to select a module, then read its README. Give priority to sp
 | card payments, card refunds, transaction types, CARD_PAYMENT, CARD_REFUND, `list_card_transactions` | Card transactions (issuing/transactions) |
 | create or export a report, report task, CSV, PDF, XLSX, `create_a_report`, `query_a_report`, `list_reports` | Report downloads (reporting/download-report) |
 | RFI, supporting documents, compliance questions, KYC or CDD follow-up, `retrieve_an_rfi`, `response_to_an_rfi`, `list_rfis` | Requests for information (supporting-service/request-for-information) |
-| authorization, authCode, access token, refresh token, permissions, callback, token revocation, `authorize`, `request_a_token`, `revoke_a_token` | OAuth (authorization/oauth2) |
+| authorization, authCode, access token, refresh token, permissions, callback, token revocation, `authorize`, `request_a_token`, `revoke_a_token` | OAuth 2.0 (authorization/oauth2) |
 | available balance, currency balances, balance movements, balance history, `query_balance`, `list_balance_history` | Balances (accounts/balance) |
 | receiving account, global collection, opening or closing a global account, account nickname, `create_a_global_account`, `query_a_global_account`, `list_global_accounts`, `update_a_global_account`, `close_a_global_account` | Global accounts (accounts/global-accounts) |
 | incoming funds, credit records, source amount, deposit status or refund, `query_deposit`, `list_deposits` | Deposits (receiving/deposits) |
@@ -193,40 +193,38 @@ Use these keywords to select a module, then read its README. Give priority to sp
 
 Open the module README for the endpoint guides. The adjacent `payloads.schema.json` provides payload fields and descriptions. Guides cover API calls, examples, and error handling.
 
-| Modules | Directory | Endpoint |
-|------|------|------|
-| Volume payments | [payouts/batch-payouts](payouts/batch-payouts/README.md) | create_a_batch_payout, add_items_to_a_batch_payout, remove_items_from_a_batch_payout, list_batch_payout_items, calculate_a_batch_payout, submit_a_batch_payout, query_a_batch_payout, delete_a_batch_payout, cancel_a_batch_payout |
-| card management | [issuing/cards-management](issuing/cards-management/README.md) | create_a_card, query_a_card, list_cards, query_card_sensitive_info, update_a_card |
-| State Management | [issuing/transactions](issuing/transactions/README.md) | list_card_transactions |
-| Report Download | [reporting/download-report](reporting/download-report/README.md) | create_a_report, query_a_report, list_reports |
-| Supporting information RFI | [supporting-service/request-for-information](supporting-service/request-for-information/README.md) | retrieve_an_rfi, response_to_an_rfi, list_rfis |
-| Delegation of authority | [authorization/oauth2](authorization/oauth2/README.md) | authorize, request_a_token, revoke_a_token |
-| Balance | [accounts/balance](accounts/balance/README.md) | query_balance, list_balance_history |
-| Global recording account | [accounts/global-accounts](accounts/global-accounts/README.md) | create_a_global_account, query_a_global_account, list_global_accounts, update_a_global_account, close_a_global_account |
-| Conned account management | [connected/connected-accounts](connected/connected-accounts/README.md) | create_a_connected_account, query_a_connected_account, list_connected_accounts |
+| Module | Directory | Operations |
+| --- | --- | --- |
+| Batch payouts | [payouts/batch-payouts](payouts/batch-payouts/README.md) | create_a_batch_payout, add_items_to_a_batch_payout, remove_items_from_a_batch_payout, list_batch_payout_items, calculate_a_batch_payout, submit_a_batch_payout, query_a_batch_payout, delete_a_batch_payout, cancel_a_batch_payout |
+| Card management | [issuing/cards-management](issuing/cards-management/README.md) | create_a_card, query_a_card, list_cards, query_card_sensitive_info, update_a_card |
+| Card transactions | [issuing/transactions](issuing/transactions/README.md) | list_card_transactions |
+| Report downloads | [reporting/download-report](reporting/download-report/README.md) | create_a_report, query_a_report, list_reports |
+| Requests for information | [supporting-service/request-for-information](supporting-service/request-for-information/README.md) | retrieve_an_rfi, response_to_an_rfi, list_rfis |
+| OAuth 2.0 | [authorization/oauth2](authorization/oauth2/README.md) | authorize, request_a_token, revoke_a_token |
+| Balances | [accounts/balance](accounts/balance/README.md) | query_balance, list_balance_history |
+| Global accounts | [accounts/global-accounts](accounts/global-accounts/README.md) | create_a_global_account, query_a_global_account, list_global_accounts, update_a_global_account, close_a_global_account |
+| Connected accounts | [connected/connected-accounts](connected/connected-accounts/README.md) | create_a_connected_account, query_a_connected_account, list_connected_accounts |
 | Deposits | [receiving/deposits](receiving/deposits/README.md) | query_deposit, list_deposits |
-| Beneficiary | [payouts/beneficiaries](payouts/beneficiaries/README.md) | query_beneficiary_template, create_a_beneficiary, query_a_beneficiary, list_beneficiaries, update_a_beneficiary, delete_a_beneficiary, validate_a_beneficiary |
-| Single payment | [payouts/payouts](payouts/payouts/README.md) | consult_a_payout, create_a_payout, query_a_payout |
-| Account | [reporting/statement-report](reporting/statement-report/README.md) | list_statements, query_a_statement |
-| Foreign exchange quite | [foreign-exchange/quote](foreign-exchange/quote/README.md) | query_rates, query_rate_history, create_quote |
-| Foreign transaction | [foreign-exchange/deal](foreign-exchange/deal/README.md) | create_deal, query_deal, cancel_deal, list_deals, list_margin_charge_records |
-| Foreign exit setlement | [foreign-exchange/settlement](foreign-exchange/settlement/README.md) | create_settlement, query_settlement, list_settlements |
+| Beneficiaries | [payouts/beneficiaries](payouts/beneficiaries/README.md) | query_beneficiary_template, create_a_beneficiary, query_a_beneficiary, list_beneficiaries, update_a_beneficiary, delete_a_beneficiary, validate_a_beneficiary |
+| Single payouts | [payouts/payouts](payouts/payouts/README.md) | consult_a_payout, create_a_payout, query_a_payout |
+| Statements | [reporting/statement-report](reporting/statement-report/README.md) | list_statements, query_a_statement |
+| FX quotes | [foreign-exchange/quote](foreign-exchange/quote/README.md) | query_rates, query_rate_history, create_quote |
+| FX deals | [foreign-exchange/deal](foreign-exchange/deal/README.md) | create_deal, query_deal, cancel_deal, list_deals, list_margin_charge_records |
+| FX settlements | [foreign-exchange/settlement](foreign-exchange/settlement/README.md) | create_settlement, query_settlement, list_settlements |
 | Foreign exchange reference data | [foreign-exchange/reference](foreign-exchange/reference/README.md) | query_calendar, query_supported_currencies |
-| File Upload/Download | [supporting-service/file-upload-download](supporting-service/file-upload-download/README.md) | upload_a_file, download_a_file |
-| Confirmation | [supporting-service/confirmation-letters](supporting-service/confirmation-letters/README.md) | create_a_confirmation_letter, query_a_confirmation_letter |
-| Trade | [supporting-service/trade-orders](supporting-service/trade-orders/README.md) | submit_trade_orders, query_trade_orders, query_quota |
+| File uploads and downloads | [supporting-service/file-upload-download](supporting-service/file-upload-download/README.md) | upload_a_file, download_a_file |
+| Confirmation letters | [supporting-service/confirmation-letters](supporting-service/confirmation-letters/README.md) | create_a_confirmation_letter, query_a_confirmation_letter |
+| Trade orders | [supporting-service/trade-orders](supporting-service/trade-orders/README.md) | submit_trade_orders, query_trade_orders, query_quota |
 | Cardholders | [issuing/cardholders](issuing/cardholders/README.md) | create_a_cardholder, query_a_cardholder, list_cardholders, delete_a_cardholder |
-| Amount management | [issuing/budget](issuing/budget/README.md) | create_a_budget, query_a_budget, list_budgets, deposit_to_a_budget, withdraw_from_a_budget, list_daily_balances |
-| OTP Configuration management | [issuing/otp-management](issuing/otp-management/README.md) | query_otp_config, update_otp_config |
+| Budgets | [issuing/budget](issuing/budget/README.md) | create_a_budget, query_a_budget, list_budgets, deposit_to_a_budget, withdraw_from_a_budget, list_daily_balances |
+| OTP management | [issuing/otp-management](issuing/otp-management/README.md) | query_otp_config, update_otp_config |
 
-> GUIDE.md to get API specifications before generating the code.
->
-> **GUIDE The directory name is given by the path given in the target module README "Bidemlist" column, and the interface is not translated directly into the puzzle path**. Most interface directory names are equivalent to interface names (e.g. `list_deals` `list-deals/`).
+> Read the endpoint's `GUIDE.md` before generating integration code. Use the path listed in the module README. Directory names generally use kebab case, for example `list_deals` is documented in `list-deals/`.
 
-The inventory contains 8 interface directory names omitted `_a_`, which are read out directly:
+These eight endpoint directories omit `_a_` from the operation name.
 
-| Interface Name | Actual GUIDE Contents |
-|--------|-----------------|
+| Operation | Guide directory |
+| --- | --- |
 | `request_a_token` / `revoke_a_token` | `request-token/` / `revoke-token/` |
 | `create_a_connected_account` / `query_a_connected_account` | `create-connected-account/` / `query-connected-account/` |
 | `upload_a_file` / `download_a_file` | `upload-file/` / `download-file/` |

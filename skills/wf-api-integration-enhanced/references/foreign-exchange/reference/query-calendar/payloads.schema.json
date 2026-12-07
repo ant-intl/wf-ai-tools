@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query Trading Calendar",
+  "title": "Query trading calendar",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_trading_calendar.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -13,23 +13,23 @@
             "UNFUNDED_SPOT",
             "FORWARD"
           ],
-          "description": "Type of transaction: `SPOT`, `UNFUNDED_SPOT`, `FORWARD`"
+          "description": "Type of transaction: `SPOT`, `UNFUNDED_SPOT`, `FORWARD`."
         },
         "startDate": {
           "type": "string",
-          "description": "Query start date, format `YYYY-MM-DD` ( UTC)"
+          "description": "Query start date, format `YYYY-MM-DD` ( UTC)."
         },
         "endDate": {
           "type": "string",
-          "description": "Query end date, format `YYYY-MM-DD` ( UTC)"
+          "description": "Query end date, format `YYYY-MM-DD` ( UTC)."
         },
         "buyCurrency": {
           "type": "string",
-          "description": "Buy currency, ISO 4217, three letters code (e.g. `USD`)"
+          "description": "Buy currency, ISO 4217, three letters code (e.g. `USD`)."
         },
         "sellCurrency": {
           "type": "string",
-          "description": "Sell currency, ISO 4217, three letters code (e.g. `HKD`)"
+          "description": "Sell currency, ISO 4217, three letters code (e.g. `HKD`)."
         },
         "calendarType": {
           "type": "string",
@@ -37,7 +37,7 @@
             "DEAL_CALENDAR",
             "SETTLEMENT_CALENDAR"
           ],
-          "description": "Calendar type: `DEAL_CALENDAR` (default) or `SETTLEMENT_CALENDAR`"
+          "description": "Calendar type: `DEAL_CALENDAR` (default) or `SETTLEMENT_CALENDAR`."
         }
       },
       "required": [
@@ -53,11 +53,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "availableDates": {
           "type": "array",
-          "description": "List of available dates, `YYYY-MM-DD` format string"
+          "description": "List of available dates, `YYYY-MM-DD` format string."
         }
       },
       "required": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query Rates",
+  "title": "Query rates",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_rates.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -20,11 +20,11 @@
               }
             }
           },
-          "description": "List of conditions for exchange rate query, supporting up to 50 elements"
+          "description": "List of conditions for exchange rate query, supporting up to 50 elements."
         },
         "settlementDate": {
           "type": "string",
-          "description": "Settlement date (YYYY-MM-DD format, UTC), fixed 10 characters, etc. for searching for specific settlement date"
+          "description": "Settlement date (YYYY-MM-DD format, UTC), fixed 10 characters, etc. for searching for specific settlement date."
         }
       },
       "required": [
@@ -36,11 +36,11 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "settlementDate": {
           "type": "string",
-          "description": "Settlement date (YYYY-MM-DD format, UTC), returns when settlementDate is provided in the request"
+          "description": "Settlement date (YYYY-MM-DD format, UTC), returns when settlementDate is provided in the request."
         },
         "rateDetails": {
           "type": "array",
@@ -63,7 +63,7 @@
             }
           },
           "maxItems": 100,
-          "description": "List of results of exchange rate query, up to 100 elements"
+          "description": "List of results of exchange rate query, up to 100 elements."
         }
       },
       "required": [

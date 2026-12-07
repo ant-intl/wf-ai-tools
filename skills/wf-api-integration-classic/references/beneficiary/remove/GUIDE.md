@@ -1,4 +1,4 @@
-# removeBeneficiary integration guide
+# Remove a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 

@@ -1,4 +1,4 @@
-# Withdraw from a Budget integration guide
+# Withdraw from a budget
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -20,18 +20,18 @@ Withdraw funds from a budget to the balance account. The budget must be `ACTIVE`
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### Amount Object
+### Amount object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `currency` | string | Yes | ISO 4217. Three-letter currency code. Offshore yuan use `CNH`. Consistent with the currency of the paid-out budget account |
 | `value` | long | Yes | Integer amount in **minor currency units**, greater than 0 (e.g. 200.000 USD `20000`) |
 
@@ -70,8 +70,8 @@ Withdraw funds from a budget to the balance account. The budget must be `ACTIVE`
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | The payment was successful. | Reconciled `status` with budget account balances |
 | `BUDGET_NOT_FOUND` | F | Budget account does not exist | Check whether the `id` is correct |
 | `BUDGET_ACCOUNT_STATUS_INACTIVE` | F | Budget account ACTIVE status | Only `ACTIVE` Budget accounts may be funded, using `query_a_budget` confirmation status |

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "notifyBalanceChange integration guide",
+  "title": "Balance change webhook",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_balance_change and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "notifySequence": {
           "type": "integer",
-          "description": "Notification time series, the cumulative serial number of the WorldFirst notification sent to you"
+          "description": "Notification time series, the cumulative serial number of the WorldFirst notification sent to you."
         },
         "balanceChangeLogs": {
           "type": "array",
@@ -84,7 +84,7 @@
               "transactionType"
             ]
           },
-          "description": "List of recorded changes in account balances"
+          "description": "List of recorded changes in account balances."
         }
       },
       "required": [
@@ -108,7 +108,7 @@
               "type": "string"
             }
           },
-          "description": "Call results on behalf of interface"
+          "description": "Call results on behalf of interface."
         }
       },
       "required": [

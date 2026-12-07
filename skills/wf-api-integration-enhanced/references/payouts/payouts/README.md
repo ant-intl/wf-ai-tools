@@ -2,12 +2,12 @@
 
 ## Official documentation
 
-- [WorldFirst Developer Document - Payouts](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview)
+- [WorldFirst documentation - Payouts](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview)
 
 ## Endpoints
 
-| Endpoint | Directory | Description | Endpoint |
-|------|------|------|----------|
+| Operation | Directory | Description | HTTP endpoint |
+| --- | --- | --- | --- |
 | Consult a Payout | `consult-a-payout/GUIDE.md` | Validate routing, estimate fees, and obtain an FX quote | `POST /api/open/v1/payouts/consult` |
 | Create a Payout | `create-a-payout/GUIDE.md` | Initiate a payout to a bank account or e-wallet | `POST /api/open/v1/payouts/create` |
 | Query a Payout | `query-a-payout/GUIDE.md` | Retrieve the current status and details by payout ID | `POST /api/open/v1/payouts/query` |
@@ -36,12 +36,12 @@ When `result.resultStatus` is `S`, read the separate payout `status`. For `PROCE
 - Assign a unique `requestId` to each new payout. Reuse the same `requestId` and payload for retries of that payout. Follow the [API result rules](../../common/README.md#api-results) for failures and unknown outcomes.
 - Provide the payment purpose and beneficiary details for the applicable payout route.
 
-## Enum reference
+## Enumerations
 
 ### PayoutStatus
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `PROCESSING` | The payment network is processing the payout. |
 | `SUCCESS` | The payout was delivered to the beneficiary. |
 | `FAILED` | The payout failed. Read `failureCode` and `failureMessage`. |
@@ -50,7 +50,7 @@ When `result.resultStatus` is `S`, read the separate payout `status`. For `PROCE
 ### BusinessSceneCode
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `THIRD_PARTY_PAYOUT` | Payout to a third-party bank account or digital wallet. |
 | `SAME_NAME_PAYOUT` | Withdrawal to a same-name bank account or digital wallet. |
 | `MULTI_ACCOUNT_TRANSFER` | Transfer between parent and sub-accounts. |
@@ -58,7 +58,7 @@ When `result.resultStatus` is `S`, read the separate payout `status`. For `PROCE
 ### PurposeCode
 
 | Value | Description |
-|----|------|
+| --- | --- |
 | `GDS` | Payment for goods |
 | `TXS` | Tax payments |
 | `ACM` | Agent commissions |

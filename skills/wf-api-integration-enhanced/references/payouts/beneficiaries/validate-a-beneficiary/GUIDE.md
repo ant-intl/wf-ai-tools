@@ -1,4 +1,4 @@
-# Validate a Beneficiary integration guide
+# Validate a beneficiary
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -37,20 +37,20 @@ Same arguments as the request for create_a_beneficiary.
 
 ## Response parameters
 
-#### validationErrors Subparameter
+#### validationErrors subparameter
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `field` | string | Validate failed field path (point separated, e.g. `bankDetails.sortCode`). Up to 256 characters |
 | `type` | string | Error type: `FIELD_OPTION_NOT_MATCH` (value not in allowed option), `FIELD_PATTERN_NOT_MATCH` (value not matching) |
 | `desc` | string | Pure text error description. Up to 512 characters |
 | `restrictionRegex` | string | Regular expression to match (returned when `type` is `FIELD_PATTERN_NOT_MATCH`) |
 | `restrictionOptions` | array | List of permitted options (returned when `type` is `FIELD_OPTION_NOT_MATCH`) |
 
-#### restrictionOptions Subparameter
+#### restrictionOptions subparameter
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `optionName` | string | Options display name |
 | `optionValue` | string | Option submission value |
 
@@ -89,8 +89,8 @@ Same arguments as the request for create_a_beneficiary.
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid Parameter | View field level error details in `validationErrors`, fix and try again |
 | `PROCESS_FAIL` | F | Business processing failure | Non-retry, contact WorldFirst technical support |

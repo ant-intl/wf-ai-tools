@@ -1,4 +1,4 @@
-# List Beneficiaries integration guide
+# List beneficiaries
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -30,8 +30,8 @@ List beneficiaries with cursor pagination and filters. Pages can be traversed in
 ## Response parameters
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `nextCursor` | string | Next Cursor, Last Page is `null` |
+| --- | --- | --- |
+| `nextCursor` | string | next cursor, Last Page is `null` |
 | `prevCursor` | string | Previous Cursor, first page `null` |
 
 ### Response example
@@ -70,8 +70,8 @@ List beneficiaries with cursor pagination and filters. Pages can be traversed in
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check filter parameter formatting (`currencyList` needs ISO 4217, `accountNumber` and `iban` rules) |
 | `PROCESS_FAIL` | F | Business processing failed, please don't try again | Contact WorldFirst Support |

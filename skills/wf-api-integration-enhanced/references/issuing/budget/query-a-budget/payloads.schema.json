@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Budget",
+  "title": "Query a budget",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_budget.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,7 +10,7 @@
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account unique identifier, max. 64 characters. From `create_a_budget` returned `id`"
+          "description": "Budget account unique identifier, max. 64 characters. From `create_a_budget` returned `id`."
         }
       },
       "required": [
@@ -22,16 +22,16 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Budget account unique identifier, max. 64 characters"
+          "description": "Budget account unique identifier, max. 64 characters."
         },
         "name": {
           "type": "string",
-          "description": "Name of budget account"
+          "description": "Name of budget account."
         },
         "status": {
           "type": "string",
@@ -39,16 +39,16 @@
             "ACTIVE",
             "INACTIVE"
           ],
-          "description": "Budget account current status: `ACTIVE` (activated available, not final status), `FAILED` (create failed, final status)"
+          "description": "Budget account current status: `ACTIVE` (activated available, not final status), `FAILED` (create failed, final status)."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Budget account creation time, ISO 8601 extension format"
+          "description": "Budget account creation time, ISO 8601 extension format."
         },
         "balanceAmounts": {
           "type": "array",
-          "description": "List of multiple currency balances, return empty list when `status` is `FAILED` up to one in each currency"
+          "description": "List of multiple currency balances, return empty list when `status` is `FAILED` up to one in each currency."
         }
       },
       "required": [

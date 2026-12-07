@@ -1,22 +1,22 @@
-# Card issuing cardholder (Cardholdrs) module
+# Cardholders
 
-Cardholder (Cardholdr) is the issuer for card. This module covers the registration and KYC submission of cardholdr material, reviews status queries, checklists and permanently deletes.
+Register cardholders, submit documents for know-your-customer (KYC) review, check review status, list cardholders, and delete them.
 
-> Caldholder must reach `ACTIVE` status before it can be finished. Delete it to permanent operation, and require that no connection be made.
+Card issuance requires a cardholder in `ACTIVE` status. Deletion is permanent and is available only for cardholders with no associated cards.
 
 ## Official documentation
 
-- [WorldFirst Developer Document - Cardholds Overview](https://docs.worldfirst.com/wfdocs/api-sdk/cardholders_overview)
+- [WorldFirst cardholders overview](https://docs.worldfirst.com/wfdocs/api-sdk/cardholders_overview)
 - [create_a_cardholder](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_cardholder) | [query_a_cardholder](https://docs.worldfirst.com/wfdocs/api-sdk/query_a_cardholder) | [list_cardholders](https://docs.worldfirst.com/wfdocs/api-sdk/list_cardholders) | [delete_a_cardholder](https://docs.worldfirst.com/wfdocs/api-sdk/delete_a_cardholder)
 
 ## Endpoints
 
-| Endpoint | Directory | Description | Endpoint |
-|------|------|------|----------|
-| Create cardholder | `create-a-cardholder/GUIDE.md` | Register cardholdr and submit identification for entry KYC | `POST /api/open/v1/issuing/cardholders/create` |
-| Query cardholder | `query-a-cardholder/GUIDE.md` | Press ID Query cardholdr Details and Audits | `POST /api/open/v1/issuing/cardholders/query` |
-| Query cardholder List | `list-cardholders/GUIDE.md` | Page-by-page query under the current account to filter against status | `POST /api/open/v1/issuing/cardholders/list` |
-| Remove Cardholdr | `delete-a-cardholder/GUIDE.md` | Delete permanently unconnected cardholdr | `POST /api/open/v1/issuing/cardholders/delete` |
+| Operation | Directory | Description | HTTP endpoint |
+| --- | --- | --- | --- |
+| Create cardholder | `create-a-cardholder/GUIDE.md` | Register a cardholder and submit identity documents for KYC review | `POST /api/open/v1/issuing/cardholders/create` |
+| Query cardholder | `query-a-cardholder/GUIDE.md` | Retrieve cardholder details and review status by ID | `POST /api/open/v1/issuing/cardholders/query` |
+| List cardholders | `list-cardholders/GUIDE.md` | List cardholders for the current account with an optional status filter | `POST /api/open/v1/issuing/cardholders/list` |
+| Remove cardholder | `delete-a-cardholder/GUIDE.md` | Permanently delete a cardholder with no associated cards | `POST /api/open/v1/issuing/cardholders/delete` |
 
 ## Integration
 
@@ -25,6 +25,7 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 ## Implementation notes
 
 ### create_a_cardholder
+
 - `requestId` is required and serves as the idempotency key, up to 64 characters. Use a unique value for each create request. Reuse it after network failures to avoid duplicate creation.
 - `type`, `personInfo`, `nationality`, `identification` are required
 - `type` Determines how the identity file is resolved: `INDIVIDUAL` (non-resident staff), `EMPLOYEE` (employees), `SHAREHOLDER` (shareholder/beneficiaries)
@@ -35,49 +36,51 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 - `RISK_REJECT` Non-retry, carry `requestId` contact WorldFirst support. `UNKNOWN_EXCEPTION` Use the same `requestId` retry
 
 ### query_a_cardholder
-- `id` returned, the cardholdr identifier returned for `create_a_cardholder`
+
+- `id` returned, the cardholder identifier returned for `create_a_cardholder`
 - Mainly for poll `status`: `PENDING` (auditing, not final status), `ACTIVE` (auditing, pass, can card issuing), `FAILED` (audit failure or refusal, final status)
-- `CARDHOLDER_NOT_EXIST` means ID error or cardholdr has been deleted and can be verified by a list interface
+- `CARDHOLDER_NOT_EXIST` means ID error or cardholder has been deleted and can be verified by a list interface
 
 ### list_cardholders
+
 - `limit` required, range of values 1-50, default timeless 20 (note different from other modules 1-100)
 - `status` Selectable, return all status. `cursor` Initial request for omission
-- Page break termination is subject to response **`nextCursor` Missing**, do not control page break with `totalCount`
+- Pagination termination is subject to response **`nextCursor` Missing**, do not control pagination with `totalCount`
 - `items` Each field corresponds to the `query_a_cardholder` response and returns empty list when no match is made
 
 ### delete_a_cardholder
+
 - `id` deleted. Delete as **Permanent Operation**, no soft deletions and rollbacks
-- Remove only if there is no connection in the cardholdr name, otherwise return `CARDHOLDER_HAS_ASSOCIATED_CARD` and cancel or untie all card first
+- Remove only if there is no connection in the cardholder name, otherwise return `CARDHOLDER_HAS_ASSOCIATED_CARD` and cancel or untie all card first
 - When the result is uncertain (e.g. `UNKNOWN_EXCEPTION`), `query_a_cardholder` first review whether the deletion is effective and then decide whether to try again
 
-## Enum reference
+## Enumerations
 
-Value to [Official Cardholds Overview](https://docs.worldfirst.com/wfdocs/api-sdk/cardholders_overview).
+See the [WorldFirst cardholders overview](https://docs.worldfirst.com/wfdocs/api-sdk/cardholders_overview).
 
-### CardholderType (cardholdr type)
+### CardholderType (cardholder type)
 
 | Value | Description |
-|------|------|
-| `INDIVIDUAL` | Individual non-employees, cardholdr |
+| --- | --- |
+| `INDIVIDUAL` | Individual non-employees, cardholder |
 | `EMPLOYEE` | Staff of the unit |
 | `SHAREHOLDER` | Shareholder or beneficial owner of the unit |
 
-### CardholderStatus (cardholdr status)
+### CardholderStatus (cardholder status)
 
 | Value | Description |
-|------|------|
-| `PENDING` | Audited, awaiting validation KYC. Non-final |
-| `ACTIVE` | The clearance will be available to the cardholdr card issuing |
-| `FAILED` | Audit failed or cardholdr rejected. final status |
+| --- | --- |
+| `PENDING` | Awaiting KYC review. Non-terminal |
+| `ACTIVE` | Approved and eligible for card issuance |
+| `FAILED` | KYC review failed or the cardholder was rejected. Terminal |
 
 ## Module-specific error codes
 
-The following bug code has been introduced by this module interface and has been added to the shared emulation as "Card issuingcardholdr (Cardholds) module error code" subsection
-`{basePackage}.wf.model.exception.WfErrorCode` (The remaining generic error code is also defined in the same list and does not overwrite the value already taken in the supplementary mode):
+These result codes apply to the cardholder operations listed below. Use the common result codes for other API errors.
 
-| resultCode | resultStatus | Emergence of interfaces | Description |
-|------------|--------------|----------|------|
-| `DUPLICATE_CARDHOLDER` | F | create | Caldholdr with the same identity already exists, using the list/ query interface |
+| Result code | Result status | Operations | Description |
+| --- | --- | --- | --- |
+| `DUPLICATE_CARDHOLDER` | F | create | A cardholder with the same identity already exists. Use the list or query endpoint. |
 | `RISK_REJECT` | F | create | Rejected by risk controls. Do not retry. |
-| `CARDHOLDER_NOT_EXIST` | F | query / delete | Cardholdr does not exist or has been deleted |
+| `CARDHOLDER_NOT_EXIST` | F | query / delete | cardholder does not exist or has been deleted |
 | `CARDHOLDER_HAS_ASSOCIATED_CARD` | F | delete | Still has a card association, cannot be deleted |

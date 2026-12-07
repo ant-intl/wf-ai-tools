@@ -1,6 +1,6 @@
 # Step 10 · Configure production
 
-> Corresponds to Harness step `prod_config` (skill: wf-prod-config).
+> Corresponds to Harness step `prod_config` (skill: WorldFirst-prod-config).
 
 **Goal**
 
@@ -87,7 +87,7 @@ Sandbox and production allowlists are independent. The production allowlist supp
 ## Complete the pipeline
 
 1. Rerun `worldfirst app prod-config prod-info --app-id <ProdClientId> --json` and show the production ClientId and gateway from the latest response.
-2. Tell the customer that the application is ready for production. Use the production ClientId, gateway, and credentials. For API_KEY, use the production API key and Webhook Secret. For RSA, use the production merchant private key and WorldFirst production public key. Inject credentials through the mechanism agreed in system design.
+2. Tell the customer that the application is ready for production. Use the production ClientId, gateway, and credentials. For API_KEY, use the production API key and webhook secret. For RSA, use the production merchant private key and WorldFirst production public key. Inject credentials through the mechanism agreed in system design.
 3. Mark this step `DONE`. For later requests to query details, change the RSA public key through `EDIT_PUBLIC_KEY` approval, change the API_KEY allowlist, or enable sub-account access, use the relevant procedure above.
 
 ## Scope

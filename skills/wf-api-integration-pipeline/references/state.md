@@ -1,13 +1,13 @@
-# Local progress files and renewals
+# Save and resume integration progress
 
-Harness, replace the flow line progress with a local database on the control table. Ben skill with a progress file in the client's workspace, and then use the service-end factual calibration for each run.
+Store local decisions in the project workspace. On each run, use the Developer Center to reconcile application and acceptance state.
 
 ## Location and writing rules
 
-- Path: `<Workspace-Root>/.worldfirst/pipeline-state.json`. Workspace root defaults to a directory where the current session is located. When it is clearly not a client project (e.g. user home directory, system directory), the client is asked to give the project directory. Inform the client of the location of the progress file when first created.
-- When `.worldfirst/` is first created, add a line `.worldfirst/` to `.git/info/exclude` if the workspace is a Git repository (locally only, unchanged `.gitignore` and does not result in changes to be submitted).
-- Only local facts and client decisions that can't be found at the service end are stored. **Do not store any keys, private keys, public key text or complete output CLI**.
-- Write every step, or the client makes a decision that affects the next step. Read changes when writing  Write back as a whole, keep JSON legal, and update `updatedAt`.
+- Store progress at `<Workspace-Root>/.worldfirst/pipeline-state.json`. Use the current workspace root, or ask the customer for a project directory if the current location is outside the project. Report the path when creating the file.
+- When creating `.worldfirst/` inside a Git repository, add it to `.git/info/exclude` so the ignore rule stays local to that checkout.
+- Store only local decisions and facts unavailable from the server. Keep key material and complete CLI outputs out of the file.
+- Update the complete JSON file and `updatedAt` after each step or customer decision that affects the workflow.
 
 ## Structure
 
@@ -52,44 +52,44 @@ Harness, replace the flow line progress with a local database on the control tab
 }
 ```
 
-| Fields | Description |
-|---|---|
-| `activeClientId` | Application for current propulsion (sandbox ClientId). Create application before `null` |
-| `draft` | Build options before creating application, e.g. `{"step":"naming","categories":[...],"interfaceIds":[18000075],"appName":"WF_x","authMethod":null}`. Application creation succeeded and after `null` |
-| `apps.<id>.nodes.<node>.status` | `INIT` (not started) / `IN_PROGRESS` (ongoing) / `DONE` (completed) / `SKIPPED` (exceeded by rule) |
-| `integration.mode` | `code` (Criterating code for clients) / `skip` (jumping application integration) |
-| `integration.keyManagement` | Key management scheme as determined by system design, save only scheme, provider and variable name / configuration item name / keyId meta-information |
-| `integration.files` | Encoding Step New or Modified Files (Relative Project Root Directory) |
-| `acceptance.planFile` | Integrated case file, structure see [07-integration-case](nodes/07-integration-case.md#plan-file) |
-| `release.processId` / `prodConfig.*ProcessId` | Approval process ID, for accurate query approval during renewal |
+| Field | Description |
+| --- | --- |
+| `activeClientId` | Sandbox client ID of the active application. Use null before creating or selecting one. |
+| `draft` | Application choices collected before creation, for example `{"step":"naming","categories":[...],"interfaceIds":[18000075],"appName":"WF_x","authMethod":null}`. Set to null after creation succeeds. |
+| `apps.<id>.nodes.<node>.status` | `INIT` for a step that has not started, `IN_PROGRESS` for active work, `DONE` for completion, or `SKIPPED` when the workflow permits skipping. |
+| `integration.mode` | `code` to generate an integration or `skip` to proceed directly to acceptance planning. |
+| `integration.keyManagement` | Credential-loading approach, provider, and configuration names or key identifiers. |
+| `integration.files` | Paths of files added or modified during implementation, relative to the project root. |
+| `acceptance.planFile` | Path to the [acceptance plan](nodes/07-integration-case.md#plan-file). |
+| `release.processId` / `prodConfig.*ProcessId` | Approval process IDs used to resume tracking the corresponding approvals. |
 
 ## Determine where to resume from server state
 
-1. `worldfirst app overview --app-id <ClientId> --json` Update the facts when `activeClientId` is available. Apply the information when there is no or no permission, ask the client whether to use another application or to create a new one.
-2. Calibrate each step status. The serviceend can prove to be service-end... local records are service-end-based when inconsistent with the service-end and tell the client what has happened (e.g. "Service-end integration interface is 2 more than last time" "subscribe X has been deleted).
+1. With an `activeClientId`, refresh the application with `worldfirst app overview --app-id <ClientId> --json`. If it is unavailable or unauthorized, ask the customer to select another application or create one.
+2. Reconcile each step with the server. If server and local state differ, use the server state and explain the difference to the customer.
 
-   | Step | Basis |
-   |---|---|
-   | `basic_info` | Apply exists and `appVersion` as V2 |
-   | `webhook` | `webhookConfigs` Complete in case of non-empty... empty and locally recorded as `SKIPPED` |
-   | `security_setting` | API_KEY: `state` has left `SANDBOX_SETUP`. RSA: `publicKeyInfoList` includes `issuer=partner` |
-   | `dev_settings` / `sys_analysis` / `coding` | Only local records. Remind clients when project directories or serial files no longer exist |
-   | `integration_case` | The project file exists and its `caseOrderId` collection is consistent with the `acceptance cases` return. Inconsistencies need to be reprogrammed |
-   | `case_execution` | All cases returned by `acceptance cases` must be `status=FINISH`. |
-   | `release_submit` | `state` is `LIVE` / `LIVE_EDITING` / `EDIT_TESTING` / `EDIT_GO_LIVE_SUBMITTED` is complete. `GO_LIVE_SUBMITTED` is in progress, and approval is made. |
-   | `prod_config` | Local records only |
+| Step | Basis |
+| --- | --- |
+| `basic_info` | A V2 application exists according to `appVersion`. |
+| `webhook` | A nonempty `webhookConfigs` list confirms completion. If empty, honor a locally recorded `SKIPPED` decision. |
+| `security_setting` | API key: `state` has moved past `SANDBOX_SETUP`. RSA: `publicKeyInfoList` includes `issuer=partner`. |
+| `dev_settings` / `sys_analysis` / `coding` | Use local records and report missing project directories or state files. |
+| `integration_case` | The plan's `caseOrderId` values match the current `acceptance cases` response. Rebuild the plan if the case list changed. |
+| `case_execution` | All cases returned by `acceptance cases` must be `status=FINISH`. |
+| `release_submit` | `LIVE`, `LIVE_EDITING`, `EDIT_TESTING`, and `EDIT_GO_LIVE_SUBMITTED` indicate completion. `GO_LIVE_SUBMITTED` indicates an approval in progress. |
+| `prod_config` | Local records only |
 
-3. Current step = first step in order of status not `DONE` / `SKIPPED`.
-4. No progress file, but the client has to continue with an existing application (for example, previously created in Harness or Development Center): also deduced from the service end from the above table. 4-6 step only local records, asking if the client has completed the integration code: the code already exists to check the project from the project settings, or choose "jump application integration" directly into the case planning.
-5. Exists `draft` and `activeClientId` is empty (application not created successfully): Asks if the client continues the build process or abandons the re-entry. Continues by directing the steps from `draft.step` to the [states].
+3. Resume at the first step whose state is neither `DONE` nor `SKIPPED`.
+4. For an existing application without local state, infer server-backed progress from the table. Steps 4–6 require local evidence. If the integration already exists, review it starting from project setup, or let the customer skip code integration and proceed to acceptance planning.
+5. When a `draft` exists and `activeClientId` is empty, ask whether to resume the draft or start again. If resuming, use `draft.step` to select where to continue.
 
-## Apply status references
+## Application states
 
-| state | Meaning | Phase |
-|---|---|---|
-| `SANDBOX_SETUP` | Sandbox Configuration | Apply creation |
-| `TESTING` | Testing (after security settings are completed) | Apply integration, integration testing |
-| `GO_LIVE_SUBMITTED` | Online approval in progress. | Submit publication |
-| `LIVE` | Online | Produration Confuture |
-| `LIVE_EDITING` / `EDIT_TESTING` / `EDIT_GO_LIVE_SUBMITTED` | Edit process when online | Changes in online application |
-| `OFFLINE` / `DELETING` | Underline / Deleting approval | No more water lines. |
+| State | Meaning | Phase |
+| --- | --- | --- |
+| `SANDBOX_SETUP` | Sandbox configuration is pending. | Application creation |
+| `TESTING` | Sandbox security is configured and testing can proceed. | Integration and testing |
+| `GO_LIVE_SUBMITTED` | Go-live approval is in progress. | Release submission |
+| `LIVE` | The application is live. | Production configuration |
+| `LIVE_EDITING` / `EDIT_TESTING` / `EDIT_GO_LIVE_SUBMITTED` | A live application is being updated. | Application changes |
+| `OFFLINE` / `DELETING` | The application is offline or pending deletion. | Pipeline unavailable |

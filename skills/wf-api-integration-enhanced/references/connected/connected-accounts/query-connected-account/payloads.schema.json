@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Connected Account",
+  "title": "Query a connected account",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_connected_account.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "WorldFirst The only commercial identifier (Acaccount ID) assigned, obtained from a communicated Account response or Webhook notification"
+          "description": "WorldFirst The only commercial identifier (Acaccount ID) assigned, obtained from a communicated Account response or webhook notification."
         }
       },
       "required": [
@@ -21,27 +21,27 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
-          "description": "WorldFirst assigned only commercial identifier (Acaccount ID)"
+          "description": "WorldFirst assigned only commercial identifier (Acaccount ID)."
         },
         "referenceAccountId": {
           "type": "string",
-          "description": "Business identifier on the side of integrator"
+          "description": "Business identifier on the side of integrator."
         },
         "status": {
           "type": "string",
-          "description": "Account Register status ((AccountStatus enumeration)"
+          "description": "Account Register status ((AccountStatus enumeration)."
         },
         "registrationRegion": {
           "type": "string",
-          "description": "Registered country/area (ISO 3166-1 alpha-2 code)"
+          "description": "Registered country/area (ISO 3166-1 alpha-2 code)."
         },
         "registrationLegalName": {
           "type": "string",
-          "description": "Name of registered legal entity"
+          "description": "Name of registered legal entity."
         },
         "legalEntityInfo": {
           "type": "object",
@@ -443,7 +443,7 @@
               }
             }
           },
-          "description": "Legal entity information, SDK registered but not yet submitted KYC accounts may be `null`"
+          "description": "Legal entity information, SDK registered but not yet submitted KYC accounts may be `null`."
         },
         "contact": {
           "type": "object",
@@ -455,7 +455,7 @@
               "type": "string"
             }
           },
-          "description": "Contact information"
+          "description": "Contact information."
         },
         "agreements": {
           "type": "object",
@@ -476,11 +476,11 @@
               "type": "string"
             }
           },
-          "description": "Protocol records"
+          "description": "Protocol records."
         },
         "reasonCode": {
           "type": "string",
-          "description": "Check the reason code, return only when `status` is `REJECT`"
+          "description": "Check the reason code, returned only when `status` is `REJECT`."
         },
         "auditDetails": {
           "type": "array",
@@ -516,17 +516,17 @@
             }
           },
           "maxItems": 50,
-          "description": "Review the rejection details, return only when `status` `REJECT`, up to 50"
+          "description": "Review the rejection details, returned only when `status` `REJECT`, up to 50."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Account creation time (in ISO 8601 format)"
+          "description": "Account creation time (in ISO 8601 format)."
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Account last update (in ISO 8601 format)"
+          "description": "Account last update (in ISO 8601 format)."
         }
       },
       "required": [

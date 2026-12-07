@@ -1,4 +1,4 @@
-# Query a Beneficiary Template integration guide
+# Query a beneficiary template
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,7 +17,7 @@ Get the beneficiary field template for the specified region, currency, and accou
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `accountType` | string | No | Account type, required when querying digital wallet template: `BANK_ACCOUNT`, `DIGITAL_WALLET` |
 | `entityType` | string | No | Type of entity, provided at or omitted at the same time as `accountType` and `relationType`: `COMPANY`, `PERSONAL` |
 | `relationType` | string | No | Relationship type, provided or omitted at the same time as `accountType` and `entityType`: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT` |
@@ -34,17 +34,17 @@ Get the beneficiary field template for the specified region, currency, and accou
 
 ## Response parameters
 
-### BeneficiaryTemplate Fields
+### BeneficiaryTemplate fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `fields` | array[TemplateField] | Field list, up to 20 fields per template |
 | `walletBrandName` | string | Wallet brand name, `accountType` returns when `DIGITAL_WALLET`, see [WalletBrandName](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview) |
 
-### TemplateField Fields
+### TemplateField fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `fieldName` | string | Field Name |
 | `fieldDescription` | string | Field description |
 | `required` | string | Whether to required: `Y` = required, `N` = selected |
@@ -53,10 +53,10 @@ Get the beneficiary field template for the specified region, currency, and accou
 | `restrictionRegex` | string | Regular Expression (returned when `restrictionType` is `PATTERN_RESTRICTION`) |
 | `restrictionOptions` | array[TemplateOption] | Option Seting List (returned when `restrictionType` is `OPTIONS_RESTRICTION`) |
 
-### TemplateOption Fields
+### TemplateOption fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `optionName` | string | Option Name |
 | `optionValue` | string | Options value |
 
@@ -99,8 +99,8 @@ Get the beneficiary field template for the specified region, currency, and accou
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|----------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Success | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Confirmed `region` as ISO 3166 two codes, `currency` as ISO 4217 codes. Confirmed as `accountType` as `DIGITAL_WALLET` and provided `walletBrandName` when searching for wallet templates |
 | `UN_SUPPORT_BUSINESS` | F | Not supported | Retry after confirming parameter values in support range |

@@ -1,11 +1,11 @@
-# Report Download (Download Report) Module
+# Report downloads
 
 Official specification: [Overview](https://docs.worldfirst.com/wfdocs/api-sdk/download_report_overview). Check date: 2026-11-18.
 
 ## Endpoints
 
-| Endpoint | GUIDE Path | Endpoint |
-|---|---|---|
+| Operation | Guide | HTTP endpoint |
+| --- | --- | --- |
 | `create_a_report` | [create-a-report/GUIDE.md](create-a-report/GUIDE.md) | `POST /api/open/v1/reports/create` |
 | `query_a_report` | [query-a-report/GUIDE.md](query-a-report/GUIDE.md) | `POST /api/open/v1/reports/query` |
 | `list_reports` | [list-reports/GUIDE.md](list-reports/GUIDE.md) | `POST /api/open/v1/reports/list` |
@@ -24,21 +24,19 @@ Official specification: [Overview](https://docs.worldfirst.com/wfdocs/api-sdk/do
 
 Configure HTTPS and authentication using the [common integration guide](../../common/README.md). Read the endpoint's `GUIDE.md` and adjacent `payloads.schema.json` for request and response rules.
 
-## Enum reference
+## Enumerations
 
 
 ### ReportType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `ACCOUNT_STATEMENTS_REPORT` | Account statement report. Provides an official account statement with transaction history and key financial information for month-end close, audit, and third-party verification. |
 
 ### FileFormat
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `CSV` | Comma-separated values format. |
 | `XLSX` | Microsoft Excel (XLSX) format. |
 | `PDF` | PDF format. Supports optional e-signature and extra display columns. |
@@ -47,18 +45,16 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 
 Status of the report generation task, used by Create a Report, Query a Report, and List Reports. A task reaching `SUCCESS` means the report file was generated successfully. For the statuses of transactions recorded in statements, see [StatementStatus](https://docs.worldfirst.com/wfdocs/api-sdk/statement_report_overview.md#Ihfc3).
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `PROCESSING` | The report is being generated. |
 | `SUCCESS` | The report was generated successfully and can be downloaded via `downloadUrl`. |
 | `FAILED` | Report generation failed. See `failureCode` and `failureMessage`. |
 
 ### TransactionType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `TRANSFER` | Transfer |
 | `TRANSFER_REFUND` | Transfer refund |
 | `WITHDRAWAL` | Withdrawal |
@@ -77,9 +73,8 @@ Status of the report generation task, used by Create a Report, Query a Report, a
 
 ### BalanceType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `NORMAL_BALANCE` | Standard e-commerce balance (default when `balanceTypes` is omitted). |
 | `SAME_NAME_TOP_UP_BALANCE` | Same-name top-up balance, funded via a same-name bank account. |
 | `BUDGET_BALANCE` | Budget account balance. A user may have multiple budget accounts. Use with `budgetAccountIds` to target specific budgets. |

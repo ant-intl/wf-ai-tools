@@ -1,4 +1,4 @@
-# Classic API Integration
+# Classic API integration
 
 Use the selected project's HTTP, JSON, and cryptography libraries. Get the HTTPS origin, client ID, merchant private key, and WorldFirst public key from that environment's configuration.
 
@@ -24,10 +24,10 @@ The npm installer includes the shared TypeScript RSA example at `references/comm
 
 ## Result
 
-Common response result object used by all WF API responses.
+Common response result object used by all WorldFirst API responses.
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `resultStatus` | `String` | `S`=Success, `F`=Failure, `U`=Unknown (retryable) |
 | `resultCode` | `String` | Error code string |
 | `resultMessage` | `String` | Human-readable description |

@@ -1,4 +1,4 @@
-# Download a File integration guide
+# Download a file
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get a temporary download URL for an uploaded file by file ID. The URL is valid f
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-30T10:30:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -54,13 +54,13 @@ Get a temporary download URL for an uploaded file by file ID. The URL is valid f
 
 ## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
-|------------|--------------|---------------|-----------------|
+| Result code | Result status | Result message | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | success | — |
 | `PARAM_ILLEGAL` | F | Invalid file ID. | Provide valid files returned from Upload a File interface ID |
 | `FILE_NOT_FOUND` | F | File not found. | The specified file ID does not exist or has been deleted |
 | `SYSTEM_ERROR` | F | System error. | Try again using the same arguments |
-| `AUTHORIZATION_NOT_EXIST` | F | oauth not exist. | Validate `account-id` belongs to the current platform vendor |
+| `AUTHORIZATION_NOT_EXIST` | F | OAuth not exist. | Validate `account-id` belongs to the current platform vendor |
 
 ## Integration
 

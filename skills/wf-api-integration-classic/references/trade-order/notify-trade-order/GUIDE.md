@@ -1,4 +1,4 @@
-# notifyTradeOrder webhook integration guide
+# Trade order webhook
 
 See [payloads.schema.json](payloads.schema.json) for the notification payload (root) and acknowledgment (`#/$defs/response`).
 
@@ -15,21 +15,21 @@ This is an **inbound webhook** from WorldFirst to the integrator. The integrator
 
 - [notifyTradeOrder official documentation](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_trade_order)
 
-## Inbound request (WF → integrator)
+## Inbound request (WorldFirst → integrator)
 
 ### Request headers
 
 | Header | Description |
-|--------|-------------|
-| `Client-Id` | WF client identifier |
-| `Signature` | WF signature, integrator needs value the signature |
+| --- | --- |
+| `Client-Id` | WorldFirst client identifier |
+| `Signature` | WorldFirst signature, integrator needs value the signature |
 | `Content-Type` | `application/json; charset=UTF-8` |
 | `Request-Time` | ISO 8601 |
 
 ### TradeOrderResult
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `referenceOrderNo` | String | Transaction order number |
 | `orderStatus` | String | `REJECT`/`AVAILABLE`/`ACCEPT`/`PARTIAL_DECLARED` |
 | `orderType` | String | `LOAN`/`REFUND` |
@@ -38,7 +38,7 @@ This is an **inbound webhook** from WorldFirst to the integrator. The integrator
 | `tradeAmount` | Amount | Amount of trade |
 | `remainAmount` | Amount | Amount available for FX conversion |
 
-## Outbound response (integrator → WF)
+## Outbound response (integrator → WorldFirst)
 
 Back Before **Must signature**.
 
@@ -57,7 +57,7 @@ Back Before **Must signature**.
 
 ## WorldFirst retry policy
 
-WF Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
+WorldFirst Try again seven times, when no response has been received: 2 min ~ 10 min ~ 10 m ~ 1h ~ 2h ~ 6h ~ 15h.
 
 ## Integration
 

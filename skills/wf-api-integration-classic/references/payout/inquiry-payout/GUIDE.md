@@ -1,4 +1,4 @@
-# inquiryPayout integration guide
+# Query a payout
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -16,17 +16,17 @@ Query the payout status. If `createPayout` returns `PROCESSING`, poll this endpo
 
 ## Response parameters
 
-### Differentiation between the two levels of results
+### Query result and payout status
 
-- `result.resultStatus=S`  This query API successfully called, continues to view `transferResult`
-- `transferResult.resultCode=SUCCESS` ♪ The hairsheets were finally successful ♪
-- `transferResult.resultCode=PROCESSING` ~ Payout is still in process, continue poll
-- `transferResult.resultStatus=F` ~ Payout failed
+- `result.resultStatus=S` means the query succeeded. Check `transferResult` for the payout status.
+- `transferResult.resultCode=SUCCESS` means the payout succeeded.
+- `transferResult.resultCode=PROCESSING` means the payout is still processing. Continue polling.
+- `transferResult.resultStatus=F` means the payout failed.
 
-### TransferResult Object
+### TransferResult object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `resultStatus` | String | `S` — Success or processing. `F` — Failure. `U` — Retryable |
 | `resultCode` | String | `SUCCESS` / `PROCESSING` / Failed code |
 | `resultMessage` | String | Description of results |

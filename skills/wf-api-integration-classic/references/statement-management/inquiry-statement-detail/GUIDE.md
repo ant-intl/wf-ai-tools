@@ -1,4 +1,4 @@
-# inquiryStatementDetail integration guide
+# Query a statement entry
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,8 +17,8 @@ Get the details of a statement entry. Call `inquiryStatementList` to obtain `acc
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<base64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601 |
@@ -28,15 +28,15 @@ Get the details of a statement entry. Call `inquiryStatementList` to obtain `acc
 ### Required fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `accountingBizNo` | String | State Current Only ID, by inquiryStatementList |
 
 ## Response parameters
 
-### RelatedStatement Fields
+### RelatedStatement fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `transactionId` | String | Associated transaction ID |
 | `accountingBizNo` | String | Associated bill stream ID |
 | `transactionType` | String | Linked translation type |

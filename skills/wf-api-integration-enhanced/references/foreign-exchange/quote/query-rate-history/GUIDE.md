@@ -1,4 +1,4 @@
-# Query Rate History integration guide
+# Query rate history
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Get hourly historical rates for a currency pair in the requested time range. If 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T10:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -38,12 +38,12 @@ Get hourly historical rates for a currency pair in the requested time range. If 
 
 ## Response parameters
 
-### RateHistoryDetail Object
+### RateHistoryDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `clientRate` | decimal | Client exthange rate, 8-bit decimal |
-| `marketRate` | decimal | Market reference exthange rate, 8-digit decimal, only return when exchange rate service provision market is available |
+| --- | --- | --- |
+| `clientRate` | decimal | Client exchange rate, up to eight decimal places |
+| `marketRate` | decimal | Market reference exchange rate, up to eight decimal places, only returned when exchange rate service provision market is available |
 | `time` | datetime | Exchange rate snapshot time stamp (in ISO 8601 format) |
 
 ### Response example
@@ -79,8 +79,8 @@ Get hourly historical rates for a currency pair in the requested time range. If 
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `UNKNOWN_EXCEPTION` | U | Unknown error, contact technical support |
 | `PARAM_ILLEGAL` | F | Parameter is illegal, check required field and time frame |

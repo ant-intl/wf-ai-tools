@@ -1,37 +1,36 @@
-# Supporting information RFI (Request for Information) Module
+# Requests for information
 
 Official specification: [Overview](https://docs.worldfirst.com/wfdocs/api-sdk/request_for_information_overview). Check date: 2026-11-18.
 
 ## Endpoints
 
-| Endpoint | GUIDE Path | Endpoint |
-|---|---|---|
+| Operation | Guide | HTTP endpoint |
+| --- | --- | --- |
 | `retrieve_an_rfi` | [retrieve-an-rfi/GUIDE.md](retrieve-an-rfi/GUIDE.md) | `POST /api/open/v1/rfis/query` |
 | `response_to_an_rfi` | [response-to-an-rfi/GUIDE.md](response-to-an-rfi/GUIDE.md) | `POST /api/open/v1/rfis/respond` |
 | `list_rfis` | [list-rfis/GUIDE.md](list-rfis/GUIDE.md) | `POST /api/open/v1/rfis/list` |
 
 ## Integration workflow and scope
 
-- List returns only the summary. Retrieve must get questions, press questions[].id to fill answers[]. questionId, without auditKey replacing ID. auditKey to open string.
-- Answer only in ACTION_REQUIRED status. Successful entry ANSWERED pending review does not amount to CLOSED. Re-entry after review ACTION_REQUIRED. Only expiresAt will expire.
-- Answers are 1-50 items. Provide files/text/textList by answerType. Annexes up to 10 and up to 7 MB each, text lists up to 20 items.
-- The attachments are uploaded using the existing File module and the returns id/fileName are mapd as fileId/fileName. Only answer the service-end request and complete the required=true entry.
-- query request only id. recspond none requestId. Repeated reply RFI to non ACTION_REQUIRED returns RFI_INVALID_STATUS without side effects. Overtime before retrieve confirms status, and then decide whether to make a replacement, and not to falsify success.
-- The proxy account is set up on a single request `account-id` header. The list request 's `accountId` is used for filtering. The `access-token` header may be used in accordance with the endpoint rule when authorized by the OAuth. Each request sends up to one of these two heads.
-- The PROCESS_FAIL document for error processing in specific GUIDE. RFI allows later retrying, without applying other module-coded tactical machines.
+- The list endpoint returns summaries. Retrieve the RFI to get its questions. Copy `questions[].id` into `answers[].questionId`. Treat `auditKey` as an opaque string.
+- Submit answers while the RFI is `ACTION_REQUIRED`. A successful submission moves it to `ANSWERED` for review. A rejected answer can return it to `ACTION_REQUIRED`. Only an RFI with `expiresAt` can expire.
+- Submit 1 to 50 answers. Populate `files`, `text`, or `textList` according to `answerType`. An attachment answer accepts up to 10 files of up to 7 MB each. A text-list answer accepts up to 20 items.
+- Upload attachments using the file module. Map the returned `id` and `fileName` to the answer's `fileId` and `fileName`. Answer only questions returned by the service and include every question marked `required=true`.
+- The retrieve request takes only `id`. The response submission does not take a `requestId`. An attempt to answer an RFI outside `ACTION_REQUIRED` returns `RFI_INVALID_STATUS` without side effects. After a timeout, retrieve the current RFI status before deciding whether to resubmit.
+- Use the `account-id` header to act on behalf of an account. In a list request, use `accountId` as a filter. Use the `access-token` header when authorized through OAuth 2.0 and permitted by the endpoint. Send at most one of these two headers per request.
+- Follow the endpoint guide for `PROCESS_FAIL`. RFI operations may allow a later retry under the rules in that guide.
 
 ## Integration
 
 Configure HTTPS and authentication using the [common integration guide](../../common/README.md). Read the endpoint's `GUIDE.md` and adjacent `payloads.schema.json` for request and response rules.
 
-## Enum reference
+## Enumerations
 
 
 ### RfiStatus
 
-|  |  |
-| --- | --- |
 | Value | Description |
+| --- | --- |
 | `ACTION_REQUIRED` | Awaiting the merchant's answer. Set when the RFI is created or reopened after a rejected answer. |
 | `ANSWERED` | The merchant has answered; awaiting review by the requesting party. |
 | `CLOSED` | Terminal state. The requesting party approved the answer or closed the RFI. |
@@ -39,17 +38,15 @@ Configure HTTPS and authentication using the [common integration guide](../../co
 
 ### RfiType
 
-|  |  |
-| --- | --- |
 | Value | Description |
+| --- | --- |
 | `KYC_RFI` | Information request raised during the KYC process. |
 | `KYC_ONGOING_CDD_RFI` | Information request raised during ongoing customer due diligence (Ongoing CDD). |
 
 ### AnswerType
 
-|  |  |
-| --- | --- |
 | Value | Description |
+| --- | --- |
 | `ATTACHMENT` | File-upload question. The answer must provide the `files` field. |
 | `TEXT` | Free-text question. The answer must provide the `text` field. |
 | `TEXTLIST` | Text-list question. The answer must provide the `textList` field. |

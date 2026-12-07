@@ -1,10 +1,10 @@
-# Catch payout entry: scene field
+# Batch payout item scenarios
 
 Source: [Create a Payout](https://docs.worldfirst.com/wfdocs/api-sdk/create_a_payout), reconciliation dates 2026-11-18. Listed below are the entry fields that can be used for addItems. Checked field and condition fields by selected scenes on this page. Batch configuration and quite information are handled according to their interfaces.
 
 ## PAY_INTO_BANK_ACCOUNT
 
-#### requestId (string, REQUIRED)
+#### requestId (string, required)
 
 Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry without creating duplicates.
 
@@ -12,7 +12,7 @@ Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry w
 
 Business scene code that identifies the payout type. See [BusinessSceneCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UqJiZ).
 
-#### purposeCode (string, REQUIRED)
+#### purposeCode (string, required)
 
 Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#XOHdL).
 
@@ -24,30 +24,30 @@ Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-s
 -   `SAL`: Salary/payroll.
 -   `TXS`: Government-imposed charges including income tax, customs duties, and transfer payments.
 
-#### sourceAmount (Amount conditional)
+#### sourceAmount (amount conditional)
 
 Source currency amount debited from the payer's account. currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount conditional)
+#### payoutAmount (amount conditional)
 
 Target currency amount (received by the beneficiary). currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary, REQUIRED)
+#### Beneficiary (beneficiary, required)
 
 Beneficiary (recipient) information. Provide bank details.
 
-##### accountType (string, REQUIRED)
+##### accountType (string, required)
 
 Beneficiary account type if beneficiaryId/referenceBeneficiaryId is not provided. Supported value: BANK_ACCOUNT.
 
-##### entityType (string, REQUIRED)
+##### entityType (string, required)
 
 Beneficiary entity type if beneficiaryId/referenceBeneficiaryId is not provided.
 
 -   `COMPANY`: Corporate beneficiary.
 -   `PERSONAL`: Individual beneficiary.
 
-##### relationType (string, REQUIRED)
+##### relationType (string, required)
 
 Relationship between payer and beneficiary if beneficiaryId/referenceBeneficiaryId is not provided.
 
@@ -65,23 +65,23 @@ Relationship classification code when relationType **\=** THIRD_PARTY.
 -   `0004`: Financial & Tax Services
 -   `0005`: Technology Services.
 
-##### region (string, REQUIRED)
+##### Region (string, required)
 
 Beneficiary's country/region ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Beneficiary's phone number.
 
-##### email (string)
+##### Email (string)
 
 Beneficiary's email address.
 
-##### city (string)
+##### City (string)
 
 Beneficiary's city.
 
-##### address (string)
+##### Address (string)
 
 Beneficiary's street address.
 
@@ -89,7 +89,7 @@ Beneficiary's street address.
 
 Your internal reference ID for this beneficiary. Max 64 characters.
 
-##### bankDetails (BankDetail, REQUIRED)
+##### bankDetails (BankDetail, required)
 
 Bank account details of the recipient.
 
@@ -101,7 +101,7 @@ Account holder's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs
 
 Bank account number.
 
-###### iban (string)
+###### IBAN (string)
 
 International Bank Account Number (IBAN). Used for SEPA and IBAN-based transfers.
 
@@ -160,7 +160,7 @@ Beneficiary Tax Identification Number (TIN).
 
 Beneficiary account number type.
 
-#### payer (Payer conditional)
+#### Payer (payer conditional)
 
 Payer (sender) information. Defaults to the onboarded account details. Required when the On-Behalf-Of payment preference is specified.
 
@@ -175,27 +175,27 @@ Payer account type. Default: BALANCE.
 
 Payer account number. Required when balanceType is SUBLEDGER.
 
-##### region (string)
+##### Region (string)
 
 Payer's country/region. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Payer's phone number.
 
-##### email (string)
+##### Email (string)
 
 Payer's email address.
 
-##### name (UserName)
+##### Name (UserName)
 
 Payer's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-##### address (Address)
+##### Address (address)
 
 Payer's mailing address. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text. May appear on the beneficiary's bank statement, depending on the local clearing system and receiving bank.
 
@@ -205,7 +205,7 @@ Internal transfer memo for your own records. Not visible to the beneficiary.
 
 ## PAY_INTO_DIGITAL_WALLET
 
-#### requestId (string, REQUIRED)
+#### requestId (string, required)
 
 Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry without creating duplicates.
 
@@ -213,7 +213,7 @@ Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry w
 
 Business scene code that identifies the payout type. See [BusinessSceneCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UqJiZ).
 
-#### purposeCode (string, REQUIRED)
+#### purposeCode (string, required)
 
 Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#XOHdL).
 
@@ -225,30 +225,30 @@ Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-s
 -   `SAL`: Salary/payroll.
 -   `TXS`: Government-imposed charges including income tax, customs duties, and transfer payments.
 
-#### sourceAmount (Amount conditional)
+#### sourceAmount (amount conditional)
 
 Source currency amount debited from the payer's account. currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount conditional)
+#### payoutAmount (amount conditional)
 
 Target currency amount (received by the beneficiary). currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary, REQUIRED)
+#### Beneficiary (beneficiary, required)
 
 Beneficiary (recipient) information.
 
-##### accountType (string, REQUIRED)
+##### accountType (string, required)
 
 Beneficiary account type if beneficiaryId/referenceBeneficiaryId is not provided. Supported value: DIGITAL_WALLET.
 
-##### entityType (string, REQUIRED)
+##### entityType (string, required)
 
 Beneficiary entity type if beneficiaryId/referenceBeneficiaryId is not provided.
 
 -   `COMPANY`: Corporate beneficiary.
 -   `PERSONAL`: Individual beneficiary.
 
-##### relationType (string, REQUIRED)
+##### relationType (string, required)
 
 Relationship between payer and beneficiary if beneficiaryId/referenceBeneficiaryId is not provided.
 
@@ -266,35 +266,35 @@ Relationship classification code when relationType **\=** THIRD_PARTY.
 -   `0004`: Financial & Tax Services
 -   `0005`: Technology Services.
 
-##### region (string, REQUIRED)
+##### Region (string, required)
 
 Beneficiary's country/region if beneficiaryId/referenceBeneficiaryId is not provided. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Beneficiary's phone number.
 
-##### email (string)
+##### Email (string)
 
 Beneficiary's email address.
 
-##### city (string)
+##### City (string)
 
 Beneficiary's city.
 
-##### address (string)
+##### Address (string)
 
 Beneficiary's street address.
 
-##### walletDetails (WalletDetail, REQUIRED)
+##### walletDetails (WalletDetail, required)
 
 E-wallet account details.
 
-###### accountHolderName (UserName, REQUIRED)
+###### accountHolderName (UserName, required)
 
 Wallet holder's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-###### walletBrandName (string, REQUIRED)
+###### walletBrandName (string, required)
 
 Wallet brand. See [WalletBrandName](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#lZBBs).
 
@@ -302,11 +302,11 @@ Wallet brand. See [WalletBrandName](https://docs.worldfirst.com/wfdocs/api-sdk/p
 
 Wallet account number.
 
-###### iban (string)
+###### IBAN (string)
 
 IBAN for the wallet account, if applicable.
 
-#### payer (Payer conditional)
+#### Payer (payer conditional)
 
 Payer (sender) information. Defaults to the onboarded account details. Required when the On-Behalf-Of payment preference is specified.
 
@@ -321,27 +321,27 @@ Payer account type. Default: BALANCE.
 
 Payer account number. Required when balanceType is SUBLEDGER.
 
-##### region (string)
+##### Region (string)
 
 Payer's country/region. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Payer's phone number.
 
-##### email (string)
+##### Email (string)
 
 Payer's email address.
 
-##### name (UserName)
+##### Name (UserName)
 
 Payer's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-##### address (Address)
+##### Address (address)
 
 Payer's mailing address. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text. May appear on the beneficiary's bank statement, depending on the local clearing system and receiving bank.
 
@@ -351,7 +351,7 @@ Internal transfer memo for your own records. Not visible to the beneficiary.
 
 ## EXISTING_BENEFICIARY
 
-#### requestId (string, REQUIRED)
+#### requestId (string, required)
 
 Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry without creating duplicates.
 
@@ -359,7 +359,7 @@ Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry w
 
 Business scene code that identifies the payout type. See [BusinessSceneCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UqJiZ).
 
-#### purposeCode (string, REQUIRED)
+#### purposeCode (string, required)
 
 Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#XOHdL).
 
@@ -371,23 +371,23 @@ Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-s
 -   `SAL`: Salary/payroll.
 -   `TXS`: Government-imposed charges including income tax, customs duties, and transfer payments.
 
-#### sourceAmount (Amount conditional)
+#### sourceAmount (amount conditional)
 
 Source currency amount debited from the payer's account. currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount conditional)
+#### payoutAmount (amount conditional)
 
 Target currency amount (received by the beneficiary). currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary, REQUIRED)
+#### Beneficiary (beneficiary, required)
 
 Beneficiary (recipient) information.
 
-##### beneficiaryId (string, REQUIRED)
+##### beneficiaryId (string, required)
 
 The ID of a pre-registered beneficiary generated by WorldFirst. When provided, all recipient details including bank/wallet properties are automatically populated from the existing beneficiary record.
 
-#### payer (Payer conditional)
+#### Payer (payer conditional)
 
 Payer (sender) information. Defaults to the onboarded account details. Required when the On-Behalf-Of payment preference is specified.
 
@@ -402,27 +402,27 @@ Payer account type. Default: BALANCE.
 
 Payer account number. Required when balanceType is SUBLEDGER.
 
-##### region (string)
+##### Region (string)
 
 Payer's country/region. ISO 3166 two-letter code.
 
-##### phone (string)
+##### Phone (string)
 
 Payer's phone number.
 
-##### email (string)
+##### Email (string)
 
 Payer's email address.
 
-##### name (UserName)
+##### Name (UserName)
 
 Payer's legal name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-##### address (Address)
+##### Address (address)
 
 Payer's mailing address. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text. May appear on the beneficiary's bank statement, depending on the local clearing system and receiving bank.
 
@@ -432,7 +432,7 @@ Internal transfer memo for your own records. Not visible to the beneficiary.
 
 ## PAY_INTO_WORLDFIRST
 
-#### requestId (string, REQUIRED)
+#### requestId (string, required)
 
 Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry without creating duplicates.
 
@@ -440,7 +440,7 @@ Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry w
 
 Business scene code that identifies the payout type. See [BusinessSceneCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UqJiZ).
 
-#### purposeCode (string, REQUIRED)
+#### purposeCode (string, required)
 
 Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#XOHdL).
 
@@ -452,30 +452,30 @@ Payment purpose code. See [PurposeCode](https://docs.worldfirst.com/wfdocs/api-s
 -   `SAL`: Salary/payroll.
 -   `TXS`: Government-imposed charges including income tax, customs duties, and transfer payments.
 
-#### sourceAmount (Amount conditional)
+#### sourceAmount (amount conditional)
 
 Source currency amount debited from the payer's account. currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount conditional)
+#### payoutAmount (amount conditional)
 
 Target currency amount (received by the beneficiary). currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary, REQUIRED)
+#### Beneficiary (beneficiary, required)
 
 Beneficiary (recipient) information.
 
-##### accountType (string, REQUIRED)
+##### accountType (string, required)
 
 Beneficiary account type if beneficiaryId/referenceBeneficiaryId is not provided. Supported value: DIGITAL_WALLET.
 
-##### entityType (string, REQUIRED)
+##### entityType (string, required)
 
 Beneficiary entity type.
 
 -   `COMPANY`: Corporate beneficiary.
 -   `PERSONAL`: Individual beneficiary.
 
-##### relationType (string, REQUIRED)
+##### relationType (string, required)
 
 Relationship between payer and beneficiary.
 
@@ -493,26 +493,26 @@ Relationship classification code when relationType **\=** THIRD_PARTY.
 -   `0004`: Financial & Tax Services
 -   `0005`: Technology Services.
 
-##### walletDetails (WalletDetail, REQUIRED)
+##### walletDetails (WalletDetail, required)
 
 WorldFirst account details.
 
-###### walletBrandName (string, REQUIRED)
+###### walletBrandName (string, required)
 
-Wallet brand. Supported value: WORLDFIRST.
+Wallet brand. Supported value: WorldFirst.
 
-###### walletAccountType (string, REQUIRED)
+###### walletAccountType (string, required)
 
 Wallet account type.
 
 -   `BALANCE`: Standard WorldFirst balance account.
 -   `WORLDFIRST_RECEIVE_ACCOUNT`: WorldFirst receiving account (RA).
 
-###### accountNumber (string, REQUIRED)
+###### accountNumber (string, required)
 
 WorldFirst account number or RA number based on selected wallet account type.
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text. May appear on the beneficiary's bank statement, depending on the local clearing system and receiving bank.
 
@@ -530,7 +530,7 @@ Whether to migrate CNY settlement materials. Required only when businessSceneCod
 
 ## PAY_INTO_CHINA
 
-#### requestId (string, REQUIRED)
+#### requestId (string, required)
 
 Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry without creating duplicates.
 
@@ -538,40 +538,40 @@ Idempotency key. Assign a unique value (e.g., UUID) per payout to safely retry w
 
 Business scene code that identifies the payout type. See [BusinessSceneCode](https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md#UqJiZ).
 
-#### purposeCode (string, REQUIRED)
+#### purposeCode (string, required)
 
 Payment purpose code. WorldFirst uses this code to classify the transaction for regulatory and compliance reporting. For payments into Mainland China, GDS is typically supported. Supported values:
 
 -   `GDS`: Payment for goods (B2B trade and e-commerce).
 -   `GST`: Payment for service (Available only in restricted scenarios, such as developer).
 
-#### sourceAmount (Amount conditional)
+#### sourceAmount (amount conditional)
 
 Source currency amount debited from the payer's account. currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### payoutAmount (Amount conditional)
+#### payoutAmount (amount conditional)
 
 Target currency amount (received by the beneficiary). currency is required on both sourceAmount and payoutAmount, but only one value may be specified. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-#### beneficiary (Beneficiary, REQUIRED)
+#### Beneficiary (beneficiary, required)
 
 Beneficiary (recipient) information.
 
-##### accountType (string, REQUIRED)
+##### accountType (string, required)
 
 Beneficiary account type.
 
 -   `BANK_ACCOUNT`: bank account.
 -   `DIGITAL_WALLET`: digital wallet(for Alipay wallet only).
 
-##### entityType (string, REQUIRED)
+##### entityType (string, required)
 
 Beneficiary entity type if beneficiaryId/referenceBeneficiaryId is not provided.
 
 -   `COMPANY`: Corporate beneficiary.
 -   `PERSONAL`: Individual beneficiary.
 
-##### relationType (string, REQUIRED)
+##### relationType (string, required)
 
 Relationship between payer and beneficiary if beneficiaryId/referenceBeneficiaryId is not provided.
 
@@ -589,23 +589,23 @@ Relationship classification code when relationType **\=** THIRD_PARTY.
 -   `0004`: Financial & Tax Services
 -   `0005`: Technology Services.
 
-##### region (string)
+##### Region (string)
 
 Beneficiary's country/region if beneficiaryId/referenceBeneficiaryId is not provided(e.g., CN).
 
-##### phone (string)
+##### Phone (string)
 
 Beneficiary's phone number.
 
-##### email (string)
+##### Email (string)
 
 Beneficiary's email address.
 
-##### city (string)
+##### City (string)
 
 Beneficiary's city.
 
-##### address (string)
+##### Address (string)
 
 Beneficiary's street address.
 
@@ -613,7 +613,7 @@ Beneficiary's street address.
 
 Bank account details of the recipient. Omit ifwalletDetails is provided.
 
-###### bankAccountLocalName (string, REQUIRED)
+###### bankAccountLocalName (string, required)
 
 Beneficiary's account name in local language. Max 128 characters.
 
@@ -621,11 +621,11 @@ Beneficiary's account name in local language. Max 128 characters.
 
 ID number (for PERSONAL) or business registration number (for COMPANY). Required only for beneficiary information declaration.
 
-###### accountNumber (string, REQUIRED)
+###### accountNumber (string, required)
 
 Beneficiary's bank account number.
 
-###### bankLocalName (string, REQUIRED)
+###### bankLocalName (string, required)
 
 Bank name in local language. Max 128 characters.
 
@@ -661,15 +661,15 @@ Bank postal code.
 
 E-wallet account details. Omit ifbankDetails is provided.
 
-###### accountHolderName (UserName, REQUIRED)
+###### accountHolderName (UserName, required)
 
 Alipay wallet account holder's legal full name. See [Data Types](https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md).
 
-###### walletBrandName (string, REQUIRED)
+###### walletBrandName (string, required)
 
 Wallet brand. (e.g., ALIPAY).
 
-###### accountNumber (string, REQUIRED)
+###### accountNumber (string, required)
 
 Alipay wallet account number.
 
@@ -677,7 +677,7 @@ Alipay wallet account number.
 
 Identification number of the ALIPAY account holder. Required only for beneficiary information declaration.
 
-#### payer (Payer)
+#### Payer (payer)
 
 Payer (sender) information. Defaults to the onboarded account details.
 
@@ -696,7 +696,7 @@ Payer account number. Required when balanceType is SUBLEDGER.
 
 Specifies how the CNY quota is consumed for this payout, including whose quota is drawn down and which type of trade documents supports the consumption. By default, this object inherits its values from your account profile, and overriding them is supported only in specific approved scenarios.
 
-##### party (string)
+##### Party (string)
 
 Entity whose quota is consumed. Defaults to the entity associated with your account profile. Contact WorldFirst for special requirements.
 
@@ -710,32 +710,32 @@ Type of trade materials supporting the quota usage.
 -   `B2C`: Backed by B2C trade orders.
 -   `B2B`: Backed by B2B trade orders.
 
-#### reference (string)
+#### Reference (string)
 
 Bank transfer reference text. May appear on the beneficiary's bank statement, depending on the local clearing system and receiving bank.
 
 #### transferMemo (string)
 
 Internal transfer memo for your own records. Not visible to the beneficiary.
-## Batch Common Options
+
+## Batch common options
 
 The following fields are only given when creating batches, without placing item[]. The definition of the same name option from the official Create a Payout:
 
 | Fields | Values and Constraints |
-|---|---|
+| --- | --- |
 | fvtPreference | NEED_FVT: Request for full payment, intermediate line costs to pay by payer |
 | oboPreference | NEED_OBO: Channel to transmit payer information to support OBO NO_OBO: does not apply OBO |
 | paymentType | LOCAL: Local liquidation. CROSS: Cross-border wire transfers ... provided in pair with paymentNetwork |
 
-## Scene Enumeration
+## Scene enumeration
 
 
 
 ### PaymentNetwork
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `ACH` | US Automated Clearing House. |
 | `SEPA` | Single Euro Payments Area (standard). |
 | `SEPA_INSTANT` | SEPA Instant Credit Transfer. |
@@ -771,18 +771,16 @@ The following fields are only given when creating batches, without placing item[
 
 ### BusinessSceneCode
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `THIRD_PARTY_PAYOUT` | Payout to third-party bank account/digital wallet. |
 | `SAME_NAME_PAYOUT` | Withdrawal to a same-name bank account/digital wallet. |
 | `MULTI_ACCOUNT_TRANSFER` | Transfer between parent and sub-accounts. |
 
 ### PurposeCode
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `GDS` | Payment for goods. |
 | `GST` | General Service Trade |
 | `ACM` | Agency commission. |
@@ -793,9 +791,8 @@ The following fields are only given when creating batches, without placing item[
 
 ### FeeItemType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `REMIT_SERVICE_FEE` | Basic remittance service fee. |
 | `PAYOUT_SERVICE_FEE` | Basic payout service fee. |
 | `OBO_SERVICE_FEE` | On-Behalf-Of (OBO) service fee. |
@@ -803,9 +800,8 @@ The following fields are only given when creating batches, without placing item[
 
 ### WalletBrandName
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `WORLDFIRST` | WorldFirst wallet. |
 | `ALIPAY` | Alipay. |
 | `OVO` | OVO (Indonesia). |
@@ -826,9 +822,8 @@ The following fields are only given when creating batches, without placing item[
 
 ### WalletAccountType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `BALANCE` | Standard balance account. |
 | `SUBLEDGER` | Sub-ledger account. |
 | `WORLDFIRST_RECEIVE_ACCOUNT` | WorldFirst receiving account (RA). |
@@ -837,16 +832,14 @@ The following fields are only given when creating batches, without placing item[
 
 ### AccountType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `BANK_ACCOUNT` | Bank account |
 | `DIGITAL_WALLET` | Digital wallet |
 
 ### BalanceType
 
-|  |  |
+| Value | Description |
 | --- | --- |
-| **Value** | **Description** |
 | `BALANCE` | Balance account |
 | `SUBLEDGER` | Sub-ledger account |

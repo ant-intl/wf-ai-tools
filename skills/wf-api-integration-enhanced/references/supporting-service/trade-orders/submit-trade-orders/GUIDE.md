@@ -1,4 +1,4 @@
-# Submit Trade Orders integration guide
+# Submit trade orders
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -7,6 +7,7 @@ See [payloads.schema.json](payloads.schema.json) for the request (root) and resp
 Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade orders directly to accumulate CNY cross-border settlement quota. Each order is validated independently.
 
 > **Important.** Only approved merchants can use this endpoint. Contact WorldFirst for approval and a solution suited to your business.
+
 ## Official documentation
 
 - [submit_trade_orders official documentation](https://docs.worldfirst.com/wfdocs/api-sdk/submit_trade_orders)
@@ -18,23 +19,23 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-29T10:05:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-| Field | Type  | Required | Description |
-|-------|-------|----------|-------------|
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
 | `quotaAccumulationId` | string | Yes | Accumulated identification with quotaAccumulationMethod |
 | `platform` | string | Yes | Trade sources platform (e.g. `AE`) |
 
-### TradeOrder Object
+### TradeOrder object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `referenceOrderNo` | string | Yes | Business allocates the order number for linking results in query response |
 | `orderedAt` | datetime | Yes | order next time (in ISO 8601 extension format) |
 | `paidAt` | datetime | Yes | Payment completion time (in ISO 8601 extension format) |
@@ -43,7 +44,7 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 | `transAmount` | Amount | Yes | Collections from actual transactions |
 | `tradeAmount` | Amount | Yes | Declaration of settlement amount, which may differ from transAmount due to afe or discount |
 | `merchant` | Merchant | Yes | Business Information |
-| `seller` | Seller | Yes | Seller (beneficial) information |
+| `seller` | Seller | Yes | Seller (beneficiary) information |
 | `buyer` | Buyer | Yes | Buyer (payer) information |
 | `goods` | array | Yes | List of goods, up to 200, at least 1 |
 | `shipping` | Shipping | Conditional | Details of the logistics shipment, required at tradeCategory `GOODS` |
@@ -52,19 +53,19 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 | `logisticsMode` | string | Conditional | Logistics mode tradeCategory must be filled in if it is `GOODS` Support value: `DROPSHIPPING` (supplier direct), `REGULAR_MODE` (standard logistics) |
 | `usedForExchange` | boolean | Yes | Whether or not to be used for exchange (CNY settlement amount accumulated), set to `true` for the amount accumulated |
 
-### Merchant Object
+### Merchant object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `merchantId` | string | Yes | Business ID assigned to the third-party platform (non WorldFirst account ID) |
 | `merchantMCC` | string | Yes | Business class code (e.g. `5734`) |
 | `merchantName` | string | Yes | Business Presentation Name |
 | `store` | Store | Yes | Business store information |
 
-### Store Object
+### Store object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `storeShopUrl` | string | Yes | Shop URL, maximum length 256 characters |
 | `referenceStoreId` | string | No | External shop ID, maximum length 64 characters |
 | `storeName` | string | No | Shop name, maximum length 128 characters |
@@ -72,10 +73,10 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 | `storeDisplayName` | string | No | Show name of shop on platform, maximum length 128 characters |
 | `storeAddress` | Address | No | Shop address |
 
-### Seller Object
+### Seller object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `accountId` | string | Yes | WorldFirst Account ID |
 | `referenceAccountId` | string | No | External account identification in third-party systems |
 | `customerType` | string | No | Type of incorporated company: `PERSONAL` or `ENTERPRISE` |
@@ -84,10 +85,10 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 | `customerEmail` | string | No | Contact Mailbox Address |
 | `nationality` | string | No | Seller nationality, ISO 3166, two letters code |
 
-### UserNameInfo Object
+### UserNameInfo object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `firstName` | string | Yes | Name or first name |
 | `lastName` | string | Yes | Surname or last name |
 | `middleName` | string | No | Middle name |
@@ -95,48 +96,48 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 | `companyName` | string | No | Company name |
 | `fullName` | string | No | Full Name |
 
-### Buyer Object
+### Buyer object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `referenceBuyerId` | string | Yes | External buyers in third-party platforms ID |
 | `buyerEmail` | string | No | Mailbox Address for Buyer |
 | `buyerPhone` | string | No | Buyer's phone number. |
 | `buyerRegion` | string | No | Buyer country/area, ISO 3166, two letters code |
 | `buyerName` | UserNameInfo | No | Name of buyer |
 
-### Goods Object
+### Goods object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `goodsName` | string | Yes      | Trade names (e.g. `"Electronics"`) |
-| `referenceGoodsId` | string | No       | External commodities ID |
-| `goodsCnName` | string | Yes      | Trade Chinese name |
-| `goodsQuantity` | integer | Yes      | Number of orders, minimum 1 |
-| `storeUrl` | string | Yes      | Commodities or stores URL |
-| `goodsCategory` | string | No       | Commodity group (e.g. `ELECTRONICS`) |
-| `departureCity` | string | No       | Start City (OTAscape) |
-| `arrivalCity` | string | No       | Arrival to the city (scenario OTA) |
-| `pnrNo` | string | No       | Air ticket PNR No. OTA scene |
+| --- | --- | --- | --- |
+| `goodsName` | string | Yes | Trade names (e.g. `"Electronics"`) |
+| `referenceGoodsId` | string | No | External commodities ID |
+| `goodsCnName` | string | Yes | Trade Chinese name |
+| `goodsQuantity` | integer | Yes | Number of orders, minimum 1 |
+| `storeUrl` | string | Yes | Commodities or stores URL |
+| `goodsCategory` | string | No | Commodity group (e.g. `ELECTRONICS`) |
+| `departureCity` | string | No | Start City (OTAscape) |
+| `arrivalCity` | string | No | Arrival to the city (scenario OTA) |
+| `pnrNo` | string | No | Air ticket PNR No. OTA scene |
 
-### Shipping Object
+### Shipping object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `wayBillInfos` | array | No | List of manifest details, up to 50 |
 
-### WayBillInfo Object
+### WayBillInfo object
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `logisticsCompanyName` | string | No | Name of logistics company, maximum length 128 characters |
 | `shippingOrderReferenceNo` | string | No | Outbound Logistics Tracking Number, Maximum 64 Characters |
 | `shippingAddress` | Address | No | Logistics distribution physical address |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -189,10 +190,10 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 
 ## Response parameters
 
-### TradeOrderResult Object
+### TradeOrderResult object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `referenceOrderNo` | string | Business assignment of the Order echo |
 | `orderStatus` | string | Single order handles status (OrderStatus enumerates) |
 | `statusMessage` | string | order status description |
@@ -230,8 +231,8 @@ Submit a batch of B2B trade orders to match incoming funds, or upload B2C trade 
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Submission successful |
 | `PARAM_ILLEGAL` | F | missing or invalid, required field |
 | `ACCOUNT_NOT_EXIST` | F | An account does not exist, cannot be retryed |

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query a Cardholder",
+  "title": "Query a cardholder",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_cardholder.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -10,7 +10,7 @@
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Caldholdr unique identifier returned by create_a_cardholdr, with a maximum of 64 characters"
+          "description": "Unique cardholder identifier returned by create_a_cardholder. Maximum length is 64 characters."
         }
       },
       "required": [
@@ -22,12 +22,12 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
           "maxLength": 64,
-          "description": "Caldholdr unique identifier, max. 64 characters"
+          "description": "Unique cardholder identifier of up to 64 characters."
         },
         "type": {
           "type": "string",
@@ -35,7 +35,7 @@
             "EMPLOYEE",
             "SHAREHOLDER"
           ],
-          "description": "Cardholdr Type (CardholderType Embrace)"
+          "description": "Cardholder Type (CardholderType Embrace)."
         },
         "status": {
           "type": "string",
@@ -44,7 +44,7 @@
             "ACTIVE",
             "FAILED"
           ],
-          "description": "Caldholdr current status (CardholderStatus list), post-create field pol was informed of the audit results"
+          "description": "Current cardholder status. Poll this endpoint after creation to obtain the review outcome."
         },
         "personInfo": {
           "type": "object",
@@ -56,16 +56,16 @@
               "type": "string"
             }
           },
-          "description": "Cardholdr Personal Information"
+          "description": "Cardholder Personal Information."
         },
         "nationality": {
           "type": "string",
-          "description": "Cardholdr Nationality, ISO 3166-1 alpha-3 Tri-letter country code"
+          "description": "Cardholder Nationality, ISO 3166-1 alpha-3 Tri-letter country code."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Cardholdr creation time (in ISO 8601 format)"
+          "description": "Cardholder creation time (in ISO 8601 format)."
         }
       },
       "required": [

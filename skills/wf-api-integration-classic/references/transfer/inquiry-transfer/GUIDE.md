@@ -1,4 +1,4 @@
-# inquiryTransfer integration guide
+# Query a transfer
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -26,8 +26,8 @@ RSA256 Signature-- see [Signature and enhance the signature](../../common/README
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
-| `Client-Id` | Yes | WF client identifier |
+| --- | --- | --- |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<base64>` |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
 | `Request-Time` | Yes | ISO 8601, e.g. `2019-04-04T12:08:56+08:00` |
@@ -39,18 +39,18 @@ The response contains two result codes:
 - `result.resultStatus`: API Call result
 - `transferResult.resultStatus`: Transfer results
 
-### result.resultStatus Values
+### Result.resultStatus values
 
 | Status | Description |
-|--------|------|
+| --- | --- |
 | `S` | API Request successful |
 | `F` | API Request failed |
 | `U` | The result is unknown and needs to be retryed. Policy: up to 7 times, 5/10/20/40/80/160/320 minutes intervals |
 
-### transferResult.resultCode Business Outcome Code
+### transferResult.resultCode business outcome code
 
 | Code | Status | Description | Proposals for action |
-|------|--------|------|----------|
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Transfer succeeded | — |
 | `PROCESSING` | S | Processing | Call the interface later to query the final result |
 | `PROCESS_FAIL` | F | Business operation failed | Contact WorldFirst technical support |
@@ -69,7 +69,7 @@ The response contains two result codes:
 ### Non-retryable (resultStatus=F)
 
 | Code | Handling |
-|------|----------|
+| --- | --- |
 | `PARAM_ILLEGAL` | Check request parameters |
 | `PROCESS_FAIL` | Business failure, no retry |
 | `INVALID_SIGNATURE` | # Signature invalid # |
@@ -77,10 +77,10 @@ The response contains two result codes:
 | `INVALID_CLIENT` | Client ID does not exist or invalid |
 | `METHOD_NOT_SUPPORTED` | Confirm HTTP by POST |
 
-### retry (resultStatus = U) — maximum 7 times, exponential backoff: 5/10/20/40/80/ 160/320 minutes
+### Retry (resultStatus = U) — maximum 7 times, exponential backoff: 5/10/20/40/80/ 160/320 minutes
 
 | Code | Handling |
-|------|----------|
+| --- | --- |
 | `UNKNOWN_EXCEPTION` | Try again |
 | `REQUEST_TRAFFIC_EXCEED_LIMIT` | Try again |
 

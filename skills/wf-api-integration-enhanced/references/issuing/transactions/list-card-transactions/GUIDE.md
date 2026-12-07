@@ -1,4 +1,4 @@
-# List Card Transactions
+# List card transactions
 
 > Specification source: [Official list_card_transactions](https://docs.worldfirst.com/wfdocs/api-sdk/list_card_transactions). Check date: 2026-11-18.
 > Read the [module README](../README.md) before generating code. Use the official field names, case, required-field conditions, and error codes for this endpoint.
@@ -9,9 +9,9 @@ List card transaction records with time-range and attribute filters, using curso
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
-## Error Codes
+## Error codes
 
-| resultCode | resultStatus | resultMessage | Troubleshooting |
+| Result code | Result status | Result message | Troubleshooting |
 | --- | --- | --- | --- |
 | SUCCESS | S | Success. | N/A |
 | PARAM_ILLEGAL | F | Illegal parameters exist. For example, an invalid date or the time period exceeds 100 days. | Verify request fields, especially the date range (≤ 100 days). |
@@ -26,7 +26,7 @@ Set the headers for the application's authentication mode. RSA requests use `Cli
 
 The client sends a single request. The caller validates business parameters against this contract and handles idempotent retries or asynchronous polling. Avoid logging full requests, full responses, card numbers, CVVs, tokens, download URLs, or RFI materials.
 
-## JSON request example
+## Request example
 
 ```json
 {
@@ -39,7 +39,7 @@ The client sends a single request. The caller validates business parameters agai
 }
 ```
 
-## JSON response example
+## Response example
 
 ```json
 {

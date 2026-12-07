@@ -1,4 +1,4 @@
-# List Budgets integration guide
+# List budgets
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,9 +18,9 @@ List all budget accounts for the current account, including status and creation 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-08-08T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -36,10 +36,10 @@ None. Request for `{}` .
 
 ## Response parameters
 
-### BudgetRecord Object
+### BudgetRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | Budget account unique identifier, max. 64 characters |
 | `name` | string | Name of budget account |
 | `status` | string | Budget account current status: `ACTIVE` (activated available, not final status), `FAILED` (create failed, final status) |
@@ -67,8 +67,8 @@ None. Request for `{}` .
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | - |
 | `USER_NOT_EXIST` | F | User does not exist | Try again using the correct user information |
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist | Confirm `account-id` / `access-token` validity of authorization relationship before retry |

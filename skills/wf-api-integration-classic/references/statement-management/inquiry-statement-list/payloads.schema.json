@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "inquiryStatementList integration guide",
+  "title": "List statement entries",
   "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_list and the versioned Classic endpoint guide.",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -64,30 +64,30 @@
       "properties": {
         "result": {
           "$ref": "../../common/payloads.schema.json#/$defs/Result",
-          "description": "`resultStatus` (S/F/U)"
+          "description": "`resultStatus` (S/F/U)."
         },
         "responseId": {
           "type": "string",
-          "description": "Response ID\n\nResponse condition: S."
+          "description": "Response ID.\n\nResponse condition: S."
         },
         "statementList": {
           "type": "array",
           "items": {
             "type": "object"
           },
-          "description": "List of current records\n\nResponse condition: S."
+          "description": "List of current records.\n\nResponse condition: S."
         },
         "totalCount": {
           "type": "integer",
-          "description": "Total number of records\n\nResponse condition: S."
+          "description": "Total number of records.\n\nResponse condition: S."
         },
         "totalPageNumber": {
           "type": "integer",
-          "description": "Total number of pages\n\nResponse condition: S."
+          "description": "Total number of pages.\n\nResponse condition: S."
         },
         "currentPageNumber": {
           "type": "integer",
-          "description": "Current Page Number\n\nResponse condition: S."
+          "description": "Current Page Number.\n\nResponse condition: S."
         },
         "feeItemType": {
           "type": "string"

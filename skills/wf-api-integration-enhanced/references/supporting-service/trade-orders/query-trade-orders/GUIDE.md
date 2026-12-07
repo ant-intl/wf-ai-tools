@@ -1,4 +1,4 @@
-# Query Trade Orders integration guide
+# Query trade orders
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,9 +17,9 @@ Query processing results for a submitted trade-order batch. Pass the batch `id` 
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-29T10:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
@@ -35,10 +35,10 @@ Query processing results for a submitted trade-order batch. Pass the batch `id` 
 
 ## Response parameters
 
-### TradeOrderResult Object
+### TradeOrderResult object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `referenceOrderNo` | string | Business assignment of the Order echo |
 | `orderStatus` | string | Single order handles status (OrderStatus enumerates) |
 | `statusMessage` | string | order status description |
@@ -49,10 +49,10 @@ Query processing results for a submitted trade-order batch. Pass the batch `id` 
 | `remainingAmount` | Amount | The order remaining amount to declare, only returns in query response |
 | `orderDirection` | string | Redirection of funds: CREDIT or DEBIT |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
@@ -86,8 +86,8 @@ Query processing results for a submitted trade-order batch. Pass the batch `id` 
 
 ## Error codes
 
-| resultCode | resultStatus | Description |
-|------------|--------------|------|
+| Result code | Result status | Description |
+| --- | --- | --- |
 | `SUCCESS` | S | Query succeeded |
 | `PARAM_ILLEGAL` | F | id invalid, do not try again |
 | `ID_NOT_FOUND` | F | Batch ID does not exist, cannot be retryed |

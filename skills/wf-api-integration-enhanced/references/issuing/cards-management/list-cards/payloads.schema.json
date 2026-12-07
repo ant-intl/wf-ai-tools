@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "List Cards",
+  "title": "List cards",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_cards.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -59,7 +59,7 @@
               "id": {
                 "type": "string",
                 "maxLength": 64,
-                "description": "Unique card identifier. Max 64 characters."
+                "description": "Unique card identifier. Maximum length is 64 characters."
               },
               "status": {
                 "type": "string",

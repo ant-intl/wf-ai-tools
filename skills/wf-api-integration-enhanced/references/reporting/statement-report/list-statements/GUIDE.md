@@ -1,4 +1,4 @@
-# List Statements integration guide
+# List statements
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,16 +17,16 @@ List statements with cursor pagination. Filter by transaction type, currency, ba
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-23T10:15:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
+| --- | --- | --- | --- |
 | `limit` | integer | Yes | Number of records per page, range of values 1-100, default 20 |
 | `fromTransactAt` | datetime | No | Start of transaction time range (in ISO 8601 format, including), must be used in conjunction with `toTransactAt`, with a maximum time span of 100 days |
 | `toTransactAt` | datetime | No | End of transaction time frame (in ISO 8601 format, not included), must be used in conjunction with `fromTransactAt` |
@@ -68,13 +68,13 @@ List statements with cursor pagination. Filter by transaction type, currency, ba
 ## Response parameters
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `prevCursor` | string | Previous Cursor, first page is `null` |
 
-### StatementRecord Object
+### StatementRecord object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `id` | string | State unique identification |
 | `transactionType` | string | Transaction type (enumerate TransactionType) |
 | `status` | string | State status (StatementStatus enumeration) |
@@ -84,44 +84,44 @@ List statements with cursor pagination. Filter by transaction type, currency, ba
 | `netAmount` | Amount | Fee net amount after deduction |
 | `balanceAmount` | Amount | Post-trading account balances |
 | `balanceType` | string | Balance type (enumeration BalanceType) |
-| `feeItemType` | string | Feed item type, return only when `transactionType` is `CHARGE` |
+| `feeItemType` | string | Fee item type, returned only when `transactionType` is `CHARGE` |
 | `exchangeRate` | ExchangeRate | Exchange rate information, returned only on currency conversion |
 | `fundFlowDetail` | FundFlowDetail | Details of financial flows |
 | `transactedAt` | datetime | Transaction Time (in ISO 8601 format) |
 
-### Amount Object
+### Amount object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `currency` | string | Currency code (ISO-4217) |
 | `value` | integer | Amount value, MINOR CURRENcy unit (e.g. USD 100.00  value = 10000) |
 
-### ExchangeRate Object
+### ExchangeRate object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `sellCurrency` | string | Sell the currency. |
 | `buyCurrency` | string | Buying Currency |
 | `rate` | string | Exchange rate value |
 
-### FundFlowDetail Object
+### FundFlowDetail object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `payerInfo` | PayerInfo | Payer information |
 | `beneficiaryInfo` | BeneficiaryInfo | Beneficiary information |
 
-### PayerInfo Object
+### PayerInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | Payer name (disallergic) |
+| --- | --- | --- |
+| `name` | string | Payer name (masked) |
 
-### BeneficiaryInfo Object
+### BeneficiaryInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | beneficial name (disallergic) |
+| --- | --- | --- |
+| `name` | string | beneficiary name (masked) |
 
 ### Response example
 
@@ -155,8 +155,8 @@ List statements with cursor pagination. Filter by transaction type, currency, ba
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check `limit` range (1–100), authenticate date format and time span (~100 days) |
 | `PROCESS_FAIL` | F | Business processing failed, cannot be retested | Verify whether the vendor has the corresponding authority |

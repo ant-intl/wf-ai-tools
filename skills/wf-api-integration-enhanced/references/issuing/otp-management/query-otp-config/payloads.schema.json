@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Query OTP Config",
+  "title": "Query OTP config",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_otp_config.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -13,7 +13,7 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "otpApiNotifyPreference": {
           "type": "string",
@@ -21,7 +21,7 @@
             "ON",
             "OFF"
           ],
-          "description": "3DS OTP notification via API delivery: `ON` (received through API), `OFF` (not received through API)"
+          "description": "3DS OTP notification via API delivery: `ON` (received through API), `OFF` (not received through API)."
         }
       },
       "required": [

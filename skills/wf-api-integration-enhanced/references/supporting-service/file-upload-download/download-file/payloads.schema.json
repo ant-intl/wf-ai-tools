@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Download a File",
+  "title": "Download a file",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/download_a_file.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,7 +9,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique file identifier returned by Upload a File interface"
+          "description": "Unique file identifier returned by Upload a File interface."
         }
       },
       "required": [
@@ -21,29 +21,29 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`"
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
         },
         "id": {
           "type": "string",
-          "description": "Unique file identifier"
+          "description": "Unique file identifier."
         },
         "fileName": {
           "type": "string",
-          "description": "Original filename"
+          "description": "Original filename."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "File original upload time, ISO 8601 format"
+          "description": "File original upload time, ISO 8601 format."
         },
         "downloadUrl": {
           "type": "string",
-          "description": "Temporary download links, value period 1 hour. Returns only when `resultStatus` is `S`"
+          "description": "Temporary download links, value period 1 hour. Returns only when `resultStatus` is `S`."
         },
         "downloadUrlExpiresAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Download link exit time, ISO 8601 format. Returns only when `resultStatus` is `S`"
+          "description": "Download link exit time, ISO 8601 format. Returns only when `resultStatus` is `S`."
         }
       },
       "required": [

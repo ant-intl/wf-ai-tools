@@ -1,80 +1,80 @@
-# Step 5 .
+# Step 5 · Design the integration
 
-> Corresponds to Harness step `sys_analysis` (skill: wf-sys-analysis).
+> Corresponds to Developer Harness step `sys_analysis`.
 
-**Objective**: Identify key management options and access parameters (mechanical information only), analyse design documents in conjunction with interface documents and client engineering structure output systems.
-**Signing completed**: `<project-directory>/docs/wf-system-analysis.md` has been generated, and a structured summary has been produced during the dialogue.
+**Goal.** Select how the integration will load credentials and design it using the current API documentation and the target project's structure.
+**Completion criteria.** Create `<project-directory>/docs/wf-system-analysis.md` and present a structured summary to the customer.
 
-## The fact that Ben Step used
+## Inputs
 
-- ClientId, authentication method: progress file with `app overview` (no more questions from clients).
-- API Base URL: access to base information step (`worldfirst config get base_api_url --json`  account area corresponding gateway).
-- Integrated interface: `integratedInterfaces` (`url`, `requestMethod`, `funcName`) of `app overview`.
-- Project Directory and Environmental Report: Record of Project Settings Step.
+- Read the client ID and authentication method from the progress file and `app overview`.
+- Read the gateway URL from the application setup step, which uses `worldfirst config get base_api_url --json` and the account region.
+- Read the current APIs from `integratedInterfaces` in `app overview`. Use `url`, `requestMethod`, and `funcName`.
+- Read the project directory and environment report from the project setup step.
 
-The documents to be protected vary according to the means of authentication:
+Select the credentials and verification keys based on authentication mode.
 
-| Method of authentication | Certificate 1 (secret) | Certificate 2 |
-|---|---|---|
-| API_KEY | API-KEY (Request for accreditation) | Webhook Secret used for HMAC verification of notifications. |
-| RSA | Business private key (request signature) | WorldFirst Platform public key (non-secret but subject to tampering to verify response and notification signature) |
+| Authentication mode | Credential 1 | Credential or key 2 |
+| --- | --- | --- |
+| API key | API key for requests. | Webhook secret for HMAC verification. |
+| RSA | Merchant private key for request signing. | WorldFirst public key for response and webhook verification. Protect it from unauthorized replacement. |
 
-The two certificates use the same management formula. **It is strictly forbidden to ask for or collect the contents of the documents themselves**: The certificates do not appear in the serial files and the code generated, and this step only determines the storage and loading mechanism.
+Choose a loading mechanism for both values. Collect only configuration references and keep credential contents out of conversation, state files, and generated code.
 
-## Step 1: Select a key management scheme
+## Step 1 · Select a key management scheme
 
-A brief description of this step target and known ClientId, API Base URL, without reading the file, without engineering analysis. Then asking (specify that "documentation in the production system should not enter the code library, the code will only retain the access mechanism"):
+Summarize the known client ID and gateway URL. Ask how the deployment will supply credentials before reading project files or designing the integration.
 
-1. **Environmental Variable Injection**: Certificates injected through environmental variables suitable for containerization / K8s / cloud native deployment
-2. **External Profile**: The voucher is placed in the configuration file of the deployment directory, is infused by the carrier, does not enter Git, and applies to the service that the configuration file is mounted by the deployment environment
-3. **KMS Key Host**: The certificate is hosted in KMS, only keyId or classified references are stored in the configuration, when obtained, for teams with security compliance requirements.
-4. **Configure Centre**: The certificate is stored in encryption configurations for configuration centres such as Nacos / Apollo / Vault and is suitable for the team of existing configuration centres
+1. **Environment variables.** Use deployment-managed environment variables for containers, Kubernetes, or similar environments.
+2. **External configuration file.** Mount the file at deployment time and keep its contents outside Git.
+3. **Key or secret manager.** Use a managed provider and store only key IDs or secret references in application configuration.
+4. **Configuration service.** Use encrypted configuration from an existing service such as Nacos, Apollo, or Vault.
 
-## Step 2: Collect access parameters by programme (mechanical information only)
+## Step 2 · Collect configuration values for the selected approach
 
-Ask only the parameters of the selection. Each given default value, the client can use it directly. Clients may not be required to provide documentation.
+Collect only the configuration names or paths needed for the selected approach. Offer the defaults below.
 
-| Programme | Parameters | RSA Default value | API_KEY Default value |
-|---|---|---|---|
-| Environmental variables | Certificate 1 Variable / Certificate 2 Variable | `WF_PRIVATE_KEY` / `WF_WF_PUBLIC_KEY` | `WORLDFIRST_API_KEY` / `WORLDFIRST_WEBHOOK_SECRET` |
-| External Profile | Profile Path (Relative Deployment Directory) | `config/wf-credentials.properties` | `config/wf-credentials.properties` |
-| | Certificate 1 configuration item / voucher 2 configuration item | `wf.private-key` / `wf.wf-public-key` | `wf.api-key` / `wf.webhook-secret` |
+| Approach | Parameters | RSA defaults | API key defaults |
+| --- | --- | --- | --- |
+| Environment variables | Names of the first and second variables | `WF_PRIVATE_KEY` / `WF_WF_PUBLIC_KEY` | `WORLDFIRST_API_KEY` / `WORLDFIRST_WEBHOOK_SECRET` |
+| External configuration file | Path relative to the deployment directory | `config/wf-credentials.properties` | `config/wf-credentials.properties` |
+| | Names of the first and second configuration keys | `wf.private-key` / `wf.wf-public-key` | `wf.api-key` / `wf.webhook-secret` |
 
-**KMS or centre configuration** ：
+**Key management and configuration services**
 
-1. Integrator depth: 1) Generate complete integration code (incorporates corresponding SDK and complete acquisition logic) 2) Generate Provider bone + TODO (get logic completed by client).
-2. Ask the provider when selecting the full integration (KMS and the configuration centre only ask one):
-   - KMS: Aliun KMS / AWS KMS (Secrets Manager)/ Other KMS
-   - Configure Centre: Nacos / Apollo / HashiCorp Vault / Other Configuration Centre
-   - Selecting "other" clearly states: temporarily not supported to generate the full code for the provider, the coding phase will generate the Provider bone + TODO, requiring the client to complete the call for the document itself, and then collect the parameters in the skeleton mode.
-3. Parameters default:
+1. Ask how much to implement. Offer a complete integration with the provider SDK, or a provider skeleton whose retrieval logic the customer completes.
+2. For a complete integration, ask which provider the customer uses.
+   - Key management: Alibaba Cloud KMS, AWS Secrets Manager, or another provider.
+   - Configuration service: Nacos, Apollo, HashiCorp Vault, or another provider.
+   - For an unlisted provider, collect skeleton configuration and mark the provider-specific retrieval logic for implementation.
+3. Offer these defaults.
 
-| Provider | Parameters | RSA Default value | API_KEY Default value |
-|---|---|---|---|
-| Ali Yun KMS | Certificate 1 secretName / Certificate 2 secretName / regionId | `wf-private-key` / `wf-public-key` / `cn-hangzhou` | `wf-api-key` / `wf-webhook-secret` / `cn-hangzhou` |
-| AWS KMS | Certificate 1 Secret ID / Certificate 2 Secret ID / Region | `wf/private-key` / `wf/public-key` / `ap-southeast-1` | `wf/api-key` / `wf/webhook-secret` / `ap-southeast-1` |
-| Nacos | Certificate 1 dataId / Certificate 2 dataId / group | `wf.private-key` / `wf.public-key` / `DEFAULT_GROUP` | `wf.api-key` / `wf.webhook-secret` / `DEFAULT_GROUP` |
-| Apollo | Certificate 1 key / voucher 2 key / namespace | `wf.private-key` / `wf.public-key` / `application` | `wf.api-key` / `wf.webhook-secret` / `application` |
-| Vault | Document 1 secret path / voucher 2 secret path | `secret/wf/private-key` / `secret/wf/public-key` | `secret/wf/api-key` / `secret/wf/webhook-secret` |
-| Bones mode (KMS) | Certificate 1 / Certificate 2 Identification Profile Name | `wf.kms.private-key-id` / `wf.kms.wf-public-key-id` | `wf.kms.api-key-id` / `wf.kms.webhook-secret-id` |
-| Bones mode (configuration centre) | voucher 1 / voucher 2 configuration entry | `wf.private-key` / `wf.public-key` | `wf.api-key` / `wf.webhook-secret` |
+| Provider | Parameters | RSA defaults | API key defaults |
+| --- | --- | --- | --- |
+| Alibaba Cloud KMS | First and second `secretName` values and `regionId` | `wf-private-key` / `wf-public-key` / `cn-hangzhou` | `wf-api-key` / `wf-webhook-secret` / `cn-hangzhou` |
+| AWS Secrets Manager | First and second secret IDs and region | `wf/private-key` / `wf/public-key` / `ap-southeast-1` | `wf/api-key` / `wf/webhook-secret` / `ap-southeast-1` |
+| Nacos | First and second `dataId` values and group | `wf.private-key` / `wf.public-key` / `DEFAULT_GROUP` | `wf.api-key` / `wf.webhook-secret` / `DEFAULT_GROUP` |
+| Apollo | First and second keys and namespace | `wf.private-key` / `wf.public-key` / `application` | `wf.api-key` / `wf.webhook-secret` / `application` |
+| Vault | First and second secret paths | `secret/wf/private-key` / `secret/wf/public-key` | `secret/wf/api-key` / `secret/wf/webhook-secret` |
+| Key management skeleton | Configuration keys for the first and second references | `wf.kms.private-key-id` / `wf.kms.wf-public-key-id` | `wf.kms.api-key-id` / `wf.kms.webhook-secret-id` |
+| Configuration service skeleton | Configuration keys for the first and second values | `wf.private-key` / `wf.public-key` | `wf.api-key` / `wf.webhook-secret` |
 
-Write progress file `integration.keyManagement` (programme, depth, provider, parameter name) after parameter confirmation.
+After confirmation, record the approach, implementation depth, provider, and parameter names under `integration.keyManagement`.
 
-## Step 3: Analysis and generation of the division documents
+## Step 3 · Write the system design document
 
-1. Press [06-coding "Interface Definition Get"](06-coding.md#fetch-api-definitions) to get a line document (`.md`) for each integrated interface, interface field, parameter, error code using the line document as the sole authoritative source, cannot be invented by memory... and to obtain authentication and Webhook common documents. When the document is not accessible, inform the client that the latest interface definition is not available and stop.
-2. Analyze WorldFirst integrated entry points (in which module/ package, how to access existing configurations and HTTP capabilities) in conjunction with the code structure of the project directory.
-3. Inform the client that the folder will be written to `docs/wf-system-analysis.md` (does not exist to create first. Query overwrite if the file already exists or update it on a raw content basis), the document contains:
-   1. **Integrated architecture**: Apply the call links of the WorldFirst gateway, and the Webhook callback link.
-   2. **Integrated Interface List**: List endpoint, method, business use linked to online documents.
-   3. **Configure Parameters**: Client ID, API Base URL (list actual values), sandbox and the way the production sub-environment is configured.
-   4. **Authentication and key management scheme** (Independent chapter): Recording authentication, selection of options, integration depth, proofs in service providers and codes plus mouths. Access parameters only write variable names, configuration item names, meta-information such as keyId. **The content of the certificate is strictly forbidden.**. RSA platform public key update deployment configurations. API_KEY Webhook Seecret rotation overlap period compatible `signature` with `previousSignature`. Certificates cannot enter Git, database and log.
-   5. **Request authentication and signature design** ：
-      - API_KEY: Request head `Authorization: Bearer <API-KEY>`, do not send `Client-Id`, `Request-Time`, `Signature`. Only go HTTPS.
-      - RSA: Request for permission to use SHA256with RSA signature (signature, `Signature` head format), respond to mandatory the signature, signature treatment filed.
-   6. **Webhook Receiving Peer Design**. Verify the signature using the original request body. For API_KEY, use HMAC-SHA256 and check the allowed time difference for `request-time`. For RSA, verify with the platform public key. Deduplicate by event `id`. After processing, send HTTP 200 with `{"result":{"resultStatus":"S","resultCode":"SUCCESS","resultMessage":"success"}}`. In a RSA integration, sign the acknowledgment as documented. Follow the retry policy in the current online documentation.
-   7. **Anomalous treatment and retesting strategy**. Use a unique `requestId` for idempotent writes. Describe handling for `REPEAT_REQ_INCONSISTENT` and `REPEAT_REQUEST`, as well as timeout and retry configuration. If the result is unknown, query it before taking further action and retain the original `requestId`.
-   8. **Connect with description**: sandbox mode of communication (transmit `worldfirst listen` Webhook to local, if necessary).
-4. Output the structured summary of the document in the dialogue (Markdown).
-5. This node `DONE`: Write `integration.sysAnalysisDoc`, asking if code is entered.
+1. Follow [Fetch API definitions](06-coding.md#fetch-api-definitions) to retrieve the current endpoint, parameter, error, authentication, and webhook documentation. If an authoritative definition cannot be retrieved, report which one is unavailable and stop.
+2. Identify the modules and packages where WorldFirst calls and callbacks belong. Reuse the project's configuration and HTTP conventions.
+3. Tell the customer that the design will be saved to `docs/wf-system-analysis.md`. If the file exists, update it in place or confirm before replacing it.
+   1. **Architecture.** Describe the application's calls to the WorldFirst gateway and its webhook entry point.
+   2. **Endpoint inventory.** Record each method, path, business purpose, and documentation link.
+   3. **Configuration.** Record the client ID, gateway URL, and separate sandbox and production configuration.
+   4. **Authentication and credential management.** Document the chosen mode, provider, integration depth, and configuration references such as variable names and key IDs. Describe how to update the WorldFirst public key for RSA or accept both `signature` and `previousSignature` during webhook secret rotation for API key applications. Keep credential contents outside source control, state, and logs.
+   5. **Request authentication and response verification.**
+      - API key: Send `Authorization: Bearer <API-KEY>` over HTTPS. Omit `Client-Id`, `Request-Time`, and `Signature`.
+      - RSA: Sign requests with SHA256withRSA, format the `Signature` header as documented, and verify responses before using their contents.
+   6. **Webhook handling.** Verify the original request body. For API key applications, use HMAC-SHA-256 and check the allowed time difference for `request-time`. For RSA applications, verify with the WorldFirst public key. Deduplicate by event `id`, then return HTTP 200 with `{"result":{"resultStatus":"S","resultCode":"SUCCESS","resultMessage":"success"}}` after processing. Sign the acknowledgment for RSA applications and apply the documented retry policy.
+   7. **Error handling and retries.** Use a unique `requestId` for each idempotent write. Document `REPEAT_REQ_INCONSISTENT`, `REPEAT_REQUEST`, timeouts, and retries. When the outcome is unknown, query it before proceeding and retain the original `requestId`.
+   8. **Sandbox testing.** Describe the test setup and use `worldfirst listen` to receive webhook notifications locally when needed.
+4. Present a Markdown summary of the design.
+5. Mark this step `DONE`, record `integration.sysAnalysisDoc`, and ask whether to proceed to implementation.

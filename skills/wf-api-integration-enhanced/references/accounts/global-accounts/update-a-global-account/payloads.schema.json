@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Update a Global Account",
+  "title": "Update a global account",
   "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/update_a_global_account.md",
   "$ref": "#/$defs/request",
   "$defs": {
@@ -9,11 +9,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique ID for account to update"
+          "description": "Unique ID for account to update."
         },
         "nickName": {
           "type": "string",
-          "description": "New user custom account label, not displayed on bank status"
+          "description": "New user custom account label, not displayed on bank status."
         }
       },
       "required": [
@@ -26,47 +26,47 @@
       "properties": {
         "result": {
           "$ref": "../../../common/payloads.schema.json#/$defs/Result",
-          "description": "API Call result"
+          "description": "API result."
         },
         "id": {
           "type": "string",
-          "description": "Account unique identification"
+          "description": "Account unique identification."
         },
         "accountName": {
           "type": "string",
-          "description": "Legal name of the account holder"
+          "description": "Legal name of the account holder."
         },
         "nickName": {
           "type": "string",
-          "description": "Updated Account Label"
+          "description": "Updated Account Label."
         },
         "accountType": {
           "type": "string",
-          "description": "Account type"
+          "description": "Account type."
         },
         "status": {
           "type": "string",
-          "description": "Account"
+          "description": "Account."
         },
         "closeReason": {
           "type": "string",
-          "description": "Reason for closing (returned on `CLOSED` time)"
+          "description": "Reason for closing (returned on `CLOSED` time)."
         },
         "failureReason": {
           "type": "string",
-          "description": "Reason for failure to open account (returned at `FAILED` time)"
+          "description": "Reason for failure to open account (returned at `FAILED` time)."
         },
         "accountNumber": {
           "type": "string",
-          "description": "Bank account number"
+          "description": "Bank account number."
         },
         "iban": {
           "type": "string",
-          "description": "International bank account number"
+          "description": "International bank account number."
         },
         "swiftCode": {
           "type": "string",
-          "description": "SWIFT/BIC Code"
+          "description": "SWIFT/BIC Code."
         },
         "institution": {
           "type": "object",
@@ -84,7 +84,7 @@
               "type": "string"
             }
           },
-          "description": "Information on banking institutions"
+          "description": "Bank information."
         },
         "requiredFeatures": {
           "type": "array",
@@ -99,7 +99,7 @@
               }
             }
           },
-          "description": "Capacity to receive applications"
+          "description": "Capacity to receive applications."
         },
         "supportedFeatures": {
           "type": "array",
@@ -135,12 +135,12 @@
               }
             }
           },
-          "description": "Established collection capacity"
+          "description": "Established collection capacity."
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Account creation time (ISO 8601)"
+          "description": "Account creation time (ISO 8601)."
         }
       },
       "required": [

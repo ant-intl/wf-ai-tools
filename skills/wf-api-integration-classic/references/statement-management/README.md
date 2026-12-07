@@ -1,15 +1,15 @@
-# State Management Module
+# Account statements
 
 ## Official documentation
 
-- [WorldFirst Developer Document - Statement](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/statement)
+- [WorldFirst documentation - Statement](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/statement)
 - [inquiryStatementList](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_list) | [inquiryStatementDetail](https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/inquiry_statement_detail)
 
 ## Endpoints
 
 | Endpoint | Directory | Description |
-|------|------|------|
-| Query State Water Flows | `inquiry-statement-list/` | Queries by page WF account transactions streaming |
+| --- | --- | --- |
+| Query State Water Flows | `inquiry-statement-list/` | Queries by page WorldFirst account transactions streaming |
 | Query State Details | `inquiry-statement-detail/` | Query details of the specified stateflow |
 
 ## Typical call process

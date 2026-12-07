@@ -1,4 +1,4 @@
-# Create a Settlement integration guide
+# Create a settlement
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -17,20 +17,20 @@ Execute an FX settlement. For `SPOT`, supply a valid `quoteId` from the Quote AP
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2026-04-02T04:09:30+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
-### Beneficiary Object
+### Beneficiary object
 
 | Field | Type | Required | Description |
-|-------|------|---------|-------------|
-| `beneficiaryId` | string | Conditional | beneficial unique identifier, required when `accountType` is BANK_ACCOUNT |
-| `accountType` | string | Yes | Payee account type, support `BANK_ACCOUNT` (to be filled when providing beneficial) |
+| --- | --- | --- | --- |
+| `beneficiaryId` | string | Conditional | beneficiary unique identifier, required when `accountType` is BANK_ACCOUNT |
+| `accountType` | string | Yes | Payee account type, support `BANK_ACCOUNT` (to be filled when providing beneficiary) |
 
 ### Example of request (SPOT settlement)
 
@@ -57,13 +57,13 @@ Execute an FX settlement. For `SPOT`, supply a valid `quoteId` from the Quote AP
 
 ## Response parameters
 
-### SettlementQuote Object
+### SettlementQuote object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| --- | --- | --- |
 | `quoteId` | string | Quote Unique Identifier |
 | `currencyPair` | string | Currency pair, ISO 4217 format (e.g. USD/HKD) |
-| `clientRate` | decimal | Client exthange rate, up to 8-bit decimal |
+| `clientRate` | decimal | Client exchange rate, up to up to eight decimal places |
 | `effectiveAt` | datetime | Quote Entry into Force Time (in ISO 8601 format) |
 | `expiresAt` | datetime | Quote interpretation time (in ISO 8601 format) |
 
@@ -100,19 +100,19 @@ Execute an FX settlement. For `SPOT`, supply a valid `quoteId` from the Quote AP
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Create successful | — |
 | `UNKNOWN_EXCEPTION` | U | Unknown error | Contact WorldFirst Technical support |
 | `PROCESS_FAIL` | F | Process Failed | Try again after a short delay, contact support if the problem continues |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Check if all required parameters are available and formatted correctly |
 | `USER_NOT_EXIST` | F | User does not exist | Validate API certificates and business accounts |
-| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure API Key has FX clearance |
+| `AUTHORIZATION_NOT_EXIST` | F | Delegation does not exist | Ensure API key has FX clearance |
 | `FX_SETTLEMENT_DATE_NOT_SUPPORTED` | F | Settlement date not supported | Select the valid settlement date within the range of support |
 | `FX_QUOTE_EXPIRED` | F | Quote Expired | Obtain a fresh quote, then retry the settlement request. |
 | `FX_SETTLEMENT_INCONSISTENT_WITH_DEAL_ORDER` | F | Settlement details are not consistent with transaction order | Confirmation of sales/purchases and currency consistency with transactions |
 | `FX_SETTLEMENT_METHOD_NOT_SUPPORTED` | F | Settlement not supported | Identification of settlement types and parameters |
-| `FX_SETTLEMENT_BENEFICIARY_NOT_EXISTED` | F | Beneficiary does not exist | Validate beneficial ID and account type |
+| `FX_SETTLEMENT_BENEFICIARY_NOT_EXISTED` | F | Beneficiary does not exist | Validate beneficiary ID and account type |
 | `FX_SETTLEMENT_AMOUNT_EXCEED_DEAL_AMOUNT` | F | Settlement in excess of transaction amount | Reduction in settlement to the balance of the transaction |
 
 ## Integration

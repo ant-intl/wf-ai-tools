@@ -1,9 +1,13 @@
 ---
 name: wf-api-integration-classic
-description: Integrate or look up WorldFirst Classic HTTPS APIs (/amsin/api/v1/business/) in any language. Provides endpoint documentation, JSON Schema, and RSA256 signing, response verification, and webhook acknowledgment guidance for transfers, payouts, beneficiaries, accounts, statements, and trade orders. Use the language requested by the user or infer it from the target project.
+description: >-
+  Look up or integrate with WorldFirst Classic HTTPS APIs (/amsin/api/v1/business/) in any language.
+  Find endpoint guides and JSON Schema for transfers, payouts, beneficiaries, accounts, statements,
+  and trade orders. Follow the RSA256 request signing, response verification, and webhook
+  acknowledgment guidance. Use the requested language or infer it from the target project.
 ---
 
-# WorldFirst Classic API Skill
+# WorldFirst Classic API integration
 
 Integrate with the WorldFirst Classic API over HTTPS for transfers, payouts, beneficiary management, account management, statement queries, and trade order management. Classic endpoints use `/amsin/api/v1/business/`. For endpoints under `/api/open/v1/`, use `wf-api-integration-enhanced`.
 

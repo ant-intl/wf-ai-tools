@@ -1,9 +1,9 @@
-# TradeOrder Field Reference
+# TradeOrder field reference
 
-## TradeOrder — Full Field List
+## TradeOrder — full field list
 
 | Field | Type | Scene | Required | Notes |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | referenceOrderNo | String | Both | YES | Max 64; B2B: >3 chars, no 4 consecutive repeats |
 | paymentTime | DateTime | Both | YES | ISO8601, ≤ API call time |
 | transAmount | Amount | Both | YES | B2C: buyer payment; B2B: expected association amount |
@@ -26,22 +26,22 @@
 ## Amount
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | currency | String | YES | ISO-4217, max 3 chars |
 | value | String | YES | Smallest currency unit, max 16 chars |
 
 ## Merchant (B2C)
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | store.storeShopUrl | String | YES | Max 64 chars |
-| merchantId | String | NO | WF-assigned merchant ID |
+| merchantId | String | NO | WorldFirst-assigned merchant ID |
 
-## Customer / Seller (B2C)
+## Customer / seller (B2C)
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
-| customerId | String | YES | WF-assigned user ID, max 64 chars |
+| --- | --- | --- | --- |
+| customerId | String | YES | WorldFirst-assigned user ID, max 64 chars |
 | referenceCustomerId | String | YES | Integrator-assigned user ID, max 64 chars |
 | customerCompanyName | String | NO | Max 256 chars |
 | certificateList[].certificateNo | String | NO | Business license number, max 128 chars |
@@ -52,7 +52,7 @@
 At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | referenceBuyerId | String | CONDITIONAL | Max 64 chars |
 | buyerName.firstName | String | NO | Max 32 chars |
 | buyerName.middleName | String | NO | Max 32 chars |
@@ -65,10 +65,10 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 ## Goods
 
 | Field | Type | Scene | Required | Notes |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | goodsName | String | Both | YES | Max 256 chars |
 | goodsCategory | String | B2C | YES | Max 256 chars |
-| goodsQuantity | String | Both | YES | |
+| goodsQuantity | String | Both | YES |  |
 | goodsUnit | String | B2B | YES | Unit of measurement |
 | goodsCnName | String | B2B | YES | Chinese name |
 | storeUrl | String | B2B | YES | Max not specified |
@@ -76,7 +76,7 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 ## Shipping
 
 | Field | Type | Scene | Required | Condition |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | isShipped | String | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y. `Y`/`N` |
 | isDeclared | String | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y + isShipped=Y. `Y`/`N` |
 | isNewBuyer | String | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y + isShipped=N. `Y`/`N` |
@@ -91,7 +91,7 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 | declarationInfos | List\<DeclarationInfo\> | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y + isShipped=Y + isDeclared=Y |
 | declarationInfos[].declarationOrderReferenceNo | String | B2B | YES | Max 100 chars |
 | declarationInfos[].supervisionMethod | String | B2B | YES | `9810`/`9710`/`0110` |
-| declarationInfos[].customsDeclarationAttachmentList | List\<AttachmentInfo\> | B2B | YES | |
+| declarationInfos[].customsDeclarationAttachmentList | List\<AttachmentInfo\> | B2B | YES |  |
 | expectedShippingDate | String | B2B | CONDITIONAL | 13-digit timestamp. Required when B2B + isUsedForExchange=Y + isShipped=N |
 | inquiryChatRecordAttachmentList | List\<AttachmentInfo\> | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y + isShipped=N + isNewBuyer=Y |
 | logisticsChatRecordAttachmentList | List\<AttachmentInfo\> | B2B | CONDITIONAL | Required when B2B + isUsedForExchange=Y + isShipped=N + isNewBuyer=Y |
@@ -99,7 +99,7 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 ## Address (B2C shippingAddress)
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | region | String | YES | ISO-3166 2-letter code, max 2 chars |
 | state | String | NO | Max 8 chars |
 | city | String | NO | Max 32 chars |
@@ -110,14 +110,14 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 ## AttachmentInfo
 
 | Field | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | fileName | String | YES | Original filename, e.g. `file.pdf`, max 64 chars |
 | fileKey | String | YES | File key from upload API, max 128 chars |
 
 ## BizContractInfo (B2B)
 
 | Field | Type | Required | Condition |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | buyerEnName | String | CONDITIONAL | Required when tradeType=GOODS, max 100 chars |
 | tradeCountry | String | CONDITIONAL | Required when tradeType=GOODS, ISO-3166 2-letter. BY/RU not supported |
 | deliverCountry | String | CONDITIONAL | Required when tradeType=GOODS, ISO-3166 2-letter. BY/RU not supported |
@@ -125,10 +125,10 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 | otherAttachmentList | List\<AttachmentInfo\> | YES (B2B) | Required for B2B |
 | attachmentDesc | String | YES (B2B) | Required for B2B, max 200 chars |
 
-## TradeOrderResult (Response — PAY_INTO_CHINA)
+## TradeOrderResult (response — PAY_INTO_CHINA)
 
 | Field | Type | Required | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | referenceOrderNo | String | YES | Transaction order number, max 64 chars |
 | orderStatus | String | YES | Transactions order status: `REJECT` / `AVAILABLE` / `ACCEPT` / `PARTIAL_DECLARED` |
 | orderType | String | CONDITIONAL | Order type: `LOAN` / `REFUND`, must be filled in PAY_INTO_CHINA |
@@ -137,7 +137,7 @@ At least one of `referenceBuyerId`, `buyerName`, `buyerEmail` must be provided.
 | tradeAmount | Amount | NO | Amount of trade |
 | remainAmount | Amount | NO | Available amount of FX transaction accumulated by uploading this transaction sheet |
 
-## Unsupported Countries
+## Unsupported countries
 
 Do not submit orders where `tradeCountry` or `deliverCountry` is:
 - `BY` (Belarus)

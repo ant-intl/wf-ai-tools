@@ -1,131 +1,131 @@
-# Worldfirst CLI use engagement and command to speed it up.
+# WorldFirst CLI reference
 
-## Call the deal.
+## CLI command conventions
 
-- All commands are added `--json`, parsing the stdout unified envelope: successful as `{"ok":true,"data":...}`, failed as `{"ok":false,"error":{"code":"...","message":"..."}}`. Press `error.code` for decision, do not match the message file. Process prompting takes, does not affect the resolution.
-- Apply level commands to specify each active application:
-  - Most commands are used `--app-id <ClientId>`.
-  - `acceptance` Series use `--client-id <ClientId>`.
-  - `webhooks delete` Without these two parameters, use the environmental variable that only works for this command: `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete ...` (PowerShell: first `$env:WF_CLIENT_ID='<ClientId>'`, execute `Remove-Item Env:WF_CLIENT_ID`).
-- Do not execute `worldfirst app use`: It rewrites the global application selected in the customer terminal. Ben skill is always visible ID.
-- Do not send `--base-url`: service addresses are centrally managed by the CLI configuration, and entry will be rewritten on a permanent basis.
-- `app overview`, `app catalog`, `webhooks events`, `acceptance cases` output is long, full at once, not cut with `head`/ `tail`.
-- Call direct to the template of this document. Check `worldfirst <Command> --help` only when reporting `unknown command` / `unknown flag` (Variations in CLI version) and recommend customer upgrade CLI.
-- The permanent command (`listen`, `logs tail`) will run up to Ctrl+C, and do not block dialogue at the front: request the client to run at a separate terminal. Hosts can also run backstage while supporting the backstage task.
+- Pass `--json` to each automated command. Parse stdout as `{"ok":true,"data":...}` on success or `{"ok":false,"error":{"code":"...","message":"..."}}` on failure. Use `error.code` to select the next action. Progress messages do not affect the JSON result.
+- Specify the application for every application-scoped command.
+  - Most commands use `--app-id <ClientId>`.
+  - `acceptance` commands use `--client-id <ClientId>`.
+  - `webhooks delete` accepts neither flag. Scope the command with `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete ...`. In PowerShell, set `$env:WF_CLIENT_ID='<ClientId>'` before running the command, then clear it with `Remove-Item Env:WF_CLIENT_ID`.
+- Specify the application ID explicitly. Avoid `worldfirst app use`, which changes the customer's globally selected application.
+- Omit `--base-url`. The CLI manages service addresses centrally, and passing this flag permanently changes its configuration.
+- Read the full output of `app overview`, `app catalog`, `webhooks events`, and `acceptance cases`. Avoid truncating JSON with `head` or `tail`.
+- Use the command forms in this reference. For `unknown command` or `unknown flag`, check `worldfirst <Command> --help` and recommend upgrading the CLI if the installed version lacks the command or flag.
+- Run long-lived commands such as `listen` and `logs tail` in a separate terminal or as a background task if the host supports it. These commands continue until interrupted with Ctrl+C.
 - Prefer the file argument (`--key-file`) for a multiline PEM public key. For commands without a file argument (`--public-key`), use `"$(cat public_key.pem)"` in bash/zsh and `(Get-Content -Raw .\public_key.pem)` in PowerShell.
-- Time parameters (e.g. `logs api --start`) with RFC3339 UTC time (e.g. `2026-11-19T08:00:00Z`) or milliseconds.
+- Use RFC 3339 timestamps in UTC, such as `2026-11-19T08:00:00Z`, or milliseconds for time parameters such as `logs api --start`.
 
 ## Prerequisite checks (run at the start of each session)
 
-1. `worldfirst --version`: When the command does not exist, inform the client that it needs to install the installation instructions provided by the worldfirst CLI (press WorldFirstDevelop Center, support macOS and Windows), reopen the terminal when it is installed and continue. Do not guess the download address.
-2. `worldfirst whoami --json`：
-   - `data.authenticated=true`: Login, continue ... `data.expired=true` CLI will automatically update the document, without processing it.
+1. Run `worldfirst --version`. If the command is unavailable, direct the customer to the WorldFirst Developer Center installation instructions for macOS or Windows. Resume when the customer has installed the CLI and reopened the terminal. Use the Developer Center as the source for installation URLs.
+2. Run `worldfirst whoami --json` and check the authentication state.
+   - If `data.authenticated=true`, continue. The CLI refreshes expired credentials automatically when `data.expired=true`.
    - `data.authenticated=false`. Ask the customer to run `worldfirst login` in their own terminal and complete device authorization in the browser. Without a browser, they can run `worldfirst login --no-browser` and open the displayed link manually. After the customer confirms, run `worldfirst whoami --verify --json` to verify. Running `login` in this conversation would block until browser authorization completes.
-3. Execute `worldfirst whoami --verify --json`, read `data.region` and `data.server_biz_certification_level` when the account area or KYB authentication level is required.
+3. Run `worldfirst whoami --verify --json` when you need the account region or know-your-business (KYB) verification level. Read `data.region` and `data.server_biz_certification_level`.
 
 ## Handle error codes
 
-| Error | Meaning | Processing |
-|---|---|---|
-| `AUTH_REQUIRED` / `AUTH_EXPIRED` | No login / document expired and could not be refreshed | Ask the client to execute `worldfirst login` Retry |
-| `SCOPE_REQUIRED` | Developer Center permissions missing | Ask client to execute `worldfirst login --reauth`, check the required permissions on the authorized page |
-| `AUTH_DENIED` / `AUTH_PENDING_TIMEOUT` | Client denied permission / waiting for authorization timeout | Re-execution of client `worldfirst login` |
-| Message Ham `CLI_APP_NOT_GRANTED` | The application is not authorized to login to the current CLI | Ask client to execute `worldfirst login --reauth`, tick the application on the authorized page |
-| Message contains `not synchronized` or `run worldfirst login` | Local application directory is not synchronized (e.g. application just created or just online) | `whoami` Show login, direct execution of `worldfirst login --json` silent sync (the session is valid without a browser) and try again. Otherwise, ask the client to log in. |
-| `APP_REQUIRED` / `APP_MISMATCH` / `CONTEXT_MISMATCH` | No application / multiple application specified ID conflict | Confirms that the visual transfer is correct ClientId. Checks if the client environment variable `WF_CLIENT_ID` conflicts with parameters |
-| `NEED_CONFIRMATION` | Writing operation missing `--consent` / `--yes` | We'll get the client's express consent, then we'll try again with the corresponding parameters. |
-| `WRITE_FORBIDDEN` | Write-offs performed for production applications or `trigger` | Change Sandbox ClientId, or change the command specified in the implementation consultation step |
-| `NETWORK_ERROR` | The Internet is out of reach. | Remind the client to check the network or proxy to try again, and do not try again on a continuous basis |
-| `API_ERROR` | Service-end business error | Read cause and error code in message, explain to client, and use failed branch of stamp file |
-| `INVALID_INPUT` | Invalid parameters | Amended parameter. Check the command when uncertain `--help` |
-| `INVALID_RESPONSE` / `INTERNAL_ERROR` | Unexpected response / Internal error | If so, it is recommended that it be repeated or upgraded at a later stage CLI |
+| Error | Meaning | Action |
+| --- | --- | --- |
+| `AUTH_REQUIRED` / `AUTH_EXPIRED` | The customer is signed out, or the session expired and could not be refreshed | Ask the customer to run `worldfirst login`, then retry |
+| `SCOPE_REQUIRED` | The session lacks the required Developer Center permissions | Ask the customer to run `worldfirst login --reauth` and grant the required permissions |
+| `AUTH_DENIED` / `AUTH_PENDING_TIMEOUT` | Authorization was declined or timed out | Ask the customer to run `worldfirst login` again |
+| Message contains `CLI_APP_NOT_GRANTED` | The current CLI session does not have access to the application | Ask the customer to run `worldfirst login --reauth` and select the application on the authorization page |
+| Message contains `not synchronized` or `run worldfirst login` | The local application list is out of date | If `whoami` shows an active session, run `worldfirst login --json` to sync without opening a browser, then retry. Otherwise, ask the customer to sign in |
+| `APP_REQUIRED` / `APP_MISMATCH` / `CONTEXT_MISMATCH` | The application ID is missing or conflicts with another selection | Verify the explicit ClientId and check for a conflicting `WF_CLIENT_ID` |
+| `NEED_CONFIRMATION` | A write operation requires `--consent` or `--yes` | Obtain explicit customer consent before retrying with the appropriate flag |
+| `WRITE_FORBIDDEN` | The write or `trigger` operation is unavailable for production applications | Use a sandbox ClientId or the command specified in the applicable pipeline step |
+| `NETWORK_ERROR` | The CLI could not reach the service | Ask the customer to check their network or proxy before retrying |
+| `API_ERROR` | The service returned a business error | Read the message and error code, explain the cause to the customer, and follow the failure procedure for the current step |
+| `INVALID_INPUT` | The input is invalid | Correct the input. Check `--help` if the accepted syntax is unclear |
+| `INVALID_RESPONSE` / `INTERNAL_ERROR` | The CLI received an unexpected response or encountered an internal error | Retry later or recommend upgrading the CLI |
 
-No failure can be treated as a success, nor can it continue with memories or presumed data.
+Treat a failed call as unresolved. Resume the step when you have verified results.
 
-## Command to check.
+## Preflight checklist
 
-### Account number, protocol and area
+### Account, agreement, and region
 
-| Use | Command | Key Return |
-|---|---|---|
-| Login status | `worldfirst whoami --json` | `authenticated`、`expired` |
-| Serviceend Validation, Area, KYB Level | `worldfirst whoami --verify --json` | `region`、`server_biz_certification_level` |
-| Signing of the agreement, status | `worldfirst contract status --json` | `signed` |
-| Protocol version linked to text | `worldfirst contract config --json` | `agreementVersion`、`apiProtocolUrl` |
-| Signature of agreement (subject to consent) | `worldfirst contract sign --consent --json` | `signed`、`alreadySigned` |
-| Business gateway address | `worldfirst config get base_api_url --json` | `value` (set by account area at login) |
+| Purpose | Command | Key result |
+| --- | --- | --- |
+| Login status | `worldfirst whoami --json` | `authenticated`, `expired` |
+| Server verification, account region, and KYB level | `worldfirst whoami --verify --json` | `region`, `server_biz_certification_level` |
+| Agreement signature status | `worldfirst contract status --json` | `signed` |
+| Agreement version and document URL | `worldfirst contract config --json` | `agreementVersion`, `apiProtocolUrl` |
+| Sign the agreement (consent required) | `worldfirst contract sign --consent --json` | `signed`, `alreadySigned` |
+| API gateway address | `worldfirst config get base_api_url --json` | `value` (set from the account region at sign-in) |
 
-### Apply
+### Applications
 
-| Use | Command | Key Return |
-|---|---|---|
-| Aggregable interface directory | `worldfirst app catalog --json` | `categoryList[].moduleList[].interfaceList[]`：`interfaceId`、`funcName`、`requestMethod`、`url`、`docUrl`、`integrated` |
-| Apply List | `worldfirst app list --page-size 50 --json` | `dataList[]`：`appId`、`name`、`state`、`appVersion`、`authMethod` |
-| The application authorized for the current CLI login | `worldfirst app granted --json` | `granted_app_ids` (may not have `SANDBOX_` prefix, take it off both sides of the equation) |
+| Purpose | Command | Key result |
+| --- | --- | --- |
+| Available APIs | `worldfirst app catalog --json` | `categoryList[].moduleList[].interfaceList[]` fields include `interfaceId`, `funcName`, `requestMethod`, `url`, `docUrl`, and `integrated` |
+| List applications | `worldfirst app list --page-size 50 --json` | `dataList[]` fields include `appId`, `name`, `state`, `appVersion`, and `authMethod` |
+| Applications granted to the current CLI session | `worldfirst app granted --json` | `granted_app_ids` (ignore the `SANDBOX_` prefix on either side when comparing IDs) |
 | Create application (subject to consent) | `worldfirst app create --name "<app-name>" --interface-ids <id1,id2> --auth-method <API_KEY\|RSA> --consent --json` | `appId` (`SANDBOX_` prefix), `authMethod` |
-| Application Overview (dealled) | `worldfirst app overview --app-id <ClientId> --json` | `appInfo` (`name`, `state`, `appVersion`, `authMethod`, `publicKeyInfoList`, `keyUsage` and `ipWhiteList` of `apiKeyInfos`), `integratedInterfaces[]`, `webhookConfigs[]` |
-| Apply Details | `worldfirst app detail --app-id <ClientId> --json` | `state`、`authMethod`、`publicKeyInfoList` |
-| Full replacement integrated interface (subject to consent) | `worldfirst app update-interfaces --app-id <ClientId> --interface-ids <all-interface-ids> --json` | — |
+| Application overview | `worldfirst app overview --app-id <ClientId> --json` | `appInfo` (`name`, `state`, `appVersion`, `authMethod`, `publicKeyInfoList`, `keyUsage` and `ipWhiteList` of `apiKeyInfos`), `integratedInterfaces[]`, `webhookConfigs[]` |
+| Application details | `worldfirst app detail --app-id <ClientId> --json` | `state`, `authMethod`, `publicKeyInfoList` |
+| Replace the integrated APIs (consent required) | `worldfirst app update-interfaces --app-id <ClientId> --interface-ids <all-interface-ids> --json` | — |
 
-### Webhook
+### Webhooks
 
-| Use | Command | Key Return |
-|---|---|---|
-| Subscriptionable event directory | `worldfirst webhooks events --app-id <ClientId> [--config-id <config-id>] --json` | `[].moduleName`, `[].webhookList[]`: `funcName` (event code), `interfaceId` (event ID), `recommended`, `occupied`, `selected` |
-| Subscription Configuration List | `worldfirst webhooks list --app-id <ClientId> --json` | `list[]`：`id`、`name`、`url`、`eventCount` |
-| New Subscriptions (Approved) | `worldfirst webhooks subscribe --app-id <ClientId> --name "<name>" --url <URL> --webhook-id <event-ids> --json` | `config.id` |
-| Modify Subscriptions (Need to agree) | `worldfirst webhooks subscribe --app-id <ClientId> --config-id <config-id> [--name "<new-name>"] [--url <new-URL>] [--webhook-id <all-event-ids>] --json` | Update only the field transfer. Pass `--webhook-id`, the full replacement event |
-| Delete Subscriptions (subject to consent) | `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete --id <config-id> --yes --json` | `deleted` |
+| Purpose | Command | Key result |
+| --- | --- | --- |
+| Available webhook events | `worldfirst webhooks events --app-id <ClientId> [--config-id <config-id>] --json` | `[].moduleName`, `[].webhookList[]`: `funcName` (event code), `interfaceId` (event ID), `recommended`, `occupied`, `selected` |
+| List subscriptions | `worldfirst webhooks list --app-id <ClientId> --json` | `list[]`: `id`, `name`, `url`, `eventCount` |
+| Create a subscription (consent required) | `worldfirst webhooks subscribe --app-id <ClientId> --name "<name>" --url <URL> --webhook-id <event-ids> --json` | `config.id` |
+| Update a subscription (consent required) | `worldfirst webhooks subscribe --app-id <ClientId> --config-id <config-id> [--name "<new-name>"] [--url <new-URL>] [--webhook-id <all-event-ids>] --json` | Only supplied fields change. Passing `--webhook-id` replaces the full set of events |
+| Delete a subscription (consent required) | `WF_CLIENT_ID=<ClientId> worldfirst webhooks delete --id <config-id> --yes --json` | `deleted` |
 
-### Security Settings
+### Security settings
 
-| Use | Command |
-|---|---|
-| Set up sandbox IP white list (API_KEY, fully replaced, subject to consent) | `worldfirst app set-ip-whitelist --app-id <ClientId> --ip "<IPv4,IPv4>" --json` |
-| Complete API_KEY sandbox security settings (without any public key arguments) | `worldfirst app set-key --app-id <ClientId> --json` |
-| Upload RSA Business Public Key (subject to consent) | `worldfirst app set-key --app-id <ClientId> --key-file <public_key.pem> --json` |
-| Query WorldFirst Platform public key (RSA) | `worldfirst app platform-key --app-id <ClientId> --json` |
+| Purpose | Command |
+| --- | --- |
+| Replace the sandbox IP allowlist (API_KEY, consent required) | `worldfirst app set-ip-whitelist --app-id <ClientId> --ip "<IPv4,IPv4>" --json` |
+| Complete sandbox API key setup (omit public key arguments) | `worldfirst app set-key --app-id <ClientId> --json` |
+| Upload the merchant's RSA public key (consent required) | `worldfirst app set-key --app-id <ClientId> --key-file <public_key.pem> --json` |
+| Retrieve the WorldFirst platform public key (RSA) | `worldfirst app platform-key --app-id <ClientId> --json` |
 
-### ♪ Acceptance setting ♪
+### Acceptance testing
 
-| Use | Command |
-|---|---|
+| Purpose | Command |
+| --- | --- |
 | Acceptance test cases and progress | `worldfirst acceptance cases --client-id <ClientId> --json` |
 | Individual cases and step progress | `worldfirst acceptance detail --case-order-id <caseOrderId> --client-id <ClientId> --json` |
-| Activate Case Procedure (idempotency) | `worldfirst acceptance start --case-order-id <caseOrderId> --client-id <ClientId> --json` |
-| Cancel the running case process | `worldfirst acceptance cancel --case-order-id <caseOrderId> --client-id <ClientId> --json` |
-| API Request log | `worldfirst logs api --app-id <ClientId> --env SANDBOX --start <RFC3339> --size 50 --json` |
-| Webhook Post Log | `worldfirst logs notify --app-id <ClientId> --env SANDBOX --start <RFC3339> --json` |
+| Start a test case (idempotent) | `worldfirst acceptance start --case-order-id <caseOrderId> --client-id <ClientId> --json` |
+| Cancel an active test case | `worldfirst acceptance cancel --case-order-id <caseOrderId> --client-id <ClientId> --json` |
+| API request logs | `worldfirst logs api --app-id <ClientId> --env SANDBOX --start <RFC3339> --size 50 --json` |
+| Webhook delivery logs | `worldfirst logs notify --app-id <ClientId> --env SANDBOX --start <RFC3339> --json` |
 
-### Publish with Production Conclude
+### Release and production
 
-Production configuration command `<ProdClientId>` for sandbox ClientId Remove the prefix `SANDBOX_`.
+For production configuration, derive `<ProdClientId>` by removing the `SANDBOX_` prefix from the sandbox ClientId.
 
-| Use | Command |
-|---|---|
-| Submit Go-Live approval (subject to consent) | `worldfirst app approval submit --app-id <ClientId> --action-type GO_LIVE --reason "<reason>" --json` |
+| Purpose | Command |
+| --- | --- |
+| Submit a go-live approval request (consent required) | `worldfirst app approval submit --app-id <ClientId> --action-type GO_LIVE --reason "<reason>" --json` |
 | Query approval details | `worldfirst app approval detail --app-id <ClientId> [--action-type GO_LIVE] [--process-id <processId>] --json` |
-| Confirm online after approval (subject to consent) | `worldfirst app approval activate --app-id <ClientId> --process-id <processId> --json` |
-| Production Information | `worldfirst app prod-config prod-info --app-id <ProdClientId> --json` |
+| Activate the application after approval (consent required) | `worldfirst app approval activate --app-id <ClientId> --process-id <processId> --json` |
+| Production information | `worldfirst app prod-config prod-info --app-id <ProdClientId> --json` |
 | Submit production key (RSA, subject to consent) | `worldfirst app approval submit --app-id <ProdClientId> --public-key "$(cat public_key.pem)" --reason "Configure production public key" --json` |
-| Query Production Public Key approval | `worldfirst app approval detail --app-id <ProdClientId> --action-type EDIT_PUBLIC_KEY [--process-id <processId>] --json` |
-| Production IP White List API_KEY | `worldfirst app prod-config ip-whitelist list --app-id <ProdClientId> --json` |
-| Set production IP white list (full replacement, consent required) | `worldfirst app prod-config ip-whitelist set --app-id <ProdClientId> --ip "<IPv4,IPv4>" --reason "Configure production IP allowlist" --json` |
-| Test sub-account | `worldfirst app prod-config sub-accounts --app-id <ProdClientId> --json` |
-| Open sub-account access (subject to consent) | `worldfirst app prod-config sub-account-auth enable --app-id <ProdClientId> --json` |
+| Query production public key approval | `worldfirst app approval detail --app-id <ProdClientId> --action-type EDIT_PUBLIC_KEY [--process-id <processId>] --json` |
+| List the production IP allowlist (API_KEY) | `worldfirst app prod-config ip-whitelist list --app-id <ProdClientId> --json` |
+| Replace the production IP allowlist (consent required) | `worldfirst app prod-config ip-whitelist set --app-id <ProdClientId> --ip "<IPv4,IPv4>" --reason "Configure production IP allowlist" --json` |
+| List production sub-accounts | `worldfirst app prod-config sub-accounts --app-id <ProdClientId> --json` |
+| Enable sub-account access (consent required) | `worldfirst app prod-config sub-account-auth enable --app-id <ProdClientId> --json` |
 
 ### Commands only the customer may run in a separate terminal
 
-| Use | Command |
-|---|---|
-| Login / Reauthorise | `worldfirst login` / `worldfirst login --reauth` |
-| View the plaintext sandbox API key and Webhook Secret | `worldfirst app api-key info --app-id <SANDBOX_ClientId>` |
-| Received Production API-KEY (only once) and viewed ProductionWebookScret | `worldfirst app api-key reveal --app-id <ClientId> --webhook` (end-loading] `y` Confirmed) |
-| Look again at the production | `worldfirst app api-key info --app-id <ProdClientId> --webhook` |
-| Configure private key for CLI Signing RSA (required only for trial `trigger`) | `worldfirst api-key set --app-id <ClientId> --file <Path-to-private-key>` |
+| Purpose | Command |
+| --- | --- |
+| Sign in or reauthorize | `worldfirst login` / `worldfirst login --reauth` |
+| View the plaintext sandbox API key and webhook secret | `worldfirst app api-key info --app-id <SANDBOX_ClientId>` |
+| Reveal the production API key (one-time) and view the production webhook secret | `worldfirst app api-key reveal --app-id <ClientId> --webhook` (confirm with `y`) |
+| View production API key information again | `worldfirst app api-key info --app-id <ProdClientId> --webhook` |
+| Configure the CLI's RSA signing key (required only for `trigger`) | `worldfirst api-key set --app-id <ClientId> --file <Path-to-private-key>` |
 
-### Debug Tool (optional)
+### Debugging tools
 
-- `worldfirst listen --app-id <ClientId> --forward-to http://localhost:<Port>`: If there is no local address for the Internet, forward the Sandbox Webhook notification to the local endpoint with the connection (effective during process run, subscription URL does not need to be modified).
-- `worldfirst logs notify ...`: View the Webhook delivery log and client endpoint responses.
+- Use `worldfirst listen --app-id <ClientId> --forward-to http://localhost:<Port>` to receive sandbox webhook notifications at a local endpoint while the listener is running. The existing subscription URL stays in place.
+- Use `worldfirst logs notify ...` to inspect webhook deliveries and endpoint responses.
 - `worldfirst trigger list` / `worldfirst trigger <Scene> --app-id <ClientId>` make a real sandbox call to generate a test event. Obtain consent before creating sandbox data. For RSA applications, the customer must configure a signing private key for CLI first. Use this for debugging only. Write the customer integration code to complete acceptance.

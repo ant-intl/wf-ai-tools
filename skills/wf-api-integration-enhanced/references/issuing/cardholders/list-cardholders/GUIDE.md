@@ -1,4 +1,4 @@
-# List Cardholders integration guide
+# List cardholders
 
 See [payloads.schema.json](payloads.schema.json) for the request (root) and response (`#/$defs/response`) fields and descriptions.
 
@@ -18,24 +18,24 @@ List cardholders for the current account with cursor pagination. Filter by statu
 ## Request headers
 
 | Header | Required | Description |
-|--------|----------|-------------|
+| --- | --- | --- |
 | `Content-Type` | Yes | `application/json; charset=UTF-8` |
-| `Client-Id` | Yes | WF client identifier |
+| `Client-Id` | Yes | WorldFirst client identifier |
 | `Request-Time` | Yes | ISO 8601, e.g. `2024-01-15T08:00:00+08:00` |
 | `Signature` | Yes | `algorithm=RSA256, keyVersion=2, signature=<urlEncodedBase64>` |
 
 ## Request parameters
 
 | Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `limit` | integer | Yes | Number of records per page, range of values 1-50. Default when not transmitted 20 |
+| --- | --- | --- | --- |
+| `limit` | integer | Yes | Number of records per page, range of values 1-50. Default when omitted 20 |
 
 ### Cursor pagination
 
 - **Initial request**: No transmission `cursor`, API returns `nextCursor`
 - **Follow-up request**: Send the last response to `nextCursor` as `cursor`
 - **Last Page**: Responding **Do Not Return** `nextCursor`, using its missing mark as the end of the result set
-- **totalCount**: Returns only when search conditions allow, **Not at all.** for page break control
+- **totalCount**: Returns only when search conditions allow, **Not at all.** for pagination control
 
 ### Request example
 
@@ -58,24 +58,24 @@ List cardholders for the current account with cursor pagination. Filter by statu
 
 ## Response parameters
 
-### CardholderRecord Object
+### CardholderRecord object
 
 The field corresponds to the query_a_cardholder response.
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Caldholdr unique identifier, max. 64 characters |
-| `type` | string | Cardholdr Type (CardholderType Embrace) |
+| --- | --- | --- |
+| `id` | string | Unique cardholder identifier, up to 64 characters |
+| `type` | string | cardholder Type (CardholderType Embrace) |
 | `status` | string | Caldholder Current Status (CardholderStatus Enumeration) |
-| `personInfo` | PersonInfo | Cardholdr Personal Information |
-| `nationality` | string | Cardholdr Nationality, ISO 3166-1 alpha-3 Tri-letter country code |
-| `createdAt` | datetime | Cardholdr creation time (in ISO 8601 format) |
+| `personInfo` | PersonInfo | cardholder Personal Information |
+| `nationality` | string | cardholder Nationality, ISO 3166-1 alpha-3 Tri-letter country code |
+| `createdAt` | datetime | cardholder creation time (in ISO 8601 format) |
 
-### PersonInfo Object
+### PersonInfo object
 
 | Field | Type | Description |
-|-------|------|-------------|
-| `userName` | UserName | Cardholdr name, see Data Times |
+| --- | --- | --- |
+| `userName` | UserName | cardholder name, see Data Times |
 | `dateOfBirth` | string | Date of birth, format `yyyy-MM-dd` |
 
 ### Response example
@@ -111,8 +111,8 @@ The field corresponds to the query_a_cardholder response.
 
 ## Error codes
 
-| resultCode | resultStatus | Description | Troubleshooting |
-|------------|--------------|------|-----------------|
+| Result code | Result status | Description | Troubleshooting |
+| --- | --- | --- | --- |
 | `SUCCESS` | S | Query succeeded | — |
 | `PARAM_ILLEGAL` | F | Invalid parameters | Confirm value `limit` between 1-50 and `status` supported |
 | `AUTHORIZATION_NOT_EXIST` | F | Authorization does not exist | Confirm `account-id` / `access-token` validity of authorization relationship before retry |
