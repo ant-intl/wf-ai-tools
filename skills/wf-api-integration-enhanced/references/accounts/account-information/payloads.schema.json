@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account Information and store data types",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/account_information_overview.md",
+  "$defs": {
+    "StoreInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst store identifier. Use it to query a specific store."
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Store display name."
+        },
+        "marketplaceName": {
+          "type": "string",
+          "description": "Marketplace that hosts the store."
+        },
+        "authorizedStatus": {
+          "type": "string",
+          "description": "Authorization state of the store connection.",
+          "enum": [
+            "AUTHORIZED",
+            "NEVER_AUTHORIZED"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the store record was created.",
+          "format": "date-time"
+        }
+      }
+    },
+    "StoreAccount": {
+      "type": "object",
+      "properties": {
+        "accountNumber": {
+          "type": "string",
+          "description": "Account number allocated for receiving funds."
+        },
+        "swiftCode": {
+          "type": "string",
+          "description": "Bank BIC. Returned for global accounts."
+        },
+        "businessType": {
+          "type": "string",
+          "description": "WorldFirst receiving account or global account.",
+          "enum": [
+            "RECEIVE_ACCOUNT",
+            "GLOBAL_ACCOUNT"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle status of the store account.",
+          "enum": [
+            "ACTIVE",
+            "PROCESSING",
+            "CLOSED",
+            "FAILED"
+          ]
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Bank account classification. Returned for global accounts.",
+          "enum": [
+            "CHECKING"
+          ]
+        },
+        "institution": {
+          "type": "object",
+          "properties": {
+            "bankName": {
+              "type": "string",
+              "description": "Name of the bank providing the account."
+            },
+            "bankRegion": {
+              "type": "string",
+              "description": "Country or region of the bank.",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "branchCode": {
+              "type": "string",
+              "description": "Bank branch identifier."
+            },
+            "bankAddress": {
+              "type": "string",
+              "description": "Postal address of the bank."
+            },
+            "iban": {
+              "type": "string",
+              "description": "International bank account number, when applicable."
+            }
+          }
+        },
+        "supportedFeatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Transaction capability.",
+                "enum": [
+                  "RECEIVING"
+                ]
+              },
+              "currency": {
+                "type": "string",
+                "description": "ISO 4217 currency code.",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "paymentType": {
+                "type": "string",
+                "description": "Local clearing or cross-border payment.",
+                "enum": [
+                  "LOCAL",
+                  "CROSS"
+                ]
+              },
+              "paymentNetwork": {
+                "type": "string",
+                "description": "Clearing network that supports this feature."
+              },
+              "routingCodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Scheme used to interpret the routing code."
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "Routing identifier for the scheme."
+                    }
+                  }
+                },
+                "description": "Routing codes for the clearing network."
+              }
+            }
+          },
+          "description": "Collection features for a global account."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the store account was created.",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

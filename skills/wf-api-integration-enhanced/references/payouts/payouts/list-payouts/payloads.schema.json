@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Payouts",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_payouts.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Payout transaction type.",
+          "enum": [
+            "SINGLE",
+            "BATCH"
+          ]
+        },
+        "fromCreatedAt": {
+          "type": "string",
+          "description": "Start of the creation-time range. The range must not exceed 100 days.",
+          "format": "date-time"
+        },
+        "toCreatedAt": {
+          "type": "string",
+          "description": "End of the creation-time range. The range must not exceed 100 days.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Optional resource status filter for the selected transaction type."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum transactions per page.",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Opaque nextCursor or prevCursor from a previous page. Omit for the first page."
+        }
+      },
+      "required": [
+        "type",
+        "fromCreatedAt",
+        "toCreatedAt"
+      ],
+      "if": {
+        "properties": {
+          "type": {
+            "const": "SINGLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PROCESSING",
+              "SUCCESS",
+              "FAILED",
+              "RETURNED"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "status": {
+            "enum": [
+              "INIT",
+              "PENDING_APPROVAL",
+              "PROCESSING",
+              "COMPLETED",
+              "REJECTED",
+              "CANCELLED"
+            ]
+          }
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "SINGLE"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Current single payout status.",
+                    "enum": [
+                      "PROCESSING",
+                      "SUCCESS",
+                      "FAILED",
+                      "RETURNED"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "allOf": [
+                  {
+                    "$ref": "../query-a-payout/payloads.schema.json#/$defs/Payout"
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "BATCH"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Current batch payout status.",
+                    "enum": [
+                      "INIT",
+                      "PENDING_APPROVAL",
+                      "PROCESSING",
+                      "COMPLETED",
+                      "REJECTED",
+                      "CANCELLED"
+                    ]
+                  },
+                  "requiresApproval": {
+                    "type": "boolean",
+                    "description": "Whether an approval step is required before execution."
+                  }
+                },
+                "required": [
+                  "type",
+                  "requiresApproval"
+                ],
+                "allOf": [
+                  {
+                    "$ref": "../../batch-payouts/query-a-batch-payout/payloads.schema.json#/$defs/BatchPayout"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Payout records. Select the record shape using its type."
+        },
+        "nextCursor": {
+          "type": "string",
+          "description": "Opaque cursor for the next page, when available."
+        },
+        "prevCursor": {
+          "type": "string",
+          "description": "Opaque cursor for the previous page, when available."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

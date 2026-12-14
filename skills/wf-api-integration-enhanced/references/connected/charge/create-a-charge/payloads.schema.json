@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a Charge",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_charge.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Unique idempotency key for this charge.",
+          "minLength": 1
+        },
+        "sourceAccountId": {
+          "type": "string",
+          "description": "Merchant account to debit.",
+          "minLength": 1
+        },
+        "chargeAmount": {
+          "$ref": "../payloads.schema.json#/$defs/ChargeAmount"
+        },
+        "chargeCategory": {
+          "$ref": "../payloads.schema.json#/$defs/ChargeCategory"
+        },
+        "referenceOrderId": {
+          "type": "string",
+          "description": "Partner order or reference number."
+        },
+        "transferMemo": {
+          "type": "string",
+          "description": "Free-text memo for the charge."
+        }
+      },
+      "required": [
+        "requestId",
+        "sourceAccountId",
+        "chargeAmount",
+        "chargeCategory"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "allOf": [
+        {
+          "$ref": "../payloads.schema.json#/$defs/Charge"
+        }
+      ]
+    }
+  }
+}

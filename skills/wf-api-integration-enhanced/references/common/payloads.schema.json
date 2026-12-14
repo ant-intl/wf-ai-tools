@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorldFirst Enhanced API common data types",
+  "$comment": "Sources: https://docs.worldfirst.com/wfdocs/api-sdk/data_types.md and https://docs.worldfirst.com/wfdocs/api-sdk/result.md",
+  "$defs": {
+    "Amount": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "currency"
+      ]
+    },
+    "Result": {
+      "type": "object",
+      "properties": {
+        "resultStatus": {
+          "type": "string",
+          "enum": [
+            "S",
+            "F",
+            "U"
+          ],
+          "description": "API request outcome. S means the request succeeded, F means it failed, and U means the outcome is unknown. Read the resource-level status to track asynchronous processing."
+        },
+        "resultCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Machine-readable result code. SUCCESS accompanies S. For F or U, handle the specific error code using the endpoint documentation."
+        },
+        "resultMessage": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Human-readable message for diagnostics."
+        }
+      },
+      "required": [
+        "resultStatus",
+        "resultCode"
+      ],
+      "if": {
+        "properties": {
+          "resultStatus": {
+            "const": "S"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "resultCode": {
+            "const": "SUCCESS"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "resultCode": {
+            "not": {
+              "const": "SUCCESS"
+            }
+          }
+        }
+      }
+    },
+    "PayoutStatus": {
+      "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview",
+      "type": "string",
+      "enum": [
+        "PROCESSING",
+        "SUCCESS",
+        "FAILED",
+        "RETURNED"
+      ],
+      "description": "Business status of a single payout. A successful payout can later be returned by the receiving bank."
+    },
+    "Address": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "state": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "address1": {
+          "type": "string"
+        },
+        "address2": {
+          "type": "string"
+        },
+        "zipCode": {
+          "type": "string"
+        }
+      }
+    },
+    "UserName": {
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string"
+        },
+        "middleName": {
+          "type": "string"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

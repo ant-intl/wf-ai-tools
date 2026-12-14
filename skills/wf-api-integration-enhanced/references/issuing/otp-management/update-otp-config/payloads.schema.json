@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Update OTP config",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/update_otp_config.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "otpApiNotifyPreference": {
+          "type": "string",
+          "enum": [
+            "ON",
+            "OFF"
+          ],
+          "description": "Whether to receive 3DS OTP notifications through API: `ON` (receipt), `OFF` (non-receipt). Other values returned `PARAM_ILLEGAL`."
+        }
+      },
+      "required": [
+        "otpApiNotifyPreference"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API Call results (`resultStatus` S/F/U, `resultCode`, `resultMessage`). `resultStatus=S` means the configuration is updated."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

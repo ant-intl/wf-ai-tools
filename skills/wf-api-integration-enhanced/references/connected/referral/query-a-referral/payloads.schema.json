@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a Referral",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_referral.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst invitation link ID.",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "invitedAccount": {
+          "type": "object",
+          "properties": {
+            "accountId": {
+              "type": "string",
+              "description": "Invited WorldFirst account ID. May be empty until the authorization confirmation is available."
+            },
+            "invitedAccountStatus": {
+              "type": "string",
+              "description": "Onboarding status of the invited account.",
+              "enum": [
+                "REGISTERED",
+                "PROCESSING",
+                "REJECTED",
+                "SUCCESS",
+                "FAILED"
+              ]
+            },
+            "authorizationConfirmed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "True when confirmed, false when declined, and null when the authorization step has not been reached."
+            },
+            "registeredAt": {
+              "type": "string",
+              "description": "Time the invited account completed registration.",
+              "format": "date-time"
+            },
+            "confirmedAt": {
+              "type": "string",
+              "description": "Time the invited account confirmed authorization.",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "allOf": [
+        {
+          "$ref": "../payloads.schema.json#/$defs/Referral"
+        }
+      ]
+    }
+  }
+}

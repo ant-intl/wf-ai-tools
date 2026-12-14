@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trade order webhook",
+  "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_trade_order and the versioned Classic endpoint guide.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Same as submitTradeOrder requestId."
+        },
+        "tradeOrderResults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceOrderNo": {
+                "type": "string"
+              },
+              "orderStatus": {
+                "type": "string"
+              },
+              "orderType": {
+                "type": "string"
+              },
+              "statusMessage": {
+                "type": "string"
+              },
+              "transAmount": {
+                "$ref": "../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "tradeAmount": {
+                "$ref": "../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "remainAmount": {
+                "$ref": "../../common/payloads.schema.json#/$defs/Amount"
+              }
+            }
+          },
+          "description": "And the results."
+        }
+      },
+      "required": [
+        "requestId",
+        "tradeOrderResults"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "object",
+          "properties": {
+            "resultCode": {
+              "type": "string",
+              "description": "`SUCCESS` / `UNKNOWN_EXCEPTION` / `PROCESS_FAIL`."
+            },
+            "resultMessage": {
+              "type": "string",
+              "description": "Human-readable result description."
+            }
+          },
+          "required": [
+            "resultCode",
+            "resultMessage"
+          ]
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

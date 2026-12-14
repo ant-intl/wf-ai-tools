@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List cardholders",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_cardholders.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "ACTIVE",
+            "FAILED"
+          ],
+          "description": "Filter on cardholder status (CardholderStatus list). Returns all statuses when omitted."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Pagination cursor. Initial request omitted, follow-up reply `nextCursor`."
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "EMPLOYEE",
+                  "SHAREHOLDER"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "ACTIVE",
+                  "FAILED"
+                ]
+              },
+              "personInfo": {
+                "type": "object",
+                "properties": {
+                  "userName": {
+                    "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+                  },
+                  "dateOfBirth": {
+                    "type": "string"
+                  }
+                }
+              },
+              "nationality": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "description": "Current page cardholder list, returns empty list when no match is available."
+        },
+        "nextCursor": {
+          "type": "string",
+          "description": "Next cursor, no return indicates no more data."
+        },
+        "prevCursor": {
+          "type": "string",
+          "description": "Previous Cursor."
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Match total number of cardholder, only returned when query conditions allow."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query supported currencies",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_supported_currencies.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "dealType": {
+          "type": "string",
+          "enum": [
+            "SPOT",
+            "UNFUNDED_SPOT",
+            "FORWARD"
+          ],
+          "description": "Filter by transaction type, return only the currency supported by the transaction type to the value valid for... `SPOT` (immediate), `UNFUNDED_SPOT` (no immediate capital), `FORWARD` (remote)."
+        }
+      },
+      "required": [
+        "dealType"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "currencyPairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sellCurrency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "buyCurrency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            }
+          },
+          "description": "Supported list of currency pairs."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

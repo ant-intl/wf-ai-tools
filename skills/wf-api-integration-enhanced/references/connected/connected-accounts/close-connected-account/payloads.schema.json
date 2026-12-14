@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Close a Connected Account",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/close_a_connected_account.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst connected account ID.",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "id": {
+          "type": "string",
+          "description": "WorldFirst connected account ID."
+        },
+        "referenceAccountId": {
+          "type": "string",
+          "description": "Integrator-side merchant identifier."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status after a successful close.",
+          "enum": [
+            "CLOSED"
+          ]
+        },
+        "registrationRegion": {
+          "type": "string",
+          "description": "Business registration country or region.",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "registrationLegalName": {
+          "type": "string",
+          "description": "Registered legal name."
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "contactEmail": {
+              "type": "string",
+              "description": "Merchant contact email."
+            },
+            "contactPhone": {
+              "type": "string",
+              "description": "Merchant contact phone."
+            }
+          }
+        },
+        "agreements": {
+          "type": "object",
+          "properties": {
+            "agreedToTermsAndConditions": {
+              "type": "boolean",
+              "description": "Whether the merchant accepted the service terms."
+            },
+            "agreedToDataUsage": {
+              "type": "boolean",
+              "description": "Whether the merchant granted data usage consent."
+            },
+            "agreedTo2C2PAnd2C2PPlusTermsAndConditions": {
+              "type": "boolean",
+              "description": "Whether the merchant accepted the applicable Thai 2C2P terms."
+            },
+            "accessType": {
+              "type": "string",
+              "description": "Platform partner's access level.",
+              "enum": [
+                "FULL_ACCESS",
+                "SCOPED"
+              ]
+            },
+            "accessScope": {
+              "type": "string",
+              "description": "Space-separated permissions when accessType is SCOPED."
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

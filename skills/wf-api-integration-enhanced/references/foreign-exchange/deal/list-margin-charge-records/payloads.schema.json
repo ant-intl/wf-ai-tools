@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List margin charge records",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_margin_charge_records.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of records per page, range of values 1-100. Default when omitted 20."
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Omit this field in the initial request. For subsequent requests, pass the returned `nextCursor` or `prevCursor`."
+        },
+        "dealId": {
+          "type": "string",
+          "description": "Filter on transaction ID, return only the security records that specify the link to the transaction."
+        },
+        "scene": {
+          "type": "string",
+          "description": "Filter (MarginScene enumerates, e.g. `INITIAL_MARGIN`)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Follow up on status filter (MarginChargeStatus enumerates, e.g. `SUCCESS`)."
+        },
+        "fromCreatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Create time range start (in ISO 8601 format). Maximum query span 31 days."
+        },
+        "toCreatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of creation time frame (in ISO 8601 format)."
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "prevCursor": {
+          "type": "string",
+          "description": "Previous Cursor."
+        },
+        "nextCursor": {
+          "type": "string",
+          "description": "Cursor for the next page. An empty value indicates that there are no more results."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "dealRequestId": {
+                "type": "string"
+              },
+              "dealId": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "cancelReason": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "dueAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "closeOutAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "succeededAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "failedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "cancelledAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "closedOutAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "description": "List of bond recovery records."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

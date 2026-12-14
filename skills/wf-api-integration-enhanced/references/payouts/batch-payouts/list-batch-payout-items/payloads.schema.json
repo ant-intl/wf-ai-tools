@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List batch payout items",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_batch_payout_items.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the target existing batch payout."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of results per page. Value range: 1–100. Defaults to 20 if omitted."
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Pagination cursor. Omit on the first call; pass the nextCursor (or prevCursor) returned by a previous call to move to the next (or previous) page. Max length: 256 characters."
+        },
+        "status": {
+          "description": "Filter items by latest status. See [BatchPayoutItemStatus](https://docs.worldfirst.com/wfdocs/api-sdk/batch_payouts_overview.md#qo8r6).",
+          "$ref": "#/$defs/BatchPayoutItemStatus"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result.md)."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BatchPayoutItem"
+          },
+          "maxItems": 100,
+          "description": "Batch payout items returned on the current page."
+        },
+        "nextCursor": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Cursor for the next page. Returned only when more results are available. Pass it back as cursor to fetch the next page. Max length: 256 characters."
+        },
+        "prevCursor": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Cursor for the previous page. Returned only when a previous page exists. Max length: 256 characters."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    },
+    "BatchPayoutItemStatus": {
+      "type": "string",
+      "enum": [
+        "INIT",
+        "INVALID",
+        "PENDING_APPROVAL",
+        "PROCESSING",
+        "CANCELLED",
+        "REJECTED",
+        "SUCCESS",
+        "FAILED",
+        "RETURNED"
+      ],
+      "description": "Lifecycle status of an individual batch payout item."
+    },
+    "BatchPayoutItem": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "WorldFirst payout item ID. Pass it as id to Query a Payout once a payout order exists."
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Idempotency key supplied for the payout item, when returned."
+        },
+        "status": {
+          "$ref": "#/$defs/BatchPayoutItemStatus"
+        }
+      },
+      "required": [
+        "itemId",
+        "status"
+      ],
+      "allOf": [
+        {
+          "$ref": "../../payouts/query-a-payout/payloads.schema.json#/$defs/PayoutDetails"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request a token",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/request_a_token.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "grantType": {
+          "type": "string",
+          "enum": [
+            "AUTHORIZATION_CODE",
+            "REFRESH_TOKEN"
+          ],
+          "description": "Authorisation type. Support value: `AUTHORIZATION_CODE` (Use the authorization code for tokens), `REFRESH_TOKEN` (Renew the existing access tokens)."
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Authorization code returned in the authorization callback. Required when `grantType` is `AUTHORIZATION_CODE`. Maximum length: 256 characters. Expires after 10 minutes and can be used once."
+        },
+        "refreshToken": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Refresh token. Required when `grantType` is `REFRESH_TOKEN`. Maximum length: 256 characters. Reusable until it expires."
+        }
+      },
+      "required": [
+        "grantType"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "grantType": {
+              "const": "AUTHORIZATION_CODE"
+            },
+            "code": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "grantType",
+            "code"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "grantType": {
+              "const": "REFRESH_TOKEN"
+            },
+            "refreshToken": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "grantType",
+            "refreshToken"
+          ]
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API Call results (`resultStatus` S/F/U, `resultCode`, `resultMessage`). See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
+        },
+        "accessToken": {
+          "type": "string",
+          "description": "Access the token, for follow-up authentication called by API."
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Accessing token time. **ISO 8601** format (e.g. `2026-06-24T07:13:29Z`)."
+        },
+        "refreshToken": {
+          "type": "string",
+          "description": "Refresh token to get a new access token (returned when refreshing is supported)."
+        },
+        "refreshTokenExpiresAt": {
+          "type": "string",
+          "description": "Refresh Certificate Expiration Time (Return on Update Support). **ISO 8601** Format."
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ID for the WorldFirst account the token is authorized to access. Maximum length is 64 characters."
+        },
+        "scope": {
+          "type": "string",
+          "description": "Authorized scope of authority, space partition. See [Scopes](https://docs.worldfirst.com/wfdocs/api-sdk/oauth2_overview)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

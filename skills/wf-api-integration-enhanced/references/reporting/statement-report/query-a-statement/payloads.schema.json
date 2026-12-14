@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a statement",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_statement.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique ID for statements returned using List Statements ID."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "description": "State unique identification."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "WorldFirst Defined transaction only ID."
+        },
+        "externalTransactionId": {
+          "type": "string",
+          "description": "Integrated-party-defined transactions only ID."
+        },
+        "transactionType": {
+          "type": "string",
+          "description": "Transaction type (enumerate TransactionType)."
+        },
+        "status": {
+          "type": "string",
+          "description": "State status (StatementStatus enumeration)."
+        },
+        "failureCode": {
+          "type": "string",
+          "description": "Failure Reason Code, returns only when `status` is `FAIL`."
+        },
+        "failureMessage": {
+          "type": "string",
+          "description": "Description of the cause of failure, returned only when `status` is `FAIL`."
+        },
+        "transactionAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Transaction amount, positive number recorded and negative number accounted for."
+        },
+        "originalTransactionAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Fee before deducting original transaction amount."
+        },
+        "feeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "WorldFirst Collected feed."
+        },
+        "netAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Fee net amount after deduction."
+        },
+        "discountFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Amount of service fee discount."
+        },
+        "originalFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Original service fee before discount."
+        },
+        "platformFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Third-party platform services."
+        },
+        "receiveAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Amount to be accounted for after currency conversion."
+        },
+        "balanceAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Post-trading account balances."
+        },
+        "balanceType": {
+          "type": "string",
+          "description": "Balance type (enumeration BalanceType)."
+        },
+        "feeItemType": {
+          "type": "string",
+          "enum": [
+            "OBO_SERVICE_FEE",
+            "REMIT_SERVICE_FEE"
+          ],
+          "description": "Fee item type, returned only when `transactionType` is `CHARGE`."
+        },
+        "exchangeRate": {
+          "type": "object",
+          "properties": {
+            "sellCurrency": {
+              "type": "string"
+            },
+            "buyCurrency": {
+              "type": "string"
+            },
+            "rate": {
+              "type": "string"
+            }
+          },
+          "description": "Exchange rate information, returned only on currency conversion."
+        },
+        "fundFlowDetail": {
+          "type": "object",
+          "properties": {
+            "payerInfo": {
+              "type": "object",
+              "properties": {
+                "payerUserId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "accountNo": {
+                  "type": "string"
+                },
+                "accountType": {
+                  "type": "string"
+                },
+                "bankName": {
+                  "type": "string"
+                }
+              }
+            },
+            "beneficiaryInfo": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "accountNo": {
+                  "type": "string"
+                },
+                "accountType": {
+                  "type": "string"
+                },
+                "bankRegion": {
+                  "type": "string"
+                },
+                "bankName": {
+                  "type": "string"
+                },
+                "storeName": {
+                  "type": "string"
+                },
+                "marketplaceName": {
+                  "type": "string"
+                },
+                "receiveAccount": {
+                  "type": "string"
+                }
+              }
+            },
+            "paymentExplanation": {
+              "type": "string"
+            },
+            "paymentSubject": {
+              "type": "string"
+            },
+            "paymentVoucherNo": {
+              "type": "string"
+            }
+          },
+          "description": "Details of the fund flow, including payer and benefiscial information."
+        },
+        "goodsInfo": {
+          "type": "object",
+          "properties": {
+            "goodsName": {
+              "type": "string"
+            },
+            "goodsAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            }
+          },
+          "description": "Goods information, only related to the return of transactions declared by Customs."
+        },
+        "combinedTransactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transactionAmount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "transactedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "transactionId": {
+                "type": "string"
+              },
+              "transactionType": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Linked translation list."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Channel reference message to beneficiary."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the transaction provided by the user."
+        },
+        "transactedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Transaction Time (in ISO 8601 format)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Referral data types",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/referral_overview.md",
+  "$defs": {
+    "ReferralType": {
+      "type": "string",
+      "description": "Association-only link or single authorized invitation.",
+      "enum": [
+        "CONNECTED_ONLY",
+        "AUTHORIZED"
+      ]
+    },
+    "AuthorizationScope": {
+      "type": "string",
+      "description": "Authorization scopes documented for referral invitations.",
+      "enum": [
+        "PAYOUTS_OPERATE",
+        "BALANCES_QUERY"
+      ]
+    },
+    "Referral": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst invitation link ID."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current state of the referral link.",
+          "enum": [
+            "ACTIVE",
+            "EXPIRED",
+            "EXHAUSTED"
+          ]
+        },
+        "referralType": {
+          "$ref": "#/$defs/ReferralType"
+        },
+        "authorizationScope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuthorizationScope"
+          },
+          "description": "Scopes returned for an authorized link.",
+          "maxItems": 10
+        },
+        "inviteUrl": {
+          "type": "string",
+          "description": "Invitation URL including its token.",
+          "format": "uri"
+        },
+        "usedCount": {
+          "type": "integer",
+          "description": "Number of registrations attributed to the link.",
+          "minimum": 0
+        },
+        "maxRegistrations": {
+          "type": "integer",
+          "description": "Configured registration cap for a CONNECTED_ONLY link.",
+          "minimum": 1
+        },
+        "externalRef": {
+          "type": "string",
+          "description": "Partner reference, when supplied."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the referral link was created.",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Time the referral link expires.",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

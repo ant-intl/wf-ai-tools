@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a Store",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_store.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Store ID returned by List Stores.",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "../payloads.schema.json#/$defs/StoreAccount"
+          },
+          "description": "Receiving and global accounts associated with the store."
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "allOf": [
+        {
+          "$ref": "../payloads.schema.json#/$defs/StoreInfo"
+        }
+      ]
+    }
+  }
+}

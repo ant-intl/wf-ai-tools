@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Charge data types",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/charge_overview.md",
+  "$defs": {
+    "ChargeAmount": {
+      "$ref": "../../common/payloads.schema.json#/$defs/Amount",
+      "required": [
+        "value"
+      ],
+      "description": "Charge amount with currency and integer minor-unit value."
+    },
+    "ChargeCategory": {
+      "type": "string",
+      "description": "Business category of the charge.",
+      "enum": [
+        "PLATFORM_FEE",
+        "ADJUSTMENT",
+        "PARTNER_COLLECTION",
+        "SUBSCRIPTION_FEE",
+        "OTHER"
+      ]
+    },
+    "ChargeStatus": {
+      "type": "string",
+      "description": "Charge lifecycle status.",
+      "enum": [
+        "PROCESSING",
+        "SUCCESS",
+        "FAILED"
+      ]
+    },
+    "Charge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst charge ID."
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Idempotency key from the create request."
+        },
+        "sourceAccountId": {
+          "type": "string",
+          "description": "Merchant account whose balance is debited."
+        },
+        "chargeAmount": {
+          "$ref": "#/$defs/ChargeAmount"
+        },
+        "chargeCategory": {
+          "$ref": "#/$defs/ChargeCategory"
+        },
+        "status": {
+          "$ref": "#/$defs/ChargeStatus"
+        },
+        "referenceOrderId": {
+          "type": "string",
+          "description": "Partner reference, when supplied."
+        },
+        "transferMemo": {
+          "type": "string",
+          "description": "Partner memo, when supplied."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the charge was created.",
+          "format": "date-time"
+        }
+      }
+    },
+    "ChargeDetail": {
+      "type": "object",
+      "properties": {
+        "feeAmount": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Amount"
+        },
+        "feeRate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+            }
+          ],
+          "description": "Decimal fee rate, such as 0.006 for 0.6 percent. Official response examples represent it as a decimal string."
+        },
+        "failureCode": {
+          "type": "string",
+          "description": "Machine-readable charge failure reason, returned when the charge fails."
+        },
+        "failureMessage": {
+          "type": "string",
+          "description": "Description of the charge failure."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Time the charge was last updated.",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Time the charge reached a terminal state.",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/Charge"
+        }
+      ]
+    }
+  }
+}

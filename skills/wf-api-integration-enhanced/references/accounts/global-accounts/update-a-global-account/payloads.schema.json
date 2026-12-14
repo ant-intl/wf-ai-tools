@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Update a global account",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/update_a_global_account.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique ID for account to update."
+        },
+        "nickName": {
+          "type": "string",
+          "description": "New user custom account label, not displayed on bank status."
+        }
+      },
+      "required": [
+        "id",
+        "nickName"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result."
+        },
+        "id": {
+          "type": "string",
+          "description": "Account unique identification."
+        },
+        "accountName": {
+          "type": "string",
+          "description": "Legal name of the account holder."
+        },
+        "nickName": {
+          "type": "string",
+          "description": "Updated Account Label."
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Account type."
+        },
+        "status": {
+          "type": "string",
+          "description": "Account."
+        },
+        "closeReason": {
+          "type": "string",
+          "description": "Reason for closing (returned on `CLOSED` time)."
+        },
+        "failureReason": {
+          "type": "string",
+          "description": "Reason for failure to open account (returned at `FAILED` time)."
+        },
+        "accountNumber": {
+          "type": "string",
+          "description": "Bank account number."
+        },
+        "iban": {
+          "type": "string",
+          "description": "International bank account number."
+        },
+        "swiftCode": {
+          "type": "string",
+          "description": "SWIFT/BIC Code."
+        },
+        "institution": {
+          "type": "object",
+          "properties": {
+            "bankName": {
+              "type": "string"
+            },
+            "bankRegion": {
+              "type": "string"
+            },
+            "bankAddress": {
+              "type": "string"
+            },
+            "branchCode": {
+              "type": "string"
+            }
+          },
+          "description": "Bank information."
+        },
+        "requiredFeatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string"
+              },
+              "paymentType": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Capacity to receive applications."
+        },
+        "supportedFeatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "paymentType": {
+                "type": "string"
+              },
+              "paymentNetwork": {
+                "type": "string"
+              },
+              "routingCodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "maxItems": 10
+              }
+            }
+          },
+          "description": "Established collection capacity."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation time (ISO 8601)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

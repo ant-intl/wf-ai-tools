@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Update a beneficiary",
+  "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/edit_beneficiary and the versioned Classic endpoint guide.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "beneficiaryToken": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Beneficiary (Base64), max. 128."
+        },
+        "beneficiaryNick": {
+          "type": "string",
+          "maxLength": 70,
+          "description": "New nickname, maximum 70 characters."
+        },
+        "requestId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "beneficiaryBankAccount": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "beneficiaryToken",
+        "beneficiaryNick",
+        "requestId"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result."
+        },
+        "beneficiaryToken": {
+          "type": "string",
+          "description": "Beneficiary."
+        }
+      },
+      "required": [
+        "result",
+        "beneficiaryToken"
+      ]
+    }
+  }
+}

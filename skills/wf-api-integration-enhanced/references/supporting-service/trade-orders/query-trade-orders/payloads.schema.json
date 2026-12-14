@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query trade orders",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_trade_orders.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Batch ID, returned using submit interface `id`."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "description": "Batch identification."
+        },
+        "batchRequestId": {
+          "type": "string",
+          "description": "Echo of the idempotency key supplied on submission."
+        },
+        "status": {
+          "type": "string",
+          "description": "Batch process status (BatchStatus enumeration)."
+        },
+        "tradeOrders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceOrderNo": {
+                "type": "string"
+              },
+              "orderStatus": {
+                "type": "string"
+              },
+              "statusMessage": {
+                "type": "string"
+              },
+              "failureCode": {
+                "type": "string"
+              },
+              "failureMessage": {
+                "type": "string"
+              },
+              "tradeAmount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "transAmount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "remainingAmount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              },
+              "orderDirection": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "The result of each order, return after batch processing is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Batch creation time (in ISO 8601 extension format)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Batch processing completion time, returns when status is COMPLETED."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

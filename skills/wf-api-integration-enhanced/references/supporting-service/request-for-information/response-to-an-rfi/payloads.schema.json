@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respond to an RFI",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/response_to_an_rfi.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the RFI to respond to."
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "questionId": {
+                "type": "string",
+                "description": "Identifier of the question being answered, matching questions\\[\\].id."
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "fileId": {
+                      "type": "string"
+                    },
+                    "fileName": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "List of uploaded file objects. Required when the corresponding question's answerType is ATTACHMENT. Provide up to 10 files, each up to 7 MB. Upload files first via [Upload a File](https://docs.worldfirst.com/wfdocs/api-sdk/upload_a_file.md) to obtain each fileId."
+              },
+              "text": {
+                "type": "string",
+                "description": "Free-text answer content. Required when the corresponding question's answerType is TEXT."
+              },
+              "textList": {
+                "type": "array",
+                "description": "Text-list answer content. Required when the corresponding question's answerType is TEXTLIST. Provide up to 20 elements."
+              }
+            },
+            "required": [
+              "questionId"
+            ]
+          },
+          "description": "List of answers; each element corresponds to one question in the RFI's questions array. Provide 1–50 elements."
+        }
+      },
+      "required": [
+        "id",
+        "answers"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result.md)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the RFI."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the RFI after the operation. Fixed to ANSWERED on a successful response. See [RfiStatus](https://docs.worldfirst.com/wfdocs/api-sdk/request_for_information_overview.md#MZfNh)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time the RFI was created. ISO 8601 UTC format (ending with Z)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time the RFI was updated by this operation. ISO 8601 UTC format (ending with Z)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

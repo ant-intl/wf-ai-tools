@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Beneficiary binding webhook",
+  "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/notify_bind_beneficiary and the versioned Classic endpoint guide.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "bindBeneficiaryRequestId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Integrator-defined idempotent request ID, up to 64 characters."
+        },
+        "result": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Result",
+          "description": "Binding result."
+        },
+        "beneficiary": {
+          "type": "object",
+          "properties": {
+            "beneficiaryToken": {
+              "type": "string"
+            },
+            "bindBeneficiaryRequestId": {
+              "type": "string"
+            },
+            "beneficiaryBankAccount": {
+              "type": "object"
+            },
+            "countryCode": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "beneficiaryType": {
+              "type": "string"
+            },
+            "beneficiaryNick": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "referenceBeneficiaryId": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "beneficiaryToken",
+            "bindBeneficiaryRequestId",
+            "status"
+          ],
+          "description": "Beneficiary information (valued at result.resultStatus = S only)."
+        }
+      },
+      "required": [
+        "bindBeneficiaryRequestId",
+        "result",
+        "beneficiary"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "object",
+          "properties": {
+            "resultCode": {
+              "type": "string",
+              "description": "`SUCCESS` / `UNKNOWN_EXCEPTION` / `PROCESS_FAIL`."
+            },
+            "resultStatus": {
+              "type": "string",
+              "description": "`S` / `F` / `U`."
+            },
+            "resultMessage": {
+              "type": "string",
+              "description": "Human-readable result description."
+            }
+          },
+          "required": [
+            "resultCode",
+            "resultStatus"
+          ]
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

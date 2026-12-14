@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "List Stores",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/list_stores.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Maximum stores per page.",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Opaque nextCursor or prevCursor from a previous page. Omit for the first page."
+        }
+      },
+      "required": [
+        "limit"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "../payloads.schema.json#/$defs/StoreInfo"
+          },
+          "description": "Stores on this page. A successful response includes an empty array when no stores match.",
+          "maxItems": 50
+        },
+        "nextCursor": {
+          "type": "string",
+          "description": "Opaque cursor for the next page, when available."
+        },
+        "prevCursor": {
+          "type": "string",
+          "description": "Opaque cursor for the previous page, when available."
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "resultStatus": {
+                "const": "S"
+              }
+            },
+            "required": [
+              "resultStatus"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "items"
+        ]
+      }
+    }
+  }
+}

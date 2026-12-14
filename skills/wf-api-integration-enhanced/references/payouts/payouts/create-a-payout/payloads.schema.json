@@ -1,0 +1,781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a payout",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_payout.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Unique request identifier and idempotency key, such as a UUID."
+        },
+        "businessSceneCode": {
+          "type": "string",
+          "description": "Business scene code."
+        },
+        "purposeCode": {
+          "type": "string",
+          "enum": [
+            "GDS",
+            "GST",
+            "ACM",
+            "COM",
+            "TOA",
+            "SAL",
+            "TXS"
+          ],
+          "description": "Payment purpose code: `GDS`, `TXS`, `ACM`, `GST`, `COM`, `TOA`, `SAL`."
+        },
+        "sourceAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Currency debited from the payer. Set value to fix the debit amount. Include currency even when payoutAmount supplies the value."
+        },
+        "payoutAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Currency received by the beneficiary. Set value to fix the received amount. Include currency even when sourceAmount supplies the value. For transfers to a WorldFirst account, this currency must match sourceAmount.currency. Check equality in the integration."
+        },
+        "beneficiary": {
+          "type": "object",
+          "properties": {
+            "accountType": {
+              "type": "string",
+              "enum": [
+                "BANK_ACCOUNT",
+                "DIGITAL_WALLET"
+              ]
+            },
+            "entityType": {
+              "type": "string",
+              "enum": [
+                "COMPANY",
+                "PERSONAL"
+              ]
+            },
+            "relationType": {
+              "type": "string",
+              "enum": [
+                "THIRD_PARTY",
+                "SAME_NAME",
+                "RELATED_MERCHANT"
+              ]
+            },
+            "classificationCode": {
+              "type": "string",
+              "enum": [
+                "0001",
+                "0002",
+                "0003",
+                "0004",
+                "0005"
+              ]
+            },
+            "region": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "referenceBeneficiaryId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "bankDetails": {
+              "type": "object",
+              "properties": {
+                "accountHolderName": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+                },
+                "accountNumber": {
+                  "type": "string"
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "bankBIC": {
+                  "type": "string"
+                },
+                "routingNumber": {
+                  "type": "string"
+                },
+                "bankName": {
+                  "type": "string"
+                },
+                "bankLocalName": {
+                  "type": "string"
+                },
+                "branchBankName": {
+                  "type": "string"
+                },
+                "bankBranchCode": {
+                  "type": "string"
+                },
+                "bankAccountLocalName": {
+                  "type": "string"
+                },
+                "bankAddress": {
+                  "type": "string"
+                },
+                "beneficiaryDepositType": {
+                  "type": "string",
+                  "enum": [
+                    "CC",
+                    "CP"
+                  ]
+                },
+                "cardClientCode": {
+                  "type": "string"
+                },
+                "cardClientId": {
+                  "type": "string"
+                },
+                "beneficiaryTIN": {
+                  "type": "string"
+                },
+                "beneficiaryAccountNumberType": {
+                  "type": "string"
+                },
+                "certificateNo": {
+                  "type": "string"
+                },
+                "bankCity": {
+                  "type": "string"
+                },
+                "bankState": {
+                  "type": "string"
+                },
+                "bankPostalCode": {
+                  "type": "string"
+                }
+              }
+            },
+            "walletDetails": {
+              "type": "object",
+              "properties": {
+                "accountHolderName": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+                },
+                "walletBrandName": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "accountNumber": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "walletAccountType": {
+                  "type": "string",
+                  "enum": [
+                    "BALANCE",
+                    "WORLDFIRST_RECEIVE_ACCOUNT"
+                  ]
+                },
+                "certificateNo": {
+                  "type": "string"
+                }
+              }
+            },
+            "beneficiaryId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "description": "Recipient identified by a configured beneficiary ID or inline bank account or wallet details.",
+          "anyOf": [
+            {
+              "required": [
+                "beneficiaryId"
+              ]
+            },
+            {
+              "required": [
+                "referenceBeneficiaryId"
+              ]
+            },
+            {
+              "required": [
+                "accountType",
+                "entityType",
+                "relationType"
+              ],
+              "oneOf": [
+                {
+                  "properties": {
+                    "accountType": {
+                      "const": "BANK_ACCOUNT"
+                    }
+                  },
+                  "required": [
+                    "region",
+                    "bankDetails"
+                  ]
+                },
+                {
+                  "properties": {
+                    "accountType": {
+                      "const": "DIGITAL_WALLET"
+                    },
+                    "walletDetails": {
+                      "required": [
+                        "walletBrandName"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "walletDetails"
+                  ],
+                  "if": {
+                    "properties": {
+                      "walletDetails": {
+                        "properties": {
+                          "walletBrandName": {
+                            "const": "WORLDFIRST"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "walletDetails": {
+                        "required": [
+                          "walletAccountType",
+                          "accountNumber"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "required": [
+                      "region"
+                    ],
+                    "properties": {
+                      "walletDetails": {
+                        "required": [
+                          "accountHolderName"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "payer": {
+          "type": "object",
+          "properties": {
+            "balanceType": {
+              "type": "string",
+              "enum": [
+                "BALANCE",
+                "SUBLEDGER"
+              ]
+            },
+            "accountNumber": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+            },
+            "address": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Address"
+            }
+          },
+          "description": "Payer information. Required for the on-behalf-of scenario."
+        },
+        "transferQuote": {
+          "type": "object",
+          "properties": {
+            "quoteId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Unexpired transferQuote.quoteId from Consult a Payout."
+            },
+            "currencyPair": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}/[A-Z]{3}$"
+            },
+            "clientRate": {
+              "type": "number"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "quoteId"
+          ],
+          "description": "Omit for same-currency payouts. For cross-currency payouts, omit to use the live rate or pass the quote ID from Consult a Payout to lock the rate."
+        },
+        "fvtPreference": {
+          "type": "string",
+          "enum": [
+            "NEED_FVT"
+          ],
+          "description": "Full-value transfer preference. Set `NEED_FVT` to request it."
+        },
+        "oboPreference": {
+          "type": "string",
+          "enum": [
+            "NEED_OBO",
+            "NO_OBO"
+          ],
+          "description": "On-behalf-of routing preference. Use `NEED_OBO` or `NO_OBO`."
+        },
+        "paymentType": {
+          "type": "string",
+          "enum": [
+            "LOCAL",
+            "CROSS"
+          ],
+          "description": "Payment channel type: `LOCAL` or `CROSS`."
+        },
+        "paymentNetwork": {
+          "type": "string",
+          "description": "Clearing network, such as `ACH`, `SEPA`, or `SWIFT`."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Bank transfer reference."
+        },
+        "transferMemo": {
+          "type": "string",
+          "description": "Internal transfer note."
+        },
+        "additionalInfo": {
+          "type": "object",
+          "properties": {
+            "needMigrateMaterial": {
+              "type": "boolean",
+              "description": "Required for MULTI_ACCOUNT_TRANSFER. Set true to migrate CNY settlement materials, or false to leave them in place."
+            }
+          },
+          "description": "Additional business information (up to 10 key pairs)."
+        },
+        "quotaConsumptionPreference": {
+          "type": "object",
+          "properties": {
+            "party": {
+              "type": "string",
+              "enum": [
+                "PAYER",
+                "BENEFICIARY"
+              ]
+            },
+            "tradeOrderType": {
+              "type": "string",
+              "enum": [
+                "B2C",
+                "B2B"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "requestId",
+        "purposeCode",
+        "beneficiary",
+        "sourceAmount",
+        "payoutAmount"
+      ],
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "sourceAmount"
+              ],
+              "properties": {
+                "sourceAmount": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            },
+            {
+              "required": [
+                "payoutAmount"
+              ],
+              "properties": {
+                "payoutAmount": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "required": [
+              "oboPreference"
+            ],
+            "properties": {
+              "oboPreference": {
+                "const": "NEED_OBO"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "payer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "businessSceneCode": {
+                "const": "MULTI_ACCOUNT_TRANSFER"
+              }
+            },
+            "required": [
+              "businessSceneCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "additionalInfo": {
+                "required": [
+                  "needMigrateMaterial"
+                ]
+              }
+            },
+            "required": [
+              "additionalInfo"
+            ]
+          }
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result."
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique payout identifier."
+        },
+        "status": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/PayoutStatus",
+          "description": "Payout business status. PROCESSING means the payout is awaiting its outcome."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "failureCode": {
+          "type": "string",
+          "description": "Payout failure reason code returned when status is FAILED."
+        },
+        "failureMessage": {
+          "type": "string",
+          "description": "Payout failure details returned when status is FAILED."
+        },
+        "payer": {
+          "type": "object",
+          "properties": {
+            "balanceType": {
+              "type": "string"
+            },
+            "accountNumber": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+            },
+            "address": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Address"
+            }
+          },
+          "description": "Payer information."
+        },
+        "beneficiary": {
+          "type": "object",
+          "properties": {
+            "referenceBeneficiaryId": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "accountType": {
+              "type": "string"
+            },
+            "entityType": {
+              "type": "string"
+            },
+            "relationType": {
+              "type": "string"
+            },
+            "classificationCode": {
+              "type": "string"
+            },
+            "beneficiaryId": {
+              "type": "string"
+            },
+            "bankDetails": {
+              "type": "object",
+              "properties": {
+                "accountHolderName": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+                },
+                "accountNumber": {
+                  "type": "string"
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "bankBIC": {
+                  "type": "string"
+                },
+                "routingNumber": {
+                  "type": "string"
+                },
+                "bankName": {
+                  "type": "string"
+                },
+                "bankLocalName": {
+                  "type": "string"
+                },
+                "branchBankName": {
+                  "type": "string"
+                },
+                "bankBranchCode": {
+                  "type": "string"
+                },
+                "bankAccountLocalName": {
+                  "type": "string"
+                },
+                "bankAddress": {
+                  "type": "string"
+                },
+                "beneficiaryDepositType": {
+                  "type": "string"
+                },
+                "cardClientCode": {
+                  "type": "string"
+                },
+                "cardClientId": {
+                  "type": "string"
+                },
+                "beneficiaryTIN": {
+                  "type": "string"
+                },
+                "beneficiaryAccountNumberType": {
+                  "type": "string"
+                }
+              }
+            },
+            "walletDetails": {
+              "type": "object",
+              "properties": {
+                "walletAccountType": {
+                  "type": "string"
+                },
+                "accountNumber": {
+                  "type": "string"
+                },
+                "walletBrandName": {
+                  "type": "string"
+                },
+                "iban": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "Beneficiary information."
+        },
+        "sourceAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Source amount."
+        },
+        "payoutAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Target amount."
+        },
+        "businessSceneCode": {
+          "type": "string"
+        },
+        "purposeCode": {
+          "type": "string",
+          "description": "Payment purpose code."
+        },
+        "transferQuote": {
+          "type": "object",
+          "properties": {
+            "quoteId": {
+              "type": "string"
+            },
+            "currencyPair": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}/[A-Z]{3}$"
+            },
+            "clientRate": {
+              "type": "number"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "description": "FX quote returned for cross-currency payouts."
+        },
+        "feeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Total fee."
+        },
+        "feeItemList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feeItemType": {
+                "type": "string"
+              },
+              "feeItemAmount": {
+                "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+              }
+            }
+          },
+          "description": "Fee breakdown."
+        },
+        "originalFeeRate": {
+          "type": "string"
+        },
+        "feeRate": {
+          "type": "string"
+        },
+        "originalFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+        },
+        "discountFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+        },
+        "promotionList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "promotionName": {
+                "type": "string"
+              },
+              "promotionType": {
+                "type": "string",
+                "enum": [
+                  "FEE_DISCOUNT"
+                ]
+              },
+              "activeTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expiredTime": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "fvtPreference": {
+          "type": "string"
+        },
+        "oboPreference": {
+          "type": "string"
+        },
+        "paymentType": {
+          "type": "string",
+          "enum": [
+            "LOCAL",
+            "CROSS"
+          ],
+          "description": "Payment channel type."
+        },
+        "paymentNetwork": {
+          "type": "string",
+          "description": "Clearing network."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Bank transfer reference."
+        },
+        "transferMemo": {
+          "type": "string",
+          "description": "Internal transfer note."
+        },
+        "additionalInfo": {
+          "type": "object",
+          "properties": {
+            "needMigrateMaterial": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

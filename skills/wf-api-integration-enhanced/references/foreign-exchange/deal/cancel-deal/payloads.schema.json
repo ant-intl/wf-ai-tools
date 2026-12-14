@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cancel a deal",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/cancel_a_deal.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "To cancel a transaction ID, the transaction must be in PROCESSING status and belong to the current account."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique Identifier for Transactions."
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "dealType": {
+          "type": "string",
+          "enum": [
+            "SPOT",
+            "UNFUNDED_SPOT",
+            "FORWARD"
+          ],
+          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD."
+        },
+        "quote": {
+          "type": "object",
+          "properties": {
+            "quoteId": {
+              "type": "string"
+            },
+            "currencyPair": {
+              "type": "string"
+            },
+            "clientRate": {
+              "type": "number"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "description": "Quote information."
+        },
+        "sellAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Sell amount."
+        },
+        "buyAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Buy amount."
+        },
+        "creditSupport": {
+          "type": "object",
+          "properties": {
+            "marginCurrency": {
+              "type": "string"
+            },
+            "marginAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            },
+            "creditLineAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            },
+            "creditLineBaseAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            }
+          },
+          "description": "Credit support information, only FORWARD transaction returns."
+        },
+        "settlementPeriod": {
+          "type": "object",
+          "properties": {
+            "startDate": {
+              "type": "string"
+            },
+            "endDate": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "FLEXIBLE",
+                "WINDOWED"
+              ]
+            }
+          },
+          "description": "Settlement cycle information, UNFUNDED_SPOT and FORWARD transactions return."
+        },
+        "unSettleBuyAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Unsettled buy-in amount, filled after cancellation (UNFUNDED_SPOT and FORWARD)."
+        },
+        "unSettleSellAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Unsettled sales amount, cancelled and filled (UNFUNDED_SPOT and FORWARD)."
+        },
+        "cancelFeeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Cancel fee amount, returned when `status` is CANCELLED."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current transaction status, cancelled with CANCELLED."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Transaction creation time (in ISO 8601 format)."
+        },
+        "cancelledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Transactions cancelled (in ISO 8601 format), filled after cancellation."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

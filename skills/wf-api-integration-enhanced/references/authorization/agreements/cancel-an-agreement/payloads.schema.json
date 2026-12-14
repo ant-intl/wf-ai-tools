@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cancel an Agreement",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/cancel_an_agreement.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "$ref": "../payloads.schema.json#/$defs/AgreementSelection"
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "agreements": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "../payloads.schema.json#/$defs/Agreement"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "CANCELLED"
+                  }
+                }
+              }
+            ]
+          },
+          "description": "One cancelled agreement per requested scenario on success. Compare the returned scenarios with the original request."
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "resultStatus": {
+                "const": "S"
+              }
+            },
+            "required": [
+              "resultStatus"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "agreements"
+        ],
+        "properties": {
+          "agreements": {
+            "minItems": 1,
+            "items": {
+              "required": [
+                "authBusinessScenario",
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

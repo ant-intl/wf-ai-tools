@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a confirmation letter",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_confirmation_letter.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The only identifier for downloading a task returns by the Creative a Consultation Letter interface. Maximum 64 characters."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "description": "Download Task Identifier (Ref)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PROCESSING",
+            "SUCCESS",
+            "FAILED"
+          ],
+          "description": "Task status: `PROCESSING` (processed), `SUCCESS` (successed), `FAIL` (failed)."
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Presignature download links, only returns if `status` is `SUCCESS`. Maximum 2,048 characters."
+        },
+        "downloadUrlExpiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Download link extension time, returned only when `status` is `SUCCESS`. ISO 8601 extension."
+        },
+        "failureCode": {
+          "type": "string",
+          "description": "Business failure code, returned only when `status` is `FAIL`."
+        },
+        "failureMessage": {
+          "type": "string",
+          "description": "Pure text description of the cause of failure, returns only when `status` is `FAIL`."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Task creation time, ISO 8601 extension."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a Referral",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_referral.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Unique idempotency key within the calling partner.",
+          "minLength": 1
+        },
+        "referralType": {
+          "$ref": "../payloads.schema.json#/$defs/ReferralType"
+        },
+        "authorizationScope": {
+          "type": "array",
+          "items": {
+            "$ref": "../payloads.schema.json#/$defs/AuthorizationScope"
+          },
+          "description": "Required for AUTHORIZED invitations. Ignored for CONNECTED_ONLY.",
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "validityDays": {
+          "type": "integer",
+          "description": "Number of days the invitation is valid.",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "maxRegistrations": {
+          "type": "integer",
+          "description": "Registration cap for CONNECTED_ONLY. Ignored for AUTHORIZED links.",
+          "minimum": 1
+        },
+        "externalRef": {
+          "type": "string",
+          "description": "Partner reference. Does not participate in idempotency."
+        }
+      },
+      "required": [
+        "requestId",
+        "referralType"
+      ],
+      "if": {
+        "properties": {
+          "referralType": {
+            "const": "AUTHORIZED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "authorizationScope"
+        ]
+      }
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "allOf": [
+        {
+          "$ref": "../payloads.schema.json#/$defs/Referral"
+        }
+      ]
+    }
+  }
+}

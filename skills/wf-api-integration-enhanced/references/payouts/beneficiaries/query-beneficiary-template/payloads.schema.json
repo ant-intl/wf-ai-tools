@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a beneficiary template",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_beneficiary_template.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string",
+          "description": "Area (ISO 3166 two letter codes, e.g. `US`, `GB`)."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "Currency (ISO 4217 letters, e.g. `USD`, `EUR`)."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": [
+            "BANK_ACCOUNT",
+            "DIGITAL_WALLET"
+          ]
+        },
+        "entityType": {
+          "type": "string",
+          "enum": [
+            "COMPANY",
+            "PERSONAL"
+          ]
+        },
+        "relationType": {
+          "type": "string",
+          "enum": [
+            "SAME_NAME",
+            "THIRD_PARTY",
+            "RELATED_MERCHANT"
+          ]
+        },
+        "paymentType": {
+          "type": "string",
+          "enum": [
+            "LOCAL",
+            "CROSS"
+          ],
+          "description": "Payment method, returns the template to merge all payment types when omitted: `LOCAL`, `CROSS`."
+        },
+        "walletBrandName": {
+          "type": "string",
+          "description": "Required when requesting the template for a specific digital wallet brand. Omit when requesting templates without a brand filter. See WalletBrandName in the official Beneficiaries reference."
+        }
+      },
+      "required": [
+        "region",
+        "currency",
+        "accountType",
+        "entityType",
+        "relationType"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result. See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "fieldName": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "string"
+                    },
+                    "fieldDescription": {
+                      "type": "string"
+                    },
+                    "restrictionType": {
+                      "type": "string",
+                      "enum": [
+                        "PATTERN_RESTRICTION",
+                        "OPTIONS_RESTRICTION"
+                      ]
+                    },
+                    "restrictionMsg": {
+                      "type": "string"
+                    },
+                    "restrictionRegex": {
+                      "type": "string"
+                    },
+                    "restrictionOptions": {
+                      "type": "array",
+                      "description": "Allowed options when restrictionType is OPTIONS_RESTRICTION.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "optionName": {
+                            "type": "string",
+                            "description": "Display name for the option."
+                          },
+                          "optionValue": {
+                            "type": "string",
+                            "description": "Value to submit for the option."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "walletBrandName": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Field template list, returns up to 5 templates per time."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

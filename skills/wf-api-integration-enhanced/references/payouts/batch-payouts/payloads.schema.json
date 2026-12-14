@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Batch payout fees and promotions",
+  "$comment": "Sources: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_batch_payout.md and https://docs.worldfirst.com/wfdocs/api-sdk/payouts_overview.md",
+  "$defs": {
+    "FeeItem": {
+      "type": "object",
+      "properties": {
+        "feeItemType": {
+          "type": "string",
+          "description": "Service fee category. See FeeItemType in the official Payouts reference."
+        },
+        "feeItemAmount": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Amount charged for this fee item."
+        }
+      }
+    },
+    "Promotion": {
+      "type": "object",
+      "properties": {
+        "promotionName": {
+          "type": "string",
+          "description": "Name of the applied promotion."
+        },
+        "promotionType": {
+          "type": "string",
+          "enum": [
+            "FEE_DISCOUNT"
+          ],
+          "description": "Service fee discount."
+        },
+        "activeTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time the promotion becomes effective."
+        },
+        "expiredTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time the promotion expires."
+        }
+      }
+    }
+  }
+}

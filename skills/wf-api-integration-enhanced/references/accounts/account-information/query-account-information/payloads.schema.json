@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query Account Information",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_account_information.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result"
+        },
+        "id": {
+          "type": "string",
+          "description": "WorldFirst account identifier."
+        },
+        "registrationRegion": {
+          "type": "string",
+          "description": "Account registration country or region.",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "registrationLegalName": {
+          "type": "string",
+          "description": "Registered legal name of the account holder."
+        },
+        "legalEntityInfo": {
+          "type": "object",
+          "properties": {
+            "legalEntityType": {
+              "type": "string",
+              "description": "Legal form of the account holder.",
+              "enum": [
+                "COMPANY",
+                "INDIVIDUAL"
+              ]
+            },
+            "company": {
+              "type": "object",
+              "properties": {
+                "legalName": {
+                  "type": "string",
+                  "description": "Official registered company name."
+                },
+                "registrationType": {
+                  "type": "string",
+                  "description": "Company registration document type for the jurisdiction."
+                },
+                "registrationNo": {
+                  "type": "string",
+                  "description": "Company registration number."
+                },
+                "registrationAddress": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/Address"
+                }
+              }
+            },
+            "individual": {
+              "type": "object",
+              "properties": {
+                "legalName": {
+                  "type": "string",
+                  "description": "Name on the holder's identity document."
+                },
+                "idType": {
+                  "type": "string",
+                  "description": "Identity document type."
+                },
+                "idNumber": {
+                  "type": "string",
+                  "description": "Identity document number."
+                },
+                "nationality": {
+                  "type": "string",
+                  "description": "Nationality of the account holder.",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "birthPlace": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/Address"
+                },
+                "residentAddress": {
+                  "$ref": "../../../common/payloads.schema.json#/$defs/Address"
+                }
+              }
+            }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "contactEmail": {
+              "type": "string",
+              "description": "Email address held for the account."
+            },
+            "contactPhone": {
+              "type": "string",
+              "description": "Phone number held for the account."
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "Account onboarding or review status.",
+          "enum": [
+            "REGISTERED",
+            "PROCESSING",
+            "SUCCESS",
+            "FAILED",
+            "REJECTED",
+            "CLOSED"
+          ]
+        },
+        "reasonCode": {
+          "type": "string",
+          "description": "Reason for rejection. Returned when status is REJECTED."
+        },
+        "receivingAccount": {
+          "type": "object",
+          "properties": {
+            "accountNumber": {
+              "type": "string",
+              "description": "Account number allocated for receiving funds."
+            },
+            "accountType": {
+              "type": "string",
+              "description": "WorldFirst receiving account.",
+              "enum": [
+                "RECEIVE_ACCOUNT"
+              ]
+            },
+            "currencyList": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "ISO 4217 currency code.",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "description": "Currencies the account can receive."
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Time the account was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

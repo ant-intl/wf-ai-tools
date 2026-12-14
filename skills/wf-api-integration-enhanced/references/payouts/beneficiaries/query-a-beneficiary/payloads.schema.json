@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a beneficiary",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_beneficiary.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Payee ID."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result. See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result)."
+        },
+        "id": {
+          "type": "string",
+          "description": "Payee only, for follow-up update/delete/payout operations."
+        },
+        "referenceBeneficiaryId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status, see [BeneficiaryStatus](https://docs.worldfirst.com/wfdocs/api-sdk/beneficiaries_overview), only `ACTIVE` status can be used for payout."
+        },
+        "region": {
+          "type": "string",
+          "description": "Area (two letters code ISO 3166)."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "Account Currency (three letters code ISO 4217)."
+        },
+        "accountType": {
+          "type": "string",
+          "description": "Account type: `BANK_ACCOUNT`, `DIGITAL_WALLET`."
+        },
+        "entityType": {
+          "type": "string",
+          "description": "Entity type: `COMPANY`, `PERSONAL`."
+        },
+        "relationType": {
+          "type": "string",
+          "description": "Relationship type: `SAME_NAME`, `THIRD_PARTY`, `RELATED_MERCHANT`."
+        },
+        "classificationCode": {
+          "type": "string",
+          "enum": [
+            "0001",
+            "0002",
+            "0003",
+            "0004",
+            "0005"
+          ]
+        },
+        "bankDetails": {
+          "type": "object",
+          "properties": {
+            "accountHolderName": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+            },
+            "accountNumber": {
+              "type": "string"
+            },
+            "iban": {
+              "type": "string"
+            },
+            "bankBIC": {
+              "type": "string"
+            },
+            "routingNumber": {
+              "type": "string"
+            },
+            "bankName": {
+              "type": "string"
+            },
+            "bankLocalName": {
+              "type": "string"
+            },
+            "branchBankName": {
+              "type": "string"
+            },
+            "bankBranchCode": {
+              "type": "string"
+            },
+            "bankAccountLocalName": {
+              "type": "string"
+            },
+            "bankAddress": {
+              "type": "string"
+            },
+            "beneficiaryDepositType": {
+              "type": "string",
+              "enum": [
+                "CC",
+                "CP"
+              ]
+            },
+            "cardClientCode": {
+              "type": "string",
+              "enum": [
+                "PASSPORT",
+                "ID_CARD",
+                "DRIVING_LICENSE"
+              ]
+            },
+            "cardClientId": {
+              "type": "string"
+            },
+            "beneficiaryTIN": {
+              "type": "string"
+            },
+            "beneficiaryAccountNumberType": {
+              "type": "string"
+            },
+            "beneficiaryRegion": {
+              "type": "string"
+            },
+            "certificateNo": {
+              "type": "string"
+            },
+            "beneficiaryLocalAddress": {
+              "type": "string"
+            },
+            "cardHolderBirthDate": {
+              "type": "string"
+            },
+            "cardResidential": {
+              "type": "string"
+            },
+            "beneficiaryState": {
+              "type": "string"
+            },
+            "beneficiaryPostalCode": {
+              "type": "string"
+            },
+            "bankCity": {
+              "type": "string"
+            }
+          },
+          "description": "Bank account details (returned when `accountType` is `BANK_ACCOUNT`)."
+        },
+        "walletDetails": {
+          "type": "object",
+          "properties": {
+            "accountHolderName": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+            },
+            "accountNumber": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "walletBrandName": {
+              "type": "string"
+            },
+            "certificateNo": {
+              "type": "string"
+            }
+          },
+          "description": "Walk account details (returned when `accountType` `DIGITAL_WALLET`)."
+        },
+        "paymentType": {
+          "type": "string",
+          "description": "Payment method: `LOCAL`, `CROSS`."
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Show name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact call."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact Mailbox."
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address."
+        },
+        "city": {
+          "type": "string",
+          "description": "Urban."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Created (ISO 8601)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

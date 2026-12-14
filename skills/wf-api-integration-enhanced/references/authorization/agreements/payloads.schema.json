@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agreement data types",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/agreements_overview.md",
+  "$defs": {
+    "AuthBusinessScenario": {
+      "type": "string",
+      "description": "Authorized business operation.",
+      "enum": [
+        "AUTH_CHARGE",
+        "AUTH_WITHDRAWAL",
+        "AUTH_PAYOUT",
+        "AUTH_TRANSFER"
+      ]
+    },
+    "AgreementSelection": {
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "description": "WorldFirst account ID of the merchant granting the authorization.",
+          "minLength": 16,
+          "maxLength": 16
+        },
+        "authBusinessScenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuthBusinessScenario"
+          },
+          "description": "Business scenarios selected for the authorization operation.",
+          "minItems": 1
+        }
+      },
+      "required": [
+        "accountId",
+        "authBusinessScenarios"
+      ]
+    },
+    "Agreement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "WorldFirst authorization agreement ID."
+        },
+        "accountId": {
+          "type": "string",
+          "description": "WorldFirst ID of the merchant."
+        },
+        "accountName": {
+          "type": "string",
+          "description": "Registered account name of the merchant."
+        },
+        "authBusinessScenario": {
+          "$ref": "#/$defs/AuthBusinessScenario"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current agreement status.",
+          "enum": [
+            "VALID",
+            "CANCELLED"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Time the agreement became effective.",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Time the agreement expires.",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

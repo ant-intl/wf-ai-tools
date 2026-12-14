@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a cardholder",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_cardholder.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Unique cardholder identifier returned by create_a_cardholder. Maximum length is 64 characters."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Unique cardholder identifier of up to 64 characters."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "EMPLOYEE",
+            "SHAREHOLDER"
+          ],
+          "description": "Cardholder Type (CardholderType Embrace)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "ACTIVE",
+            "FAILED"
+          ],
+          "description": "Current cardholder status. Poll this endpoint after creation to obtain the review outcome."
+        },
+        "personInfo": {
+          "type": "object",
+          "properties": {
+            "userName": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/UserName"
+            },
+            "dateOfBirth": {
+              "type": "string"
+            }
+          },
+          "description": "Cardholder Personal Information."
+        },
+        "nationality": {
+          "type": "string",
+          "description": "Cardholder Nationality, ISO 3166-1 alpha-3 Tri-letter country code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Cardholder creation time (in ISO 8601 format)."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

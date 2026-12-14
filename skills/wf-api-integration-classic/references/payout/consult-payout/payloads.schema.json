@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consult a payout",
+  "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_payout and the versioned Classic endpoint guide.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "$ref": "../payloads.schema.json#/$defs/PayoutRequestFields"
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Result",
+          "description": "`resultStatus` (S/F/U), `resultCode`, `resultMessage`."
+        },
+        "chargeMode": {
+          "type": "string",
+          "description": "Billing mode: `INNER_DEDUCT` / `OUTER_DEDUCT`.\n\nResponse condition: S."
+        },
+        "transferFromDetail": {
+          "type": "object",
+          "description": "Calculated Payer Amount.\n\nResponse condition: S."
+        },
+        "transferToDetail": {
+          "type": "object",
+          "description": "Calculated amount of beneficiary (including `transferQuote`, containing `quoteId`).\n\nResponse condition: S."
+        },
+        "availableQuota": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Remaining amount available for FX conversion (returned when CNY.\n\nResponse condition: S (CNY)."
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "resultStatus": {
+                "const": "S"
+              }
+            },
+            "required": [
+              "resultStatus"
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "required": [
+          "transferFromDetail",
+          "transferToDetail"
+        ]
+      }
+    }
+  }
+}

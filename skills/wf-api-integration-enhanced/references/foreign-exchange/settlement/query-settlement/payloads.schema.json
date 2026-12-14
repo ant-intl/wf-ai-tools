@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a settlement",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_a_settlement.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The settlement ID to query must be a valid settlement created by the current account."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "id": {
+          "type": "string",
+          "description": "Settlement unique identifier."
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "sellAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Sell amount."
+        },
+        "buyAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Buy amount."
+        },
+        "quote": {
+          "type": "object",
+          "properties": {
+            "quoteId": {
+              "type": "string"
+            },
+            "currencyPair": {
+              "type": "string"
+            },
+            "clientRate": {
+              "type": "number"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "description": "Quote information."
+        },
+        "dealId": {
+          "type": "string",
+          "description": "Transactions ID, FORWARD and UNFUNDED_SPOT Settlement returns."
+        },
+        "settlementDate": {
+          "type": "string",
+          "description": "Expected settlement date, YYYY-MM-DD format (UTC)."
+        },
+        "beneficiary": {
+          "type": "object",
+          "properties": {
+            "beneficiaryId": {
+              "type": "string"
+            },
+            "accountType": {
+              "type": "string"
+            }
+          },
+          "description": "Beneficiary information (if relevant)."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Operational reference number."
+        },
+        "memo": {
+          "type": "string",
+          "description": "Transaction note."
+        },
+        "feeAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Settlement."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current settlement status: PROCESSING, SUCCESS, FAILED."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Settlement creation time (in ISO 8601 format)."
+        },
+        "settledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Settlement completion time (in ISO 8601 format), only returns after settlement has been successful."
+        },
+        "failedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Settlement failed time (in ISO 8601 format), only returns when status is FAILED."
+        },
+        "failureCode": {
+          "type": "string",
+          "description": "Failed code, returned only when status is FAILED."
+        },
+        "failureMessage": {
+          "type": "string",
+          "description": "Failed to describe information, returns only when status is FAILED."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

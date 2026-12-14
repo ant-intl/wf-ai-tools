@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Classic payout request fields",
+  "$comment": "Sources: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/consult_payout and https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_service/create_payout.",
+  "$ref": "#/$defs/PayoutRequestFields",
+  "$defs": {
+    "PayoutRequestFields": {
+      "type": "object",
+      "properties": {
+        "transferFromDetail": {
+          "type": "object",
+          "description": "Payer details.",
+          "properties": {
+            "transferFromAmount": {
+              "$ref": "#/$defs/PayoutRequestAmount"
+            }
+          },
+          "required": [
+            "transferFromAmount"
+          ]
+        },
+        "transferToDetail": {
+          "type": "object",
+          "description": "Beneficiary details.",
+          "properties": {
+            "transferToAmount": {
+              "$ref": "#/$defs/PayoutRequestAmount"
+            },
+            "transferToMethod": {
+              "$ref": "#/$defs/TransferToMethod"
+            }
+          },
+          "required": [
+            "transferToAmount",
+            "transferToMethod"
+          ]
+        },
+        "businessSceneCode": {
+          "type": "string",
+          "description": "Required when the receiving currency is CNY. Accepted values are `THIRD_PARTY_PAYOUT` / `SAME_NAME_PAYOUT`.",
+          "enum": [
+            "THIRD_PARTY_PAYOUT",
+            "SAME_NAME_PAYOUT"
+          ]
+        }
+      },
+      "required": [
+        "transferFromDetail",
+        "transferToDetail"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "transferFromDetail": {
+              "properties": {
+                "transferFromAmount": {
+                  "properties": {
+                    "value": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "transferToDetail": {
+              "properties": {
+                "transferToAmount": {
+                  "properties": {
+                    "value": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "if": {
+        "properties": {
+          "transferToDetail": {
+            "properties": {
+              "transferToAmount": {
+                "properties": {
+                  "currency": {
+                    "const": "CNY"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "businessSceneCode"
+        ]
+      }
+    },
+    "PayoutRequestAmount": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency."
+        },
+        "value": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Amount in minor units. Supply a value for only one side of the payout."
+        }
+      },
+      "required": [
+        "currency"
+      ]
+    },
+    "TransferToMethod": {
+      "type": "object",
+      "properties": {
+        "paymentMethodType": {
+          "type": "string",
+          "enum": [
+            "BANK_ACCOUNT_DETAIL",
+            "BENEFICIARY_TOKEN",
+            "ALIPAY_CN_DETAIL",
+            "REFERENCE_ALIPAY_CN",
+            "WALLET_ACCOUNT_DETAIL"
+          ],
+          "description": "Receiving method for the payout."
+        },
+        "paymentMethodId": {
+          "type": "string",
+          "description": "Beneficiary token, linked Alipay reference customer ID, or wallet account ID when used by the selected mode.",
+          "minLength": 1
+        },
+        "paymentMethodMetaData": {
+          "type": "string",
+          "description": "Serialized JSON object for the selected receiving mode.",
+          "minLength": 1,
+          "contentMediaType": "application/json"
+        }
+      },
+      "required": [
+        "paymentMethodType"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "paymentMethodType": {
+                "enum": [
+                  "BENEFICIARY_TOKEN",
+                  "REFERENCE_ALIPAY_CN"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "paymentMethodId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "paymentMethodType": {
+                "const": "BANK_ACCOUNT_DETAIL"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "paymentMethodMetaData"
+            ],
+            "properties": {
+              "paymentMethodMetaData": {
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "#/$defs/BankAccountDetails"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "paymentMethodType": {
+                "const": "ALIPAY_CN_DETAIL"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "paymentMethodMetaData"
+            ],
+            "properties": {
+              "paymentMethodMetaData": {
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "type": "object"
+                },
+                "description": "Use the JSON string \"{}\" when no additional metadata is required."
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "paymentMethodType": {
+                "const": "WALLET_ACCOUNT_DETAIL"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "paymentMethodMetaData"
+            ],
+            "properties": {
+              "paymentMethodMetaData": {
+                "contentMediaType": "application/json",
+                "contentSchema": {
+                  "$ref": "#/$defs/WalletAccountDetails"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BankAccountDetails": {
+      "type": "object",
+      "properties": {
+        "bankAccountNo": {
+          "type": "string",
+          "description": "Beneficiary bank account number or card number.",
+          "minLength": 1
+        },
+        "bankAccountName": {
+          "type": "string",
+          "description": "Account holder name."
+        },
+        "bankName": {
+          "type": "string",
+          "description": "Bank name."
+        },
+        "bankBIC": {
+          "type": "string",
+          "description": "Bank BIC or SWIFT code."
+        },
+        "bankAccountIBAN": {
+          "type": "string",
+          "description": "IBAN, where required."
+        },
+        "routingNumber": {
+          "type": "string",
+          "description": "Bank routing number, where required."
+        },
+        "bankCountryCode": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 bank country code."
+        },
+        "bankBranchCode": {
+          "type": "string",
+          "description": "Bank branch code, where required."
+        },
+        "bankLocalName": {
+          "type": "string",
+          "description": "Bank name in the local language."
+        },
+        "bankAccountLocalName": {
+          "type": "string",
+          "description": "Account holder name in the local language."
+        },
+        "beneficiaryAddress": {
+          "type": "string",
+          "description": "Beneficiary address, where required."
+        },
+        "beneficiaryPhone": {
+          "type": "string",
+          "description": "Beneficiary phone number, where required."
+        },
+        "beneficiaryType": {
+          "type": "string",
+          "description": "Beneficiary account type. See the endpoint and beneficiary template for supported values."
+        }
+      },
+      "required": [
+        "bankAccountNo"
+      ]
+    },
+    "WalletAccountDetails": {
+      "type": "object",
+      "properties": {
+        "walletFullName": {
+          "type": "string",
+          "description": "Wallet holder's full name, where supported."
+        },
+        "walletFirstName": {
+          "type": "string",
+          "description": "Wallet holder's first name, where required."
+        },
+        "walletLastName": {
+          "type": "string",
+          "description": "Wallet holder's last name, where required."
+        },
+        "walletAccountNo": {
+          "type": "string",
+          "description": "Wallet account number."
+        },
+        "walletBrandName": {
+          "type": "string",
+          "description": "Wallet provider."
+        },
+        "walletCountryCode": {
+          "type": "string",
+          "description": "ISO 3166-1 alpha-2 wallet country code."
+        },
+        "beneficiaryType": {
+          "type": "string",
+          "description": "Beneficiary type required by the wallet route."
+        }
+      }
+    }
+  }
+}

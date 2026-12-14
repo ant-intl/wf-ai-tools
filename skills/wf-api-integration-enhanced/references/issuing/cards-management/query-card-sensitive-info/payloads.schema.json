@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query card sensitive info",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/query_card_sensitive_info.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Unique card identifier. Maximum length is 64 characters."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "See [Result](https://docs.worldfirst.com/wfdocs/api-sdk/result.md)."
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Unique card identifier. Maximum length is 64 characters."
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "User account ID. Max 64 characters."
+        },
+        "cardNumber": {
+          "type": "string",
+          "maxLength": 19,
+          "description": "Full card number. Max 19 characters."
+        },
+        "cvv": {
+          "type": "string",
+          "maxLength": 4,
+          "description": "CVV security code. Max 4 characters."
+        },
+        "expiryDate": {
+          "type": "string",
+          "description": "Card expiry date. Format MM/YY."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

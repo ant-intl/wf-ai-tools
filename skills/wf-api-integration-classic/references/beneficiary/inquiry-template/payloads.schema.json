@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query a beneficiary template",
+  "$comment": "Source: https://developers.worldfirst.com/docs/alipay-worldfirst/worldfirst_enterprise_solution/inquiry_beneficiary_template and the versioned Classic endpoint guide.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "countryCode": {
+          "type": "string",
+          "maxLength": 2,
+          "description": "ISO-3166 2 bit letters, max. 2 characters."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO-4217 3 bit letters."
+        },
+        "beneficiaryType": {
+          "type": "string",
+          "description": "Account type."
+        },
+        "walletBrandName": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "required": [
+                "beneficiaryType"
+              ],
+              "properties": {
+                "beneficiaryType": {
+                  "const": "RELATED_MERCHANT_ALIPAY_COMPANY_ACCOUNT"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "countryCode",
+              "currency"
+            ]
+          }
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result."
+        },
+        "responseId": {
+          "type": "string",
+          "description": "Unique response ID."
+        },
+        "cardTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "List of standard card template fields."
+        },
+        "localCardTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Local cleaning network template."
+        },
+        "crossBorderCardTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Cross-border clearing network template."
+        },
+        "digitalWalletTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "bankAccountTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "alipayTemplateData": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "result",
+        "responseId"
+      ]
+    }
+  }
+}

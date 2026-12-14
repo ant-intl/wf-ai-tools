@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a quote",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/create_a_quote.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "sellAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Sell the amount, and buyAmount provide at least one, and only one side contains value."
+        },
+        "buyAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Buy the amount, and sellAmount provide at least one, and only one side contains value."
+        },
+        "dealType": {
+          "type": "string",
+          "enum": [
+            "SPOT",
+            "UNFUNDED_SPOT",
+            "FORWARD"
+          ],
+          "description": "Type of transaction: SPOT, UNFUNDED_SPOT, FORWARD."
+        },
+        "creditSupport": {
+          "type": "object",
+          "properties": {
+            "marginCurrency": {
+              "type": "string"
+            }
+          },
+          "description": "Credit support information, required when dealType is FORWARD."
+        },
+        "settlementPeriod": {
+          "type": "object",
+          "properties": {
+            "startDate": {
+              "type": "string"
+            },
+            "endDate": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "FLEXIBLE",
+                "WINDOWED"
+              ]
+            }
+          },
+          "required": [
+            "endDate"
+          ],
+          "description": "Settlement cycle, SPOT prohibits use of ... UNFUNDED_SPOT and FORWARD required."
+        }
+      },
+      "required": [
+        "sellAmount",
+        "buyAmount",
+        "dealType"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "API result containing `resultStatus` (S/F/U), `resultCode`, and `resultMessage`."
+        },
+        "quote": {
+          "type": "object",
+          "properties": {
+            "quoteId": {
+              "type": "string"
+            },
+            "currencyPair": {
+              "type": "string"
+            },
+            "clientRate": {
+              "type": "number"
+            },
+            "effectiveAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "description": "Details."
+        },
+        "sellAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Sell amount."
+        },
+        "buyAmount": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Amount",
+          "description": "Buy amount."
+        },
+        "dealType": {
+          "type": "string",
+          "enum": [
+            "SPOT",
+            "UNFUNDED_SPOT",
+            "FORWARD"
+          ],
+          "description": "Type of transaction."
+        },
+        "creditSupport": {
+          "type": "object",
+          "properties": {
+            "marginCurrency": {
+              "type": "string"
+            },
+            "marginAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            },
+            "creditLineAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            },
+            "creditLineBaseAmount": {
+              "$ref": "../../../common/payloads.schema.json#/$defs/Amount"
+            }
+          },
+          "description": "Credit support information, returns when dealType is FORWARD."
+        },
+        "settlementPeriod": {
+          "type": "object",
+          "properties": {
+            "startDate": {
+              "type": "string"
+            },
+            "endDate": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "FLEXIBLE",
+                "WINDOWED"
+              ]
+            }
+          },
+          "description": "Settlement cycle information."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delete a cardholder",
+  "$comment": "Source: https://docs.worldfirst.com/wfdocs/api-sdk/delete_a_cardholder.md",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Unique identifier of cardholder to be deleted, max. 64 characters."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "$ref": "../../../common/payloads.schema.json#/$defs/Result",
+          "description": "Delete result. `resultStatus=S` Confirmed cardholder deleted."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}
