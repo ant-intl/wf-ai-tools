@@ -79,8 +79,24 @@ jobs:
               exit 0
             fi
           else
-            gh release create --verify-tag --draft --generate-notes -- "$tag"
+            gh release create --verify-tag --draft -- "$tag"
+          fi
+
+          # This job has no checkout. Read the annotation from GitHub directly.
+          title="$tag"
+          notes=""
+          encoded_tag=$(jq -rn --arg tag "$tag" '$tag | @uri')
+          ref=$(gh api "repos/{owner}/{repo}/git/ref/tags/$encoded_tag" --jq '.object')
+          if [[ $(jq -r '.type' <<< "$ref") == "tag" ]]; then
+            sha=$(jq -er '.sha' <<< "$ref")
+            notes=$(gh api "repos/{owner}/{repo}/git/tags/$sha" --jq '.message')
+            notes=${notes//$'\r\n'/$'\n'}
+            first_line=${notes%%$'\n'*}
+            if [[ -n "$first_line" && "$notes" == "$first_line"$'\n\n'* ]]; then
+              title="$first_line"
+              notes=${notes#*$'\n\n'}
+            fi
           fi
 
           gh release upload --clobber -- "$tag" "${assets[@]}"
-          gh release edit --verify-tag --draft=false -- "$tag"
+          gh release edit --verify-tag --title "$title" --notes "$notes" --draft=false -- "$tag"
